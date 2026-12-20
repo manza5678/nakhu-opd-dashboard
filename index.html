@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+<script>
+try{var t=localStorage.getItem('opd-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07080b">
+<title>แดชบอร์ด OPD โรงพยาบาลนาคู | ระบบติดตามเวลารอคอยและสถิติผู้ป่วยนอก (Demo)</title>
+<meta name="description" content="แดชบอร์ดผู้ป่วยนอก (OPD Dashboard) โรงพยาบาลนาคู จังหวัดกาฬสินธุ์ ติดตามเวลารอคอยเฉลี่ย สัดส่วนจบบริการภายใน 2 ชั่วโมง จำนวนผู้รับบริการรายชั่วโมง เส้นทางผู้ป่วย 7 ขั้นตอน สิทธิการรักษา และการนัดหมาย (ฉบับสาธิตข้อมูลจำลอง)">
+<meta name="keywords" content="แดชบอร์ด OPD, โรงพยาบาลนาคู, รพ.นาคู, แดชบอร์ดผู้ป่วยนอก, OPD Dashboard, Nakhu Hospital, เวลารอคอยผู้ป่วยนอก, กาฬสินธุ์, ระบบข้อมูลโรงพยาบาล">
+<meta name="author" content="โรงพยาบาลนาคู จังหวัดกาฬสินธุ์">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://manza5678.github.io/nakhu-opd-dashboard/">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="th_TH">
+<meta property="og:site_name" content="แดชบอร์ด OPD โรงพยาบาลนาคู">
+<meta property="og:title" content="แดชบอร์ด OPD โรงพยาบาลนาคู | ระบบติดตามเวลารอคอยและผู้ป่วยนอก (Demo)">
+<meta property="og:description" content="ระบบแสดงผลข้อมูลงานผู้ป่วยนอก โรงพยาบาลนาคู จ.กาฬสินธุ์ ดูภาพรวมเวลารอคอย เส้นทางผู้ป่วย 7 ขั้นตอน กราฟรายชั่วโมง สิทธิการรักษา และการนัดหมาย รองรับธีมมืดและสว่าง (ข้อมูลจำลอง)">
+<meta property="og:url" content="https://manza5678.github.io/nakhu-opd-dashboard/">
+<meta property="og:image" content="https://manza5678.github.io/nakhu-opd-dashboard/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="แดชบอร์ดผู้ป่วยนอก (OPD Dashboard) โรงพยาบาลนาคู จังหวัดกาฬสินธุ์">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="แดชบอร์ด OPD โรงพยาบาลนาคู | ติดตามเวลารอคอยและสถิติผู้ป่วยนอก (Demo)">
+<meta name="twitter:description" content="แดชบอร์ดงานผู้ป่วยนอก โรงพยาบาลนาคู จ.กาฬสินธุ์ แสดงเวลารอคอย เส้นทางผู้ป่วย กราฟรายชั่วโมง และสิทธิการรักษา (ชุดข้อมูลจำลอง)">
+<meta name="twitter:image" content="https://manza5678.github.io/nakhu-opd-dashboard/og-preview.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "แดชบอร์ด OPD โรงพยาบาลนาคู (Demo)",
+  "alternateName": ["Nakhu Hospital OPD Dashboard", "แดชบอร์ดผู้ป่วยนอก โรงพยาบาลนาคู", "OPD Dashboard รพ.นาคู"],
+  "url": "https://manza5678.github.io/nakhu-opd-dashboard/",
+  "inLanguage": "th",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "All",
+  "isAccessibleForFree": true,
+  "image": "https://manza5678.github.io/nakhu-opd-dashboard/og-preview.png",
+  "description": "แดชบอร์ดผู้ป่วยนอก (OPD Dashboard) โรงพยาบาลนาคู จังหวัดกาฬสินธุ์ แสดงภาพรวมเวลารอคอยเฉลี่ย สัดส่วนบริการภายใน 2 ชั่วโมง จำนวนผู้รับบริการรายชั่วโมง เส้นทางผู้ป่วย 7 ขั้นตอน สิทธิการรักษา และการนัดหมาย ด้วยชุดข้อมูลจำลองสาธารณะ",
+  "about": {
+    "@type": "Hospital",
+    "name": "โรงพยาบาลนาคู",
+    "alternateName": "Nakhu Hospital",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "อำเภอนาคู",
+      "addressRegion": "กาฬสินธุ์",
+      "addressCountry": "TH"
+    }
+  }
+}
+</script>
+<style>
+/* Style C (approved 2026-12-08): bright pastel cards, indigo hero #2f3e9e, offline fonts in fonts/ (SIL OFL).
+   Light theme keeps that palette. Dark theme is the night stage. Colors live in tokens, not on each chart,
+   so one offline file can switch theme without a network font or a framework. */
+@font-face{font-family:'Anuphan';src:url('fonts/Anuphan%5Bwght%5D.ttf') format('truetype');font-weight:100 700;font-display:swap}
+@font-face{font-family:'IBM Plex Sans Thai';src:url('fonts/IBMPlexSansThai-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Sans Thai';src:url('fonts/IBMPlexSansThai-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+:root{
+  color-scheme:light;
+  --bg:#edf0f6;--ink:#141a33;--muted:#4b5578;--soft:#e7ebf5;--line:#e3e7f1;
+  --indigo:#2f3e9e;--indigo2:#5c6fe0;--lav:#7b86c4;
+  --bad:#e8590c;--badbg:#ffe9dc;--badink:#8f3205;
+  --card:#fff;--on-hero:#fff;--on-hero-soft:#dfe3ff;
+  --plot:#2f3e9e;--plot-2:#7b86c4;--plot-ink:#141a33;
+  --c1:#2f3e9e;--c2:#5c6fe0;--c3:#14a38b;--c4:#f2a43a;--c5:#e8590c;--c6:#8b93b8;
+  --glow-a:rgba(47,62,158,.16);--glow-b:rgba(232,89,12,.10);
+  --shadow:0 1px 2px rgba(20,26,51,.05),0 16px 40px rgba(20,26,51,.06);
+  --ring:#b45309;
+  --head:'Anuphan','Leelawadee UI','Tahoma',sans-serif;
+  --body:'IBM Plex Sans Thai','Leelawadee UI','Tahoma',sans-serif;
+  --mint:#e3f6ef;--mint-ink:#0e6b52;--sky:#dff3ff;--sky-ink:#0b5d8a;
+  --lilac:#ece6ff;--lilac-ink:#5a3fb5;--sand:#fff3c9;--sand-ink:#8a5a00;
+  --rose:#ffe9dc;--rose-ink:#b4440f;--wash:#e6e9fb;--wash-ink:#2f3e9e;
+  --ico:#fff;--pressed:#2f3e9e;--on-pressed:#fff;--hero-track:#4a58b8;--hero-fill:#ffb38a;
+  --pass-bg:#cdeedf;--pass-ink:#0b4d3a;--fail-bg:#ffd8c2;--fail-ink:#7a2a06;
+  --appt-bg:#e3f6ef;--appt-ink:#0e6b52;--appt-sub:#1f5143;
+  --chip0-bg:#e6e9fb;--chip0:#232f80;--chip1-bg:#dff3ff;--chip1:#0b4f75;
+  --chip2-bg:#e3f6ef;--chip2:#0e5a45;--chip3-bg:#fff3c9;--chip3:#6b4600;--chip4-bg:#ffe9dc;--chip4:#7a2a06;
+  --alert-line:#f6c9ad;--alert-val:#a63a06;--alert-src:#6b3a2c
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#07080b;--ink:#f6f1e6;--muted:#c4bbaa;--soft:rgba(255,255,255,.06);--line:rgba(231,201,138,.22);
+  --indigo:#e7c98a;--indigo2:#7dffe1;--lav:#e7c98a;
+  --bad:#ff7a45;--badbg:#3a1c12;--badink:#ffd0bc;
+  --card:#121318;--on-hero:#f6f1e6;--on-hero-soft:#d9d0c0;
+  --plot:#7dffe1;--plot-2:#e7c98a;--plot-ink:#f6f1e6;
+  --c1:#9aa6f5;--c2:#7dffe1;--c3:#e7c98a;--c4:#ffb088;--c5:#f4efe6;--c6:#b7b0a4;
+  --glow-a:rgba(231,201,138,.14);--glow-b:rgba(125,255,225,.08);
+  --shadow:0 1px 0 rgba(255,255,255,.04),0 18px 48px rgba(0,0,0,.45);
+  --ring:#fbbf24;
+  --mint:#12332c;--mint-ink:#9cf6df;--sky:#102838;--sky-ink:#c5ebff;
+  --lilac:#241c3d;--lilac-ink:#e5dcff;--sand:#3a2e14;--sand-ink:#ffe7b8;
+  --rose:#3a1c12;--rose-ink:#ffd0bc;--wash:#1a2148;--wash-ink:#e4e8ff;
+  --ico:rgba(255,255,255,.08);--pressed:#e7c98a;--on-pressed:#1a1408;--hero-track:rgba(255,255,255,.12);--hero-fill:#e7c98a;
+  --pass-bg:#12382c;--pass-ink:#b6f3dc;--fail-bg:#3d2016;--fail-ink:#ffc7ae;
+  --appt-bg:#12332c;--appt-ink:#9cf6df;--appt-sub:#d7fff4;
+  --chip0-bg:#1c2448;--chip0:#e4e8ff;--chip1-bg:#102838;--chip1:#d7f1ff;
+  --chip2-bg:#12332c;--chip2:#d7fff4;--chip3-bg:#3a2e14;--chip3:#ffe7b8;--chip4-bg:#3a1c12;--chip4:#ffd0bc;
+  --alert-line:rgba(255,122,69,.35);--alert-val:#ffb088;--alert-src:#ffd0bc
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip;touch-action:manipulation}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(880px 420px at 0% -10%,var(--glow-a),transparent 70%),radial-gradient(640px 360px at 100% 0%,var(--glow-b),transparent 68%)}
+.skip{position:absolute;left:16px;top:-48px;z-index:40;background:var(--pressed);color:var(--on-pressed);padding:8px 16px;border-radius:999px;font-weight:600}
+.skip:focus{top:12px}
+.wrap{position:relative;max-width:1360px;margin:0 auto;padding:24px max(16px,3vw) 48px;display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;padding:4px 4px 16px;border-bottom:1px solid var(--line)}
+header>div:first-child{flex:1 1 480px}
+.sub{font-size:14px;color:var(--muted)}
+h1{margin:4px 0;font-family:var(--head);font-size:clamp(28px,3vw,40px);line-height:1.2;font-weight:700;text-wrap:balance}
+h2{margin:0 0 12px;font-family:var(--head);font-size:20px;line-height:1.3;font-weight:700}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.seg button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pressed);color:var(--on-pressed)}
+.seg button:hover{background:var(--soft)}
+.seg button[aria-pressed=true]:hover{background:var(--pressed)}
+label.sel{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--indigo);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.iconbtn:hover,.seg button:active{transform:scale(.98)}
+button,select{transition:background-color .18s ease,color .18s ease,transform .12s ease}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+.top{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.hero{background:#2f3e9e;color:var(--on-hero);border:0;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:8px;min-height:280px;box-shadow:var(--shadow)}
+html[data-theme="dark"] .hero{background:radial-gradient(120% 90% at 0% 0%,#241f16 0%,#101114 58%);border:1px solid rgba(231,201,138,.35);color:var(--ink)}
+.hero .lab{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--on-hero-soft)}
+.hero .lab span:first-child{display:inline-flex;align-items:center;gap:8px;color:var(--on-hero-soft)}
+.hero .big{display:flex;align-items:baseline;gap:8px}
+.hero .big b{font-family:var(--head);font-size:clamp(64px,7vw,92px);line-height:.95;font-weight:700;font-variant-numeric:tabular-nums}
+html[data-theme="dark"] .hero .big b{color:#f3e2bc}
+.hero .big span,.hero .d{font-size:16px;color:var(--on-hero-soft)}
+.hero .scale{margin-top:auto}
+.hero .ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--on-hero-soft);margin-bottom:8px}
+.hero .track{position:relative;height:14px;border-radius:7px;background:var(--hero-track)}
+.hero .fill{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--hero-fill)}
+.hero .mark{position:absolute;top:-4px;width:3px;height:22px;border-radius:2px;background:#fff}
+.hero .src{font-size:13px;color:var(--on-hero-soft);margin-top:8px}
+.tile{border-radius:24px;padding:20px 22px;display:flex;flex-direction:column;border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink)}
+.tile .row1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--ico);color:var(--accent,#2f3e9e);display:flex;align-items:center;justify-content:center}
+.tile .l{font-size:14px;color:var(--muted);margin-top:12px}
+.tile .v{display:flex;align-items:baseline;gap:8px}
+.tile .v b{font-family:var(--head);font-size:40px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile .v span,.tile .d{font-size:14px;color:var(--muted)}
+.tone-mint{background:var(--mint)}.tone-mint .ico{color:var(--mint-ink)}
+.tone-sky{background:var(--sky)}.tone-sky .ico{color:var(--sky-ink)}
+.tone-lilac{background:var(--lilac)}.tone-lilac .ico{color:var(--lilac-ink)}
+.tone-sand{background:var(--sand)}.tone-sand .ico{color:var(--sand-ink)}
+.tone-bad{background:var(--rose)}.tone-bad .ico{color:var(--rose-ink)}
+.tone-indigo{background:var(--wash)}.tone-indigo .ico{color:var(--wash-ink)}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.pass{background:var(--pass-bg);color:var(--pass-ink)}.fail{background:var(--fail-bg);color:var(--fail-ink)}
+.grid2,.grid3{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+.big3{flex:3 1 560px}.side{flex:2 1 360px;display:flex;flex-direction:column;gap:16px}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:12px}.hd h2{margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--muted)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:baseline}
+.sw.appt{background:var(--plot)}.sw.walk{background:var(--plot-2)}
+.sw.series{height:3px;width:14px;background:var(--plot);border-radius:2px}
+.sw.target{height:0;width:14px;border-top:2px dashed var(--bad);background:transparent;border-radius:0}
+.hours{display:flex;align-items:flex-end;gap:6px;height:220px}
+.hcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:2px}
+.hcol span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.hbar{width:100%}
+.hbar.walk{background:var(--plot-2);border-radius:6px 6px 0 0}
+.hbar.appt{background:var(--plot);border-radius:0 0 4px 4px}
+.hbar.solo{border-radius:6px}
+.hlab{display:flex;gap:6px;margin-top:8px}.hlab div{flex:1;text-align:center;font-size:12px;color:var(--muted)}
+.note{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.trend svg{display:block;width:100%;height:auto}
+.gridline{stroke:var(--line)}
+.axis{fill:var(--muted);font-size:12px}
+.area{fill:var(--plot);fill-opacity:.12}
+.series{fill:none;stroke:var(--plot);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.targetline{stroke:var(--bad);stroke-width:2;stroke-dasharray:7 5}
+.pt{fill:var(--plot)}
+.pt-last{fill:var(--card);stroke:var(--plot);stroke-width:3}
+.lastlab{fill:var(--plot-ink);font-size:14px;font-weight:600}
+.step{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:start}
+.step .rail{display:flex;flex-direction:column;align-items:center;height:100%}
+.step .dot{width:14px;height:14px;border-radius:50%;margin-top:4px;flex:none;background:var(--plot)}
+.step .dot.hot{background:var(--bad)}
+.step .line{flex:1;width:2px;background:var(--line);min-height:18px}
+.step .txt{padding-bottom:12px}
+.step .txt b{font-size:16px;font-weight:600}
+.step .meta{font-size:13px;color:var(--muted)}
+.mins{padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap;background:var(--soft);color:var(--indigo);font-variant-numeric:tabular-nums}
+.mins.hot{background:var(--badbg);color:var(--badink)}
+.flow{margin-top:8px;padding-top:16px;border-top:1px solid var(--line)}
+.flow h3{margin:0 0 12px;font-family:var(--head);font-size:16px}
+.fbar{display:grid;grid-template-columns:minmax(72px,116px) minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:8px;font-size:14px}
+.fbar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{background:var(--soft);border-radius:999px;height:10px;overflow:hidden}
+.fill{height:100%;border-radius:999px;background:var(--indigo2)}
+.fill.hot{background:var(--bad)}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.alerts{background:var(--badbg)}
+.alerts h2{color:var(--badink)}
+.al{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px 0;border-top:1px solid var(--alert-line)}
+.al .val{font-family:var(--head);font-size:24px;font-weight:700;color:var(--alert-val);white-space:nowrap}
+.al .src{font-size:13px;color:var(--alert-src)}
+.li{padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.li .top2{display:flex;justify-content:space-between;gap:8px}
+.li .track{margin-top:8px;height:8px}
+.muted{color:var(--muted)}
+.donut{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.donut svg{flex:none}
+.donut-n{font-family:var(--head);font-size:28px;font-weight:700;fill:var(--ink)}
+.donut-u{font-size:13px;fill:var(--muted)}
+.lg{flex:1 1 180px;display:flex;flex-direction:column;gap:8px}
+.lg div{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px}
+.lg div span:nth-child(2){overflow-wrap:anywhere}
+.dept{margin-bottom:12px}.dept .top2{display:flex;justify-content:space-between;gap:8px;font-size:14px}.dept .top2 span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dept .track{margin-top:4px;height:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 14px;border-radius:16px;font-size:14px;line-height:1.4;max-width:100%;overflow-wrap:anywhere}
+.c0{background:var(--chip0-bg);color:var(--chip0)}.c1{background:var(--chip1-bg);color:var(--chip1)}.c2{background:var(--chip2-bg);color:var(--chip2)}.c3{background:var(--chip3-bg);color:var(--chip3)}.c4{background:var(--chip4-bg);color:var(--chip4)}
+.appt-box{margin-top:16px;padding:16px;border-radius:18px;background:var(--appt-bg);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.appt-k{font-size:13px;color:var(--appt-sub)}
+.appt-l{font-weight:600;color:var(--appt-ink)}
+.appt-box b{font-family:var(--head);font-size:34px;font-weight:700;color:var(--appt-ink);font-variant-numeric:tabular-nums}
+.empty{padding:48px 20px;text-align:center;color:var(--muted);font-size:18px}
+.demo-badge{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--soft);color:var(--plot);border:1px solid var(--line);vertical-align:middle}
+.demo-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c3)}
+footer{font-size:13px;color:var(--muted);padding:0 4px}
+footer p{margin:0 0 4px}
+@media(min-width:768px){
+  .grid2,.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .top{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{grid-column:1 / -1}
+}
+@media(min-width:1100px){
+  .grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .top{grid-template-columns:minmax(280px,1.2fr) minmax(0,1fr) minmax(0,1fr)}
+  .hero{grid-column:1;grid-row:1 / span 2}
+}
+@media(max-width:600px){.fbar{grid-template-columns:92px minmax(0,1fr) 80px}.hcol span,.hlab div{font-size:12px}.hcol span.skip{visibility:hidden}.hours{gap:4px}.hlab{gap:4px}}
+@media(prefers-reduced-motion:reduce){button,select{transition:none}.iconbtn:hover,.seg button:active{transform:none}}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  html[data-theme="dark"]{color-scheme:light;--bg:#fff;--ink:#141a33;--muted:#4b5578;--soft:#e7ebf5;--line:#e3e7f1;--card:#fff;--plot:#2f3e9e;--plot-2:#7b86c4;--plot-ink:#141a33;--bad:#e8590c;--badbg:#ffe9dc;--badink:#8f3205;--indigo:#2f3e9e;--indigo2:#5c6fe0;--on-hero:#fff;--on-hero-soft:#dfe3ff;--c1:#2f3e9e;--c2:#5c6fe0;--c3:#14a38b;--c4:#f2a43a;--c5:#e8590c;--c6:#8b93b8;--pass-bg:#cdeedf;--pass-ink:#0b4d3a;--fail-bg:#ffd8c2;--fail-ink:#7a2a06;--appt-bg:#e3f6ef;--appt-ink:#0e6b52;--appt-sub:#1f5143;--hero-track:#4a58b8;--hero-fill:#ffb38a}
+  html[data-theme="dark"] .hero{background:#2f3e9e;color:#fff;border:0}
+  html[data-theme="dark"] .hero .big b{color:#fff}
+  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body::before,.ctrl,.skip{display:none}
+  .wrap{padding:0}
+  .card,.hero,.tile,.alerts{break-inside:avoid;box-shadow:none}
+  .card{border:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+<div class="wrap">
+<header>
+<div>
+<div class="sub">โรงพยาบาลนาคู จ.กาฬสินธุ์ · งานผู้ป่วยนอก <span class="demo-badge" title="แสดงผลด้วยชุดข้อมูลจำลอง ไม่เปิดเผยข้อมูลผู้ป่วยจริง">ข้อมูลจำลอง (Demo)</span></div>
+<h1 id="headline">แดชบอร์ดผู้ป่วยนอก (OPD) โรงพยาบาลนาคู</h1>
+<div class="sub" id="periodline"></div>
+</div>
+<div class="ctrl">
+<div class="seg" role="group" aria-label="ช่วงเวลา">
+<button id="btn-day" type="button" aria-pressed="true">รายวัน</button>
+<button id="btn-month" type="button" aria-pressed="false">รายเดือน</button>
+</div>
+<div class="seg" role="group" aria-label="ธีม">
+<button id="btn-light" type="button" aria-pressed="false">สว่าง</button>
+<button id="btn-dark" type="button" aria-pressed="true">มืด</button>
+</div>
+<label class="sel" for="period">ช่วงที่แสดง<select id="period"></select></label>
+<button class="iconbtn" id="btn-print" type="button" aria-label="พิมพ์หรือบันทึกเป็น PDF" title="พิมพ์ / PDF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></button>
+</div>
+</header>
+<main id="main" tabindex="-1" style="display:flex;flex-direction:column;gap:16px">
+<article class="card">
+<h2>ภาพรวมแดชบอร์ดผู้ป่วยนอก (OPD Dashboard) โรงพยาบาลนาคู จังหวัดกาฬสินธุ์</h2>
+<p>ระบบติดตามคุณภาพบริการและเวลารอคอยงานผู้ป่วยนอก (Outpatient Department) โรงพยาบาลนาคู อำเภอนาคู จังหวัดกาฬสินธุ์ ออกแบบเพื่อวิเคราะห์ความคล่องตัวของการให้บริการผู้ป่วยนอกแบบรายวันและรายเดือน (ฉบับสาธิตข้อมูลจำลองสาธารณะ)</p>
+<ul>
+<li><strong>ตัวชี้วัดหลัก (KPIs):</strong> เวลารวมเฉลี่ยต่อราย (เป้าหมายไม่เกิน 60 นาที), สัดส่วนผู้รับบริการจบบริการภายใน 2 ชั่วโมง (เป้าหมายไม่น้อยกว่า 80%), จำนวนครั้งบริการ (Visit OPD), จำนวนผู้ป่วยไม่ซ้ำ และเวลารอพบแพทย์เฉลี่ย</li>
+<li><strong>สถิติรายชั่วโมงและแนวโน้ม:</strong> กราฟจำนวนผู้ป่วยตามช่วงเวลาเปิด Visit แยกผู้ป่วยตรงวันนัดและไม่พบวันนัด พร้อมกราฟแนวโน้มเวลารอคอยย้อนหลัง 22 วันทำการ และ 12 เดือน</li>
+<li><strong>เส้นทางผู้ป่วยนอก 7 ขั้นตอน:</strong> เปิด Visit ถึงซักประวัติ, ส่งตรวจ, รอผล LAB, รอแพทย์เริ่มตรวจ, บันทึกบริการ, จ่ายยา และออกใบเสร็จ</li>
+<li><strong>ข้อมูลจำแนกคลินิกและสิทธิ:</strong> สัดส่วนสิทธิการรักษา, แผนกที่รับบริการสูงสุด 10 อันดับ, เวลารอแพทย์แยกแผนก, โรคหลักที่พบบ่อย (Top 5 ICD-10) และอัตราการมาตามนัด</li>
+</ul>
+</article>
+</main>
+</div>
+<script src="data.js"></script>
+<script>
+{
+const DATA = window.DASHBOARD_DATA || {days: {}, months: {}};
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const fmt = v => v === null || v === undefined ? '–' : Number(v).toLocaleString('th-TH', {maximumFractionDigits: 1});
+const state = {mode: 'day', key: null};
+const pool = () => state.mode === 'day' ? DATA.days : DATA.months;
+const keys = () => Object.keys(pool()).sort().reverse();
+const TH_MONTH = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+const ICON = {
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  check: '<path d="M20 6L9 17l-5-5"/>',
+  people: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  visit: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+  wait: '<path d="M5 22h14M5 2h14M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2"/>'
+};
+const svgIcon = name => '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[name] + '</svg>';
+
+function label(s) {
+  const p = s.period;
+  if (!p.partial || !p.data_through) return p.label_th;
+  const [y, m, d] = p.data_through.split('-').map(Number);
+  return p.label_th + ' (ถึง ' + d + ' ' + TH_MONTH[m - 1] + ')';
+}
+function defaultKey(ks) {
+  if (state.mode === 'month') { const full = ks.find(k => !pool()[k].period.partial); if (full) return full; }
+  return ks[0] || null;
+}
+function previousKey(key) {
+  if (state.mode === 'day') {
+    const d = new Date(key + 'T00:00:00'); d.setDate(d.getDate() - 1);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  const [y, m] = key.split('-').map(Number);
+  return m === 1 ? (y - 1) + '-12' : y + '-' + String(m - 1).padStart(2, '0');
+}
+function delta(cur, prev, field, unit) {
+  if (cur.period.partial || (prev && prev.period.partial)) return '';
+  const a = cur.kpi[field], b = prev && prev.kpi ? prev.kpi[field] : null;
+  if (a === null || a === undefined || b === null || b === undefined) return '';
+  const diff = Math.round((a - b) * 10) / 10;
+  if (diff === 0) return 'เท่ากับ' + (state.mode === 'day' ? 'วันก่อน' : 'เดือนก่อน');
+  return (diff > 0 ? '▲ ' : '▼ ') + fmt(Math.abs(diff)) + ' ' + unit + ' จาก' + (state.mode === 'day' ? 'วันก่อน' : 'เดือนก่อน');
+}
+const two = (...a) => a.filter(Boolean).join(' · ');
+function pill(status) {
+  if (status === 'pass') return '<span class="pill pass">ผ่านเป้า</span>';
+  if (status === 'fail') return '<span class="pill fail">ต้องปรับปรุง</span>';
+  return '';
+}
+const targetNote = info => info ? 'เป้าหมาย ' + info.target_text + (info.source ? ' · ' + info.source : '') : '';
+const targetValue = info => { const m = info && /[\d.]+/.exec(info.target_text || ''); return m ? Number(m[0]) : null; };
+
+// Trend points ending at `key`: weekdays only for days (22), last 12 months for months; null values dropped.
+function trendSeries(kind, key) {
+  const src = kind === 'day' ? DATA.days : DATA.months;
+  let ks = Object.keys(src).filter(k => k <= key).sort();
+  if (kind === 'day') ks = ks.filter(k => { const w = new Date(k + 'T00:00:00').getDay(); return w >= 1 && w <= 5; });
+  ks = ks.slice(kind === 'day' ? -22 : -12);
+  return ks.map(k => {
+    const s = src[k], v = s && s.kpi ? s.kpi.total_avg_min : null;
+    let lab;
+    if (kind === 'day') { const [y, m, d] = k.split('-').map(Number); lab = d + ' ' + TH_MONTH[m - 1]; }
+    else { const [y, m] = k.split('-').map(Number); lab = TH_MONTH[m - 1] + ' ' + String(y + 543).slice(2); }
+    const thru = s && s.period && s.period.partial ? s.period.data_through : null;
+    if (thru) { const [ty, tm, td] = thru.split('-').map(Number); lab += ' (ถึง ' + td + ' ' + TH_MONTH[tm - 1] + ')'; }
+    return {key: k, label: lab, value: v === null || v === undefined ? null : Number(v), partial: !!(s && s.period && s.period.partial)};
+  }).filter(p => p.value !== null && Number.isFinite(p.value));
+}
+
+function headline(s) {
+  const k = s.kpi;
+  if (!k.visits) return 'ไม่มีข้อมูลผู้ป่วยนอกในช่วงนี้';
+  const t = (s.alerts || []).find(a => a.kpi === 'total_avg_min');
+  if (k.total_avg_min !== null && t) return 'เวลารวมเฉลี่ย ' + fmt(k.total_avg_min) + ' นาที ยังไม่ถึงเป้า (' + t.target_text + ')';
+  if (k.total_avg_min !== null) return 'เวลารวมเฉลี่ย ' + fmt(k.total_avg_min) + ' นาที ผู้ป่วยนอก ' + fmt(k.visits) + ' ครั้ง';
+  return 'ผู้ป่วยนอก ' + fmt(k.visits) + ' ครั้ง';
+}
+
+function heroCard(s, prev) {
+  const k = s.kpi, st = (s.status || {}).total_avg_min, info = (s.targets_info || {}).total_avg_min;
+  const tv = targetValue(info), v = k.total_avg_min;
+  const max = Math.max(180, Math.ceil(((v || 0) * 1.1) / 30) * 30);
+  const fill = v === null ? 0 : Math.min(v / max, 1) * 100;
+  const over = tv !== null && v !== null && v > tv ? 'เกินเป้า ' + fmt(Math.round((v - tv) * 10) / 10) + ' นาที' : '';
+  return '<div class="hero"><div class="lab"><span>' + svgIcon('clock') + 'เวลารวมเฉลี่ยต่อราย</span>' + pill(st) + '</div>' +
+    '<div class="big"><b>' + esc(fmt(v)) + '</b><span>นาที</span></div>' +
+    '<div class="d">' + esc(two(info ? 'เป้าหมาย ' + info.target_text : '', over, delta(s, prev, 'total_avg_min', 'นาที'))) + '</div>' +
+    '<div class="d">คำนวณได้ ' + esc(fmt(k.total_usable)) + ' ครั้ง · คำนวณไม่ได้ ' + esc(fmt(k.visits - k.total_usable)) + ' ครั้ง</div>' +
+    '<div class="scale"><div class="ticks"><span>0</span>' + (tv !== null ? '<span>เป้า ' + esc(fmt(tv)) + '</span>' : '') + '<span>' + max + ' นาที</span></div>' +
+    '<div class="track"><div class="fill" style="width:' + fill.toFixed(1) + '%"></div>' + (tv !== null ? '<div class="mark" style="left:calc(' + (tv / max * 100).toFixed(1) + '% - 1px)"></div>' : '') + '</div>' +
+    (info && info.source ? '<div class="src">' + esc(info.source) + '</div>' : '') + '</div></div>';
+}
+
+function tile(o) {
+  return '<div class="tile ' + o.tone + '"><div class="row1"><span class="ico">' + svgIcon(o.icon) + '</span>' + (o.pill || '') + '</div>' +
+    '<div class="l">' + esc(o.label) + '</div><div class="v"><b>' + esc(fmt(o.value)) + '</b><span>' + esc(o.unit) + '</span></div>' +
+    o.notes.filter(Boolean).map(n => '<div class="d">' + esc(n) + '</div>').join('') + '</div>';
+}
+
+function topSection(s, prev) {
+  const k = s.kpi, st = s.status || {}, ti = s.targets_info || {};
+  const w = st.within_2h_pct;
+  const tiles = [
+    tile({label: 'จบบริการภายใน 2 ชม.', value: k.within_2h_pct, unit: '%', icon: 'check', pill: pill(w),
+      tone: w === 'fail' ? 'tone-bad' : w === 'pass' ? 'tone-mint' : 'tone-indigo',
+      notes: [two(fmt(k.within_2h) + ' จาก ' + fmt(k.total_usable) + ' ครั้งที่คำนวณได้', delta(s, prev, 'within_2h_pct', 'จุด')), targetNote(ti.within_2h_pct)]}),
+    tile({label: 'Visit OPD', value: k.visits, unit: 'ครั้ง', icon: 'visit', tone: 'tone-sky',
+      notes: [delta(s, prev, 'visits', 'ครั้ง'), 'Visit ER (อ้างอิง) ' + fmt(k.er_visits) + ' ครั้ง ไม่รวมในตัวชี้วัด' + (delta(s, prev, 'er_visits', 'ครั้ง') ? ' (' + delta(s, prev, 'er_visits', 'ครั้ง') + ')' : '')]}),
+    tile({label: 'ผู้ป่วยไม่ซ้ำ', value: k.people, unit: 'คน', icon: 'people', tone: 'tone-lilac',
+      notes: [delta(s, prev, 'people', 'คน'), 'ใหม่ ' + fmt(k.new_people) + ' · เก่า ' + fmt(k.returning_people) + ' · ไม่ระบุวันลงทะเบียน ' + fmt(k.unclassified_people),
+        two(delta(s, prev, 'new_people', 'คน') ? 'ใหม่ ' + delta(s, prev, 'new_people', 'คน') : '', delta(s, prev, 'returning_people', 'คน') ? 'เก่า ' + delta(s, prev, 'returning_people', 'คน') : '')]}),
+    tile({label: 'รอพบแพทย์เฉลี่ย', value: k.doctor_wait_avg_min, unit: 'นาที', icon: 'wait', tone: 'tone-sand',
+      notes: [delta(s, prev, 'doctor_wait_avg_min', 'นาที'), 'ซักประวัติเสร็จถึงแพทย์เริ่มตรวจ · คำนวณได้ ' + fmt(k.doctor_wait_usable) + ' ครั้ง']})
+  ];
+  return '<section class="top">' + heroCard(s, prev) + tiles.join('') + '</section>';
+}
+
+function hoursCard(s) {
+  const used = s.hours.filter(h => h.visits > 0).map(h => h.hour);
+  const lo = Math.min(6, ...used), hi = Math.max(18, ...used);
+  const hs = s.hours.filter(h => h.hour >= lo && h.hour <= hi);
+  const max = Math.max(1, ...hs.map(h => h.visits));
+  const peak = s.peak_hour;
+  const title = peak ? 'คนไข้มากสุด ' + String(peak.hour).padStart(2, '0') + ':00–' + String(peak.hour + 1).padStart(2, '0') + ':00 น. (' + fmt(peak.visits) + ' ครั้ง)' : 'คนไข้ตามชั่วโมง';
+  return '<div class="card"><div class="hd"><h2>' + esc(title) + '</h2><div class="legend"><span><span class="sw appt"></span>ตรงวันนัด</span><span><span class="sw walk"></span>ไม่พบวันนัด</span></div></div><div class="hours">' +
+    hs.map(h => { const walk = h.visits - h.appointment_matched; return '<div class="hcol" title="' + esc(h.hour + ':00 น. ' + h.visits + ' ครั้ง') + '"><span' + (peak && h.hour === peak.hour || h.hour % 3 === 0 ? '' : ' class="skip"') + '>' + (h.visits ? esc(fmt(h.visits)) : '') + '</span>' +
+      '<div class="hbar walk' + (h.appointment_matched ? '' : ' solo') + '" style="height:' + (walk / max * 180).toFixed(1) + 'px"></div>' +
+      '<div class="hbar appt' + (walk ? '' : ' solo') + '" style="height:' + (h.appointment_matched / max * 180).toFixed(1) + 'px"></div></div>'; }).join('') +
+    '</div><div class="hlab">' + hs.map(h => '<div>' + String(h.hour).padStart(2, '0') + '</div>').join('') + '</div><p class="note">นับตามเวลาเปิด Visit · ตรงวันนัด = มีนัดของผู้ป่วยคนเดียวกันในวันเดียวกัน</p></div>';
+}
+
+function trendCard(s) {
+  const pts = trendSeries(state.mode, state.key);
+  const info = (s.targets_info || {}).total_avg_min, tv = targetValue(info);
+  const unitText = state.mode === 'day' ? pts.length + ' วันทำการ' : pts.length + ' เดือน';
+  const head = '<div class="hd"><h2>แนวโน้มเวลารวมเฉลี่ย ' + esc(unitText) + '</h2><div class="legend"><span><span class="sw series"></span>เวลารวมเฉลี่ย (นาที)</span>' +
+    (tv !== null ? '<span><span class="sw target"></span>เป้า ' + esc(fmt(tv)) + ' นาที</span>' : '') + '</div></div>';
+  if (pts.length < 2) return '<div class="card trend">' + head + '<p class="note">ข้อมูลย้อนหลังยังไม่พอวาดแนวโน้ม (ต้องมีอย่างน้อย 2 ช่วง)</p></div>';
+  const W = innerWidth < 600 ? 360 : 600, H = 230, L = 40, R = 16, T = 14, B = 34, pw = W - L - R, ph = H - T - B;
+  const top = Math.max(...pts.map(p => p.value), tv || 0);
+  const ymax = Math.max(60, Math.ceil(top * 1.15 / 30) * 30);
+  const x = i => L + i * pw / (pts.length - 1), y = v => T + ph - v / ymax * ph;
+  const grid = [0, ymax / 3, ymax * 2 / 3, ymax].map(g => '<line class="gridline" x1="' + L + '" y1="' + y(g).toFixed(1) + '" x2="' + (W - R) + '" y2="' + y(g).toFixed(1) + '"></line><text class="axis" x="' + (L - 8) + '" y="' + (y(g) + 4).toFixed(1) + '" text-anchor="end">' + Math.round(g) + '</text>').join('');
+  const line = pts.map((p, i) => x(i).toFixed(1) + ',' + y(p.value).toFixed(1)).join(' ');
+  const area = L + ',' + y(0).toFixed(1) + ' ' + line + ' ' + x(pts.length - 1).toFixed(1) + ',' + y(0).toFixed(1);
+  const last = pts[pts.length - 1], lx = x(pts.length - 1), ly = y(last.value);
+  const mid = Math.floor((pts.length - 1) / 2);
+  const xl = [[0, 'start'], [mid, 'middle'], [pts.length - 1, 'end']].filter((a, i, arr) => arr.findIndex(b => b[0] === a[0]) === i)
+    .map(([i, anchor]) => '<text class="axis" x="' + x(i).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="' + anchor + '">' + esc(pts[i].label) + '</text>').join('');
+  const target = tv !== null ? '<line class="targetline" x1="' + L + '" y1="' + y(tv).toFixed(1) + '" x2="' + (W - R) + '" y2="' + y(tv).toFixed(1) + '"></line>' : '';
+  const aria = 'กราฟเส้นเวลารวมเฉลี่ย ' + unitText + ' จาก ' + fmt(pts[0].value) + ' ถึง ' + fmt(last.value) + ' นาที';
+  return '<div class="card trend">' + head + '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '">' + grid +
+    '<polygon class="area" points="' + area + '"></polygon>' + target +
+    '<polyline class="series" points="' + line + '" fill="none"></polyline>' +
+    pts.map((p, i) => '<circle class="pt" cx="' + x(i).toFixed(1) + '" cy="' + y(p.value).toFixed(1) + '" r="2.6"><title>' + esc(p.label + ' ' + fmt(p.value) + ' นาที') + '</title></circle>').join('') +
+    '<circle class="pt-last" cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="6"></circle>' +
+    '<text class="lastlab" x="' + (lx - 10).toFixed(1) + '" y="' + Math.max(T + 12, ly - 12).toFixed(1) + '" text-anchor="end">' + esc(fmt(last.value)) + ' นาที</text>' + xl +
+    '</svg><p class="note">แต่ละจุดคือค่าเฉลี่ยของ' + (state.mode === 'day' ? 'วัน (เฉพาะวันจันทร์–ศุกร์)' : 'เดือน') + ' ช่วงที่ไม่มีเวลาที่คำนวณได้จะไม่แสดง</p></div>';
+}
+
+function journeyCard(s) {
+  const usable = s.steps.filter(x => x.avg_min !== null);
+  const worst = usable.length ? usable.reduce((a, b) => (b.avg_min > a.avg_min ? b : a)) : null;
+  const title = worst ? 'คอขวด: ' + worst.label + ' เฉลี่ย ' + fmt(worst.avg_min) + ' นาที' : 'เส้นทางคนไข้';
+  const steps = s.steps.map((x, i) => {
+    const hot = x.status === 'fail' || (x.status !== 'pass' && x.avg_min !== null && x.avg_min > 40);
+    return '<div class="step"><div class="rail"><span class="dot' + (hot ? ' hot' : '') + '"></span>' + (i < s.steps.length - 1 ? '<span class="line"></span>' : '') + '</div>' +
+      '<div class="txt"><b>' + esc(x.label) + '</b><div class="meta">' + esc(x.source) + ' · คำนวณได้ ' + esc(fmt(x.usable)) + ' · คำนวณไม่ได้ ' + esc(fmt(x.missing + x.negative)) +
+      (x.target ? ' · เป้า ' + esc(({'<=': '≤', '>=': '≥', '<': '<', '>': '>'})[x.target.op] || x.target.op || '≤') + ' ' + esc(fmt(x.target.value)) + ' นาที' + (x.target.source ? ' · ' + esc(x.target.source) : '') : '') + '</div>' + (x.target ? pill(x.status) : '') + '</div>' +
+      '<span class="mins' + (hot ? ' hot' : '') + '">' + esc(fmt(x.avg_min)) + ' นาที</span></div>';
+  }).join('');
+  const pharm = s.flow.find(f => f.point === 6);
+  const ftitle = pharm && pharm.pct_of_first !== null ? 'เส้นทางบริการ: จ่ายยา ' + fmt(pharm.pct_of_first) + '% ของผู้เปิด Visit' : 'เส้นทางบริการ';
+  const flow = s.flow.map(f => '<div class="fbar"><span title="' + esc(f.label) + '">' + esc(f.label) + '</span><div class="track"><div class="fill" style="width:' + (f.pct_of_first || 0) + '%"></div></div><span class="num">' + esc(fmt(f.visits)) + ' <span class="muted">' + esc(f.pct_of_first === null ? '' : fmt(f.pct_of_first) + '%') + '</span></span></div>').join('');
+  return '<div class="card big3"><h2>' + esc(title) + '</h2><div class="note" style="margin:-6px 0 14px">จุดสีส้ม = นานกว่า 40 นาที หรือไม่ผ่านเป้าที่ตั้งไว้</div>' + steps +
+    '<div class="flow"><h3>' + esc(ftitle) + '</h3>' + flow + '<p class="note">จำนวนครั้งที่พบเวลาบันทึกในแต่ละจุด บาง Visit ผ่านเพียงบางจุด · คำนวณไม่ได้ = ไม่มีเวลาบันทึก เป็น 00:00 หรือเวลาปลายก่อนเวลาต้น ไม่นับเป็นรอ 0 นาที · ขั้นผล LAB นับเฉพาะ Visit ที่มีใบสั่ง LAB</p></div></div>';
+}
+
+function sideCards(s) {
+  const al = s.alerts || [];
+  const alertHtml = al.length ? al.map(a => '<div class="al"><div><div><b>' + esc(a.label) + '</b></div><div class="src">เป้าหมาย ' + esc(a.target_text) + (a.source ? ' · ' + esc(a.source) : '') + '</div></div><div class="val">' + esc(fmt(a.value) + ' ' + (a.unit || '')) + '</div></div>').join('') : '<p class="note">ไม่มีตัวชี้วัดที่ต่ำกว่าเป้าในช่วงนี้</p>';
+  const maxW = Math.max(1, ...s.department_wait.map(d => d.doctor_wait_avg_min || 0));
+  const dw = s.department_wait.map(d => '<div class="li"><div class="top2"><span>' + esc(d.label) + ' <span class="muted">' + esc(fmt(d.visits)) + ' ครั้ง</span></span><span class="num"><b>' + esc(fmt(d.doctor_wait_avg_min)) + '</b> นาที</span></div>' +
+    '<div class="track"><div class="fill' + ((d.doctor_wait_avg_min || 0) > 60 ? ' hot' : '') + '" style="width:' + ((d.doctor_wait_avg_min || 0) / maxW * 100).toFixed(1) + '%"></div></div></div>').join('');
+  return '<div class="side"><div class="card alerts"><h2>ประเด็นติดตาม</h2>' + alertHtml + '</div><div class="card"><h2>รอพบแพทย์รายแผนก</h2><div class="note" style="margin:-6px 0 8px">5 แผนกที่มีผู้ป่วยมากที่สุด · ซักประวัติเสร็จ (service11) ถึงแพทย์เริ่มตรวจ (service5)</div>' + dw + '</div></div>';
+}
+
+function bottomCards(s) {
+  const k = s.kpi, pal = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)', 'var(--c6)'];
+  const total = s.rights.reduce((a, r) => a + r.visits, 0) || 1, C = 2 * Math.PI * 58;
+  let acc = 0;
+  const segs = s.rights.map((r, i) => { const len = r.visits / total * C; const seg = '<circle cx="80" cy="80" r="58" fill="none" stroke="' + pal[i % pal.length] + '" stroke-width="24" stroke-dasharray="' + Math.max(len - 2, 0).toFixed(1) + ' ' + C.toFixed(1) + '" stroke-dashoffset="' + (-acc).toFixed(1) + '" transform="rotate(-90 80 80)"><title>' + esc(r.label + ' ' + r.visits + ' ครั้ง') + '</title></circle>'; acc += len; return seg; }).join('');
+  const legend = s.rights.map((r, i) => '<div><span class="sw" style="background:' + pal[i % pal.length] + ';margin:0"></span><span>' + esc(r.label) + '</span><span class="num"><b>' + esc(fmt(r.visits)) + '</b> <span class="muted">' + esc(k.visits ? fmt(r.visits / k.visits * 100) + '%' : '') + '</span></span></div>').join('');
+  const top = s.rights[0];
+  const rights = '<div class="card"><h2>สิทธิการรักษา</h2><div class="donut"><svg width="150" height="150" viewBox="0 0 160 160" role="img" aria-label="' + esc('สัดส่วนสิทธิการรักษา' + (top ? ' มากที่สุด ' + top.label : '')) + '">' + segs +
+    '<text class="donut-n" x="80" y="82" text-anchor="middle">' + esc(fmt(k.visits)) + '</text><text class="donut-u" x="80" y="104" text-anchor="middle">ครั้ง</text></svg><div class="lg">' + legend + '</div></div></div>';
+  const maxD = Math.max(1, ...s.departments.map(d => d.visits));
+  const depts = '<div class="card"><h2>แผนกที่รับบริการ (Top 10)</h2>' + s.departments.map(d => '<div class="dept"><div class="top2"><span title="' + esc(d.label) + '">' + esc(d.label) + '</span><b class="num">' + esc(fmt(d.visits)) + '</b></div><div class="track"><div class="fill" style="width:' + (d.visits / maxD * 100).toFixed(1) + '%"></div></div></div>').join('') + '</div>';
+  const ap = s.appointments;
+  const dx = '<div class="card"><h2>โรคหลัก (Top 5)</h2><div class="chips">' + s.diagnoses.map((x, i) => '<span class="chip c' + (i % 5) + '"><b>' + esc(fmt(x.visits)) + '</b> ' + esc(x.label) + ' <span style="opacity:.8">' + esc(x.code) + '</span></span>').join('') + '</div>' +
+    '<div class="appt-box"><div><div class="appt-k">การนัดหมาย</div><div class="appt-l">มาตามนัด ' + esc(fmt(ap.attended)) + ' จาก ' + esc(fmt(ap.booked)) + ' รายการ</div></div><b>' + esc(ap.attended_pct === null ? '–' : fmt(ap.attended_pct) + '%') + '</b></div></div>';
+  return '<section class="grid3">' + rights + depts + dx + '</section>';
+}
+
+function footer(s) {
+  return '<footer><p>หน่วยนับ: ครั้งบริการ (VN) · วันอ้างอิงการรับบริการ · ไม่รวมผู้ป่วยฉุกเฉิน (ER) · ผู้ป่วยไม่ซ้ำนับภายในช่วงเวลาที่เลือก</p>' +
+    '<p>เวลารวม = เปิด Visit ถึงเวลาล่าสุดของบันทึกบริการ จ่ายยา หรือออกใบเสร็จ · รองรับมุมมองรายวัน รายเดือน และสลับธีมมืด/สว่าง</p>' +
+    '<p>ฉบับเผยแพร่สาธารณะ (Public Demo) · แสดงผลด้วยชุดข้อมูลจำลองเพื่อสาธิตระบบแดชบอร์ด OPD โรงพยาบาลนาคู จ.กาฬสินธุ์ ไม่มีการเปิดเผยข้อมูลผู้ป่วยหรือสถิติจริงจากระบบภายในโรงพยาบาล</p></footer>';
+}
+
+function syncTheme() {
+  const theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  document.getElementById('btn-light').setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+  document.getElementById('btn-dark').setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', theme === 'dark' ? '#07080b' : '#edf0f6');
+}
+function chooseTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem('opd-theme', theme); } catch (e) {}
+  syncTheme();
+}
+
+function render() {
+  const sel = document.getElementById('period');
+  const ks = keys();
+  document.getElementById('btn-day').setAttribute('aria-pressed', state.mode === 'day');
+  document.getElementById('btn-month').setAttribute('aria-pressed', state.mode === 'month');
+  syncTheme();
+  if (!ks.includes(state.key)) state.key = defaultKey(ks);
+  sel.innerHTML = ks.map(k => '<option value="' + esc(k) + '">' + esc(label(pool()[k])) + '</option>').join('');
+  const main = document.getElementById('main');
+  if (!state.key) {
+    document.getElementById('headline').textContent = 'ไม่มีข้อมูล';
+    document.getElementById('periodline').textContent = 'ยังไม่พบไฟล์ data.js หรือยังไม่ได้สร้างข้อมูล';
+    main.innerHTML = '<div class="card empty">ไม่มีข้อมูล</div>';
+    return;
+  }
+  sel.value = state.key;
+  const s = pool()[state.key], prev = pool()[previousKey(state.key)];
+  document.getElementById('headline').textContent = headline(s);
+  document.getElementById('periodline').textContent = label(s) + ' · ไม่รวม ER · ชุดข้อมูลจำลองเพื่อสาธิตระบบ (Public Demo)';
+  if (!s.kpi.visits) { main.innerHTML = '<div class="card empty">ไม่มีข้อมูลผู้ป่วยนอกในช่วงนี้</div>' + footer(s); return; }
+  main.innerHTML = topSection(s, prev) + '<section class="grid2">' + hoursCard(s) + trendCard(s) + '</section>' +
+    '<section class="row">' + journeyCard(s) + sideCards(s) + '</section>' + bottomCards(s) + footer(s);
+}
+
+document.getElementById('btn-day').addEventListener('click', () => { state.mode = 'day'; state.key = null; render(); });
+document.getElementById('btn-month').addEventListener('click', () => { state.mode = 'month'; state.key = null; render(); });
+document.getElementById('btn-light').addEventListener('click', () => chooseTheme('light'));
+document.getElementById('btn-dark').addEventListener('click', () => chooseTheme('dark'));
+document.getElementById('period').addEventListener('change', e => { state.key = e.target.value; render(); });
+document.getElementById('btn-print').addEventListener('click', () => window.print());
+let narrow = innerWidth < 600;
+window.addEventListener('resize', () => { if ((innerWidth < 600) !== narrow) { narrow = innerWidth < 600; render(); } });
+render();
+}
+</script>
+</body>
+</html>

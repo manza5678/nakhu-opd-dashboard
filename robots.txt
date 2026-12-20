@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://manza5678.github.io/nakhu-opd-dashboard/sitemap.xml
