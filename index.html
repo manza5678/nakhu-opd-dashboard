@@ -1,12 +1,9 @@
 <!DOCTYPE html>
-<html lang="th" data-theme="dark">
+<html lang="th" data-theme="light">
 <head>
-<script>
-try{var t=localStorage.getItem('opd-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}
-</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07080b">
+<meta name="theme-color" content="#edf0f6">
 <title>แดชบอร์ด OPD โรงพยาบาลนาคู | ระบบติดตามเวลารอคอยและสถิติผู้ป่วยนอก (Demo)</title>
 <meta name="description" content="แดชบอร์ดผู้ป่วยนอก (OPD Dashboard) โรงพยาบาลนาคู จังหวัดกาฬสินธุ์ ติดตามเวลารอคอยเฉลี่ย สัดส่วนจบบริการภายใน 2 ชั่วโมง จำนวนผู้รับบริการรายชั่วโมง เส้นทางผู้ป่วย 7 ขั้นตอน สิทธิการรักษา และการนัดหมาย (ฉบับสาธิตข้อมูลจำลอง)">
 <meta name="keywords" content="แดชบอร์ด OPD, โรงพยาบาลนาคู, รพ.นาคู, แดชบอร์ดผู้ป่วยนอก, OPD Dashboard, Nakhu Hospital, เวลารอคอยผู้ป่วยนอก, กาฬสินธุ์, ระบบข้อมูลโรงพยาบาล">
@@ -274,8 +271,8 @@ footer p{margin:0 0 4px}
 <button id="btn-month" type="button" aria-pressed="false">รายเดือน</button>
 </div>
 <div class="seg" role="group" aria-label="ธีม">
-<button id="btn-light" type="button" aria-pressed="false">สว่าง</button>
-<button id="btn-dark" type="button" aria-pressed="true">มืด</button>
+<button id="btn-light" type="button" aria-pressed="true">สว่าง</button>
+<button id="btn-dark" type="button" aria-pressed="false">มืด</button>
 </div>
 <label class="sel" for="period">ช่วงที่แสดง<select id="period"></select></label>
 <button class="iconbtn" id="btn-print" type="button" aria-label="พิมพ์หรือบันทึกเป็น PDF" title="พิมพ์ / PDF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></button>
@@ -295,6 +292,7 @@ footer p{margin:0 0 4px}
 </main>
 </div>
 <script src="data.js"></script>
+<script src="daily-sync.js"></script>
 <script>
 {
 const DATA = window.DASHBOARD_DATA || {days: {}, months: {}};
@@ -502,20 +500,19 @@ function bottomCards(s) {
 
 function footer(s) {
   return '<footer><p>หน่วยนับ: ครั้งบริการ (VN) · วันอ้างอิงการรับบริการ · ไม่รวมผู้ป่วยฉุกเฉิน (ER) · ผู้ป่วยไม่ซ้ำนับภายในช่วงเวลาที่เลือก</p>' +
-    '<p>เวลารวม = เปิด Visit ถึงเวลาล่าสุดของบันทึกบริการ จ่ายยา หรือออกใบเสร็จ · รองรับมุมมองรายวัน รายเดือน และสลับธีมมืด/สว่าง</p>' +
-    '<p>ฉบับเผยแพร่สาธารณะ (Public Demo) · แสดงผลด้วยชุดข้อมูลจำลองเพื่อสาธิตระบบแดชบอร์ด OPD โรงพยาบาลนาคู จ.กาฬสินธุ์ ไม่มีการเปิดเผยข้อมูลผู้ป่วยหรือสถิติจริงจากระบบภายในโรงพยาบาล</p></footer>';
+    '<p>เวลารวม = เปิด Visit ถึงเวลาล่าสุดของบันทึกบริการ จ่ายยา หรือออกใบเสร็จ · รองรับมุมมองรายวัน รายเดือน และสลับธีมสว่าง/มืด</p>' +
+    '<p>ฉบับเผยแพร่สาธารณะ (Public Demo) · ชุดข้อมูลจำลองอัปเดตอัตโนมัติทุกวันตามเวลาไทย · ไม่มีการเปิดเผยข้อมูลผู้ป่วยหรือสถิติจริงจากระบบภายในโรงพยาบาล</p></footer>';
 }
 
 function syncTheme() {
-  const theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
   document.getElementById('btn-light').setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
   document.getElementById('btn-dark').setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', theme === 'dark' ? '#07080b' : '#edf0f6');
 }
 function chooseTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  try { localStorage.setItem('opd-theme', theme); } catch (e) {}
+  document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
   syncTheme();
 }
 
@@ -537,7 +534,7 @@ function render() {
   sel.value = state.key;
   const s = pool()[state.key], prev = pool()[previousKey(state.key)];
   document.getElementById('headline').textContent = headline(s);
-  document.getElementById('periodline').textContent = label(s) + ' · ไม่รวม ER · ชุดข้อมูลจำลองเพื่อสาธิตระบบ (Public Demo)';
+  document.getElementById('periodline').textContent = label(s) + ' · ไม่รวม ER · ชุดข้อมูลจำลองอัปเดตอัตโนมัติรายวัน (Public Demo)';
   if (!s.kpi.visits) { main.innerHTML = '<div class="card empty">ไม่มีข้อมูลผู้ป่วยนอกในช่วงนี้</div>' + footer(s); return; }
   main.innerHTML = topSection(s, prev) + '<section class="grid2">' + hoursCard(s) + trendCard(s) + '</section>' +
     '<section class="row">' + journeyCard(s) + sideCards(s) + '</section>' + bottomCards(s) + footer(s);
@@ -551,6 +548,7 @@ document.getElementById('period').addEventListener('change', e => { state.key = 
 document.getElementById('btn-print').addEventListener('click', () => window.print());
 let narrow = innerWidth < 600;
 window.addEventListener('resize', () => { if ((innerWidth < 600) !== narrow) { narrow = innerWidth < 600; render(); } });
+window.__opdRender = () => { if (state.mode === 'day') state.key = null; render(); };
 render();
 }
 </script>
