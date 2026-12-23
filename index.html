@@ -1167,10 +1167,12 @@ function appointmentsCard(s) {
 // ---- The same figures as plain tables, for screen readers and for copying ----
 function tables(s) {
   const table = (name, head, rows) => `<div class="tbl" tabindex="0" role="region" aria-label="${esc(name)}"><table><caption>${esc(name)}</caption><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(([name, ...cells]) => `<tr><th scope="row">${[].concat(name).map((t, i) => i ? `<small>${esc(t)}</small>` : esc(t)).join('')}</th>${cells.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  let step = 'ขั้น', origin = () => [];
+  
   return `<details class="wrap tables"><summary>ดูตัวเลขทั้งหมดเป็นตาราง${icon('open')}</summary><div class="tbls">` +
     table('แนวโน้มเวลารวมเฉลี่ย', [state.mode === 'day' ? 'วันที่' : 'เดือน', 'นาที', 'Visit OPD'], trendSeries(state.mode, state.key).map(p => [p.label, fmt(p.value), fmt(p.kpi.visits)])) +
     table('ผู้ป่วยตามชั่วโมง', ['ช่วงเวลา', 'รวม', 'ตรงวันนัด', 'ไม่พบวันนัด'], hourWindow(s.hours).map(h => [hourRange(h.hour), fmt(h.visits), fmt(h.appointment_matched), fmt(h.visits - h.appointment_matched)])) +
-    table('เวลาแต่ละขั้น', ['ขั้น และที่มาของเวลา', 'นาทีเฉลี่ย', 'คำนวณได้', 'ไม่มีเวลาบันทึก', 'เวลาย้อนลำดับ'], s.steps.map(x => [[x.label, x.source], fmt(x.avg_min), fmt(x.usable), fmt(x.missing), fmt(x.negative)])) +
+    table('เวลาแต่ละขั้น', [step, 'นาทีเฉลี่ย', 'คำนวณได้', 'ไม่มีเวลาบันทึก', 'เวลาย้อนลำดับ'], s.steps.map(x => [[x.label, ...origin(x)], fmt(x.avg_min), fmt(x.usable), fmt(x.missing), fmt(x.negative)])) +
     table('จำนวนครั้งในแต่ละจุดบริการ', ['จุดบริการ', 'ครั้ง', '% ของผู้เปิด Visit'], s.flow.map(f => [f.label, fmt(f.visits), fmt(f.pct_of_first)])) + '</div></details>';
 }
 // The moving silk behind the headline. One thread is one visit: cool threads finished within two hours,
