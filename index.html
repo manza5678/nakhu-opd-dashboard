@@ -981,7 +981,7 @@ function trendPanel(s) {
   const lo = Math.max(0, Math.floor((low - step * .15) / step) * step), hi = Math.ceil((high + step * .15) / step) * step;
   const x = i => L + i * (W - L - R) / (pts.length - 1), y = v => T + (hi - v) / (hi - lo) * (H - T - B), n = pts.length - 1;
   let grid = '';
-  for (let g = lo; g <= hi; g += step) if (goal === null || Math.abs(y(g) - y(goal)) > 11) grid += `<path class="grid" d="M${L} ${y(g).toFixed(1)}H${W - R}"/><text class="ax" x="${L - 10}" y="${(y(g) + 4).toFixed(1)}" text-anchor="end">${fmt(g)}</text>`;
+  for (let g = lo; g <= hi; g += step) if (goal === null || Math.abs(y(g) - y(goal)) > 17) grid += `<path class="grid" d="M${L} ${y(g).toFixed(1)}H${W - R}"/><text class="ax" x="${L - 10}" y="${(y(g) + 4).toFixed(1)}" text-anchor="end">${fmt(g)}</text>`;
   const line = curve(pts.map((p, i) => [x(i), y(p.value)])), base = Number(y(goal === null ? lo : goal).toFixed(1));
   const area = `${line}L${x(n).toFixed(1)} ${base}L${L} ${base}Z`;
   const minute = (H - T - B) / (hi - lo), each = [1, 2, 5, 10, 20, 50].find(k => k * minute >= 4.4) || 100, gap = (each * minute).toFixed(3);
