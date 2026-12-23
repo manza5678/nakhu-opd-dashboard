@@ -126,7 +126,9 @@ b,strong{font-weight:600}
 /* ---- Woven bands ---- */
 .h0{fill:#171b5e}.h1{fill:#e6bb62}.h2{fill:#e1573a}.h3{fill:#63dcc2}
 .hem,.trim{display:block;pointer-events:none}
-.hem.flip{transform:scaleY(-1)}
+/* Overlaps the dark band by 1px: no hairline gap on screens with a fractional scale. */
+.hem{position:relative;margin-bottom:-1px}
+.hem.flip{margin:-1px 0 0;transform:scaleY(-1)}
 /* ---- Top bar ---- */
 .bar{position:sticky;top:0;z-index:30;background:var(--bar-bg)}
 .trim{position:absolute;left:0;top:100%;filter:drop-shadow(0 7px 7px rgba(20,26,90,.2))}
@@ -332,7 +334,9 @@ html[data-theme="dark"] .river-band{background:radial-gradient(56% 90% at 80% 6%
 .stream{position:relative;margin-top:-6px}
 .stream svg{display:block;width:100%;height:320px;overflow:visible}
 .stream .lights{position:absolute;left:0;top:0;will-change:transform}
-.lines path{fill:none;stroke:url(#dye);stroke-width:1.5;stroke-opacity:.78;vector-effect:non-scaling-stroke}
+.cloth{fill:url(#dye)}
+.lines path,.glints path{fill:none;stroke:url(#dye);stroke-width:1.5;stroke-opacity:.78;vector-effect:non-scaling-stroke}
+.glints path{stroke:#fff;stroke-opacity:.34}
 .lights path{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1.1 98.9;stroke-dashoffset:100;animation:flow var(--s) linear var(--d) infinite paused}
 .live .lights path{animation-play-state:running}
 .post{stroke:rgba(255,255,255,.55);stroke-dasharray:2 5;fill:none;vector-effect:non-scaling-stroke}
@@ -635,8 +639,8 @@ html[data-theme="dark"] .foot-band{background:linear-gradient(180deg,#090b20,#0e
 <body>
 <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
 <defs>
-<pattern id="hem" width="96" height="72" patternUnits="userSpaceOnUse"><path class="h0" d="M24 0h3v3h-3zM72 0h3v3h-3zM24 3h3v3h-3zM72 3h3v3h-3zM21 6h3v3h-3zM27 6h3v3h-3zM69 6h3v3h-3zM75 6h3v3h-3zM21 9h3v3h-3zM27 9h3v3h-3zM69 9h3v3h-3zM75 9h3v3h-3zM18 12h6v3h-6zM27 12h6v3h-6zM66 12h6v3h-6zM75 12h6v3h-6zM0 15h3v3h-3zM15 15h6v3h-6zM30 15h6v3h-6zM48 15h3v3h-3zM63 15h6v3h-6zM78 15h6v3h-6zM0 18h6v3h-6zM15 18h6v3h-6zM30 18h6v3h-6zM45 18h9v3h-9zM63 18h6v3h-6zM78 18h6v3h-6zM93 18h3v3h-3zM3 21h3v3h-3zM12 21h6v3h-6zM33 21h6v3h-6zM45 21h3v3h-3zM51 21h3v3h-3zM60 21h6v3h-6zM81 21h6v3h-6zM93 21h3v3h-3zM3 24h12v3h-12zM36 24h12v3h-12zM51 24h12v3h-12zM84 24h12v3h-12zM0 30h96v3h-96zM0 33h96v3h-96zM0 36h39v3h-39zM57 36h39v3h-39zM0 39h30v3h-30zM39 39h6v3h-6zM51 39h6v3h-6zM66 39h30v3h-30zM0 42h24v3h-24zM30 42h6v3h-6zM60 42h6v3h-6zM72 42h24v3h-24zM9 45h6v3h-6zM24 45h6v3h-6zM39 45h6v3h-6zM51 45h6v3h-6zM66 45h6v3h-6zM81 45h6v3h-6zM0 48h6v3h-6zM15 48h6v3h-6zM33 48h6v3h-6zM57 48h6v3h-6zM75 48h6v3h-6zM90 48h6v3h-6zM9 51h6v3h-6zM24 51h6v3h-6zM39 51h6v3h-6zM51 51h6v3h-6zM66 51h6v3h-6zM81 51h6v3h-6zM0 54h24v3h-24zM30 54h6v3h-6zM60 54h6v3h-6zM72 54h24v3h-24zM0 57h30v3h-30zM39 57h6v3h-6zM51 57h6v3h-6zM66 57h30v3h-30zM0 60h39v3h-39zM57 60h39v3h-39zM0 63h96v3h-96zM0 66h96v3h-96zM6 69h6v3h-6zM18 69h6v3h-6zM30 69h6v3h-6zM42 69h6v3h-6zM54 69h6v3h-6zM66 69h6v3h-6zM78 69h6v3h-6zM90 69h6v3h-6z"/><path class="h1" d="M24 6h3v3h-3zM72 6h3v3h-3zM24 9h3v3h-3zM72 9h3v3h-3zM24 12h3v3h-3zM72 12h3v3h-3zM24 15h3v3h-3zM72 15h3v3h-3zM24 18h3v3h-3zM72 18h3v3h-3zM0 21h3v3h-3zM24 21h3v3h-3zM48 21h3v3h-3zM72 21h3v3h-3zM0 24h3v3h-3zM24 24h3v3h-3zM48 24h3v3h-3zM72 24h3v3h-3zM0 27h96v3h-96zM39 36h18v3h-18zM30 39h9v3h-9zM57 39h9v3h-9zM24 42h6v3h-6zM66 42h6v3h-6zM15 45h9v3h-9zM45 45h6v3h-6zM72 45h9v3h-9zM6 48h9v3h-9zM39 48h18v3h-18zM81 48h9v3h-9zM15 51h9v3h-9zM45 51h6v3h-6zM72 51h9v3h-9zM24 54h6v3h-6zM66 54h6v3h-6zM30 57h9v3h-9zM57 57h9v3h-9zM39 60h18v3h-18zM0 69h6v3h-6zM12 69h6v3h-6zM24 69h6v3h-6zM36 69h6v3h-6zM48 69h6v3h-6zM60 69h6v3h-6zM72 69h6v3h-6zM84 69h6v3h-6z"/><path class="h2" d="M21 15h3v3h-3zM27 15h3v3h-3zM69 15h3v3h-3zM75 15h3v3h-3zM21 18h3v3h-3zM27 18h3v3h-3zM69 18h3v3h-3zM75 18h3v3h-3zM18 21h6v3h-6zM27 21h6v3h-6zM66 21h6v3h-6zM75 21h6v3h-6zM15 24h9v3h-9zM27 24h9v3h-9zM63 24h9v3h-9zM75 24h9v3h-9zM45 39h6v3h-6zM36 42h24v3h-24zM30 45h9v3h-9zM57 45h9v3h-9zM21 48h12v3h-12zM63 48h12v3h-12zM30 51h9v3h-9zM57 51h9v3h-9zM36 54h24v3h-24zM45 57h6v3h-6z"/><path class="h3" d="M0 45h9v3h-9zM87 45h9v3h-9zM0 51h9v3h-9zM87 51h9v3h-9z"/></pattern>
-<pattern id="trim" width="32" height="22" patternUnits="userSpaceOnUse"><path class="h0" d="M0 2h16v2h-16zM18 2h14v2h-14zM2 4h12v2h-12zM20 4h12v2h-12zM4 6h2v2h-2zM8 6h4v2h-4zM22 6h4v2h-4zM28 6h2v2h-2zM2 8h12v2h-12zM20 8h12v2h-12zM0 10h16v2h-16zM18 10h14v2h-14zM2 14h14v2h-14zM18 14h14v2h-14zM4 16h10v2h-10zM20 16h10v2h-10zM6 18h6v2h-6zM22 18h6v2h-6zM8 20h2v2h-2zM24 20h2v2h-2z"/><path class="h1" d="M0 0h32v2h-32zM16 2h2v2h-2zM14 4h2v2h-2zM18 4h2v2h-2zM6 6h2v2h-2zM12 6h2v2h-2zM20 6h2v2h-2zM26 6h2v2h-2zM14 8h2v2h-2zM18 8h2v2h-2zM16 10h2v2h-2zM0 12h32v2h-32z"/><path class="h2" d="M16 4h2v2h-2zM14 6h6v2h-6zM16 8h2v2h-2z"/><path class="h3" d="M0 4h2v2h-2zM0 6h4v2h-4zM30 6h2v2h-2zM0 8h2v2h-2z"/></pattern>
+<pattern id="hem" width="96" height="80" patternUnits="userSpaceOnUse"><path class="h0" d="M24 0h3v3h-3zM72 0h3v3h-3zM24 3h3v3h-3zM72 3h3v3h-3zM21 6h3v3h-3zM27 6h3v3h-3zM69 6h3v3h-3zM75 6h3v3h-3zM21 9h3v3h-3zM27 9h3v3h-3zM69 9h3v3h-3zM75 9h3v3h-3zM18 12h6v3h-6zM27 12h6v3h-6zM66 12h6v3h-6zM75 12h6v3h-6zM0 15h3v3h-3zM15 15h6v3h-6zM30 15h6v3h-6zM48 15h3v3h-3zM63 15h6v3h-6zM78 15h6v3h-6zM0 18h6v3h-6zM15 18h6v3h-6zM30 18h6v3h-6zM45 18h9v3h-9zM63 18h6v3h-6zM78 18h6v3h-6zM93 18h3v3h-3zM3 21h3v3h-3zM12 21h6v3h-6zM33 21h6v3h-6zM45 21h3v3h-3zM51 21h3v3h-3zM60 21h6v3h-6zM81 21h6v3h-6zM93 21h3v3h-3zM3 24h12v3h-12zM36 24h12v3h-12zM51 24h12v3h-12zM84 24h12v3h-12zM0 30h96v3h-96zM0 33h96v3h-96zM0 36h39v3h-39zM57 36h39v3h-39zM0 39h30v3h-30zM39 39h6v3h-6zM51 39h6v3h-6zM66 39h30v3h-30zM0 42h24v3h-24zM30 42h6v3h-6zM60 42h6v3h-6zM72 42h24v3h-24zM9 45h6v3h-6zM24 45h6v3h-6zM39 45h6v3h-6zM51 45h6v3h-6zM66 45h6v3h-6zM81 45h6v3h-6zM0 48h6v3h-6zM15 48h6v3h-6zM33 48h6v3h-6zM57 48h6v3h-6zM75 48h6v3h-6zM90 48h6v3h-6zM9 51h6v3h-6zM24 51h6v3h-6zM39 51h6v3h-6zM51 51h6v3h-6zM66 51h6v3h-6zM81 51h6v3h-6zM0 54h24v3h-24zM30 54h6v3h-6zM60 54h6v3h-6zM72 54h24v3h-24zM0 57h30v3h-30zM39 57h6v3h-6zM51 57h6v3h-6zM66 57h30v3h-30zM0 60h39v3h-39zM57 60h39v3h-39zM0 63h96v3h-96zM0 66h96v3h-96zM6 69h6v3h-6zM18 69h6v3h-6zM30 69h6v3h-6zM42 69h6v3h-6zM54 69h6v3h-6zM66 69h6v3h-6zM78 69h6v3h-6zM90 69h6v3h-6zM0 72h96v3h-96z"/><path class="h1" d="M24 6h3v3h-3zM72 6h3v3h-3zM24 9h3v3h-3zM72 9h3v3h-3zM24 12h3v3h-3zM72 12h3v3h-3zM24 15h3v3h-3zM72 15h3v3h-3zM24 18h3v3h-3zM72 18h3v3h-3zM0 21h3v3h-3zM24 21h3v3h-3zM48 21h3v3h-3zM72 21h3v3h-3zM0 24h3v3h-3zM24 24h3v3h-3zM48 24h3v3h-3zM72 24h3v3h-3zM0 27h96v3h-96zM39 36h18v3h-18zM30 39h9v3h-9zM57 39h9v3h-9zM24 42h6v3h-6zM66 42h6v3h-6zM15 45h9v3h-9zM45 45h6v3h-6zM72 45h9v3h-9zM6 48h9v3h-9zM39 48h18v3h-18zM81 48h9v3h-9zM15 51h9v3h-9zM45 51h6v3h-6zM72 51h9v3h-9zM24 54h6v3h-6zM66 54h6v3h-6zM30 57h9v3h-9zM57 57h9v3h-9zM39 60h18v3h-18zM0 69h6v3h-6zM12 69h6v3h-6zM24 69h6v3h-6zM36 69h6v3h-6zM48 69h6v3h-6zM60 69h6v3h-6zM72 69h6v3h-6zM84 69h6v3h-6z"/><path class="h2" d="M21 15h3v3h-3zM27 15h3v3h-3zM69 15h3v3h-3zM75 15h3v3h-3zM21 18h3v3h-3zM27 18h3v3h-3zM69 18h3v3h-3zM75 18h3v3h-3zM18 21h6v3h-6zM27 21h6v3h-6zM66 21h6v3h-6zM75 21h6v3h-6zM15 24h9v3h-9zM27 24h9v3h-9zM63 24h9v3h-9zM75 24h9v3h-9zM45 39h6v3h-6zM36 42h24v3h-24zM30 45h9v3h-9zM57 45h9v3h-9zM21 48h12v3h-12zM63 48h12v3h-12zM30 51h9v3h-9zM57 51h9v3h-9zM36 54h24v3h-24zM45 57h6v3h-6z"/><path class="h3" d="M0 45h9v3h-9zM87 45h9v3h-9zM0 51h9v3h-9zM87 51h9v3h-9z"/></pattern>
+<pattern id="trim" width="32" height="24" patternUnits="userSpaceOnUse"><path class="h0" d="M0 2h16v2h-16zM18 2h14v2h-14zM2 4h12v2h-12zM20 4h12v2h-12zM4 6h2v2h-2zM8 6h4v2h-4zM22 6h4v2h-4zM28 6h2v2h-2zM2 8h12v2h-12zM20 8h12v2h-12zM0 10h16v2h-16zM18 10h14v2h-14zM2 14h14v2h-14zM18 14h14v2h-14zM4 16h10v2h-10zM20 16h10v2h-10zM6 18h6v2h-6zM22 18h6v2h-6zM8 20h2v2h-2zM24 20h2v2h-2z"/><path class="h1" d="M0 0h32v2h-32zM16 2h2v2h-2zM14 4h2v2h-2zM18 4h2v2h-2zM6 6h2v2h-2zM12 6h2v2h-2zM20 6h2v2h-2zM26 6h2v2h-2zM14 8h2v2h-2zM18 8h2v2h-2zM16 10h2v2h-2zM0 12h32v2h-32z"/><path class="h2" d="M16 4h2v2h-2zM14 6h6v2h-6zM16 8h2v2h-2z"/><path class="h3" d="M0 4h2v2h-2zM0 6h4v2h-4zM30 6h2v2h-2zM0 8h2v2h-2z"/></pattern>
 <symbol id="mark" viewBox="0 0 48 48"><path class="m1" d="M24 1.5 46.5 24 24 46.5 1.5 24Z"/><path class="m2" d="M24 9 39 24 24 39 9 24Z"/><path class="m3" d="M4 24h13.5l3.5-8.5L26.5 33l4-9H44"/></symbol>
 <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.5 5.5-6.500 6.500 6.500 6.500"/></symbol>
 <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.500 5.500 6.500 6.500-6.500 6.500"/></symbol>
@@ -1084,31 +1088,37 @@ function river(s) {
   const down = innerWidth < 760 && !paper, N = down ? 52 : 110, n = Math.max(1, pts.length - 1), first = Math.max(1, ...pts.map(p => p.visits));
   const W = down ? 128 : 1200, H = down ? 640 : 300, pad = down ? 26 : 74, far = down ? 0 : 1300, sway = down ? [0] : [0, -13, 9, -8, 12, -10, 6];
   const along = i => pad + i * ((down ? H : W) - pad * 2) / n, mid = (down ? W : H) / 2, wide = down ? 104 : 236;
-  // One thread as a path; u runs from -0.5 (top edge of the cloth) to 0.5 (bottom edge).
-  const run = u => {
+  // The points of one thread; u runs from -0.5 (top edge of the cloth) to 0.5 (bottom edge).
+  const thread = u => {
     const p = pts.map((f, i) => [along(i), mid + sway[i % sway.length] + u * wide * f.visits / first]);
-    if (!p.length) return '';
-    return [[-far, p[0][1] + (down ? 0 : 20)], ...p, [(down ? H : W) + far, p[p.length - 1][1] - (down ? 0 : 26)]].reduce((path, q, i, list) => {
-      const at = down ? `${q[1].toFixed(1)} ${q[0].toFixed(1)}` : `${q[0].toFixed(1)} ${q[1].toFixed(1)}`;
-      if (!i) return 'M' + at;
-      const b = list[i - 1], h = (q[0] - b[0]) / 2;
-      return path + (down ? `C${b[1].toFixed(1)} ${(b[0] + h).toFixed(1)} ${q[1].toFixed(1)} ${(q[0] - h).toFixed(1)} ${at}` : `C${(b[0] + h).toFixed(1)} ${b[1].toFixed(1)} ${(q[0] - h).toFixed(1)} ${q[1].toFixed(1)} ${at}`);
-    }, '');
+    return p.length ? [[-far, p[0][1] + (down ? 0 : 20)], ...p, [(down ? H : W) + far, p[p.length - 1][1] - (down ? 0 : 26)]] : [];
   };
-  let lines = '', lights = '';
+  const curve = (list, start = 'M') => list.reduce((path, q, i) => {
+    const at = down ? `${q[1].toFixed(1)} ${q[0].toFixed(1)}` : `${q[0].toFixed(1)} ${q[1].toFixed(1)}`;
+    if (!i) return start + at;
+    const b = list[i - 1], h = (q[0] - b[0]) / 2;
+    return path + (down ? `C${b[1].toFixed(1)} ${(b[0] + h).toFixed(1)} ${q[1].toFixed(1)} ${(q[0] - h).toFixed(1)} ${at}` : `C${(b[0] + h).toFixed(1)} ${b[1].toFixed(1)} ${(q[0] - h).toFixed(1)} ${q[1].toFixed(1)} ${at}`);
+  }, '');
+  let lines = '', glints = '', lights = '';
   for (let t = 0; t < N; t++) {
-    const d = run((t + .5) / N - .5);
+    const d = curve(thread((t + .5) / N - .5));
     lines += `<path d="${d}"/>`;
+    if (t % 9 === 4) glints += `<path d="${d}"/>`;
     if (t % Math.round(N / 13) === 3) lights += `<path pathLength="100" style="--d:${(-(t * 37 % 90) / 10).toFixed(1)}s;--s:${(9 + t * 13 % 6).toFixed(0)}s" d="${d}"/>`;
   }
+  // Threads closer than about 1.5px touch and turn blotchy on ordinary screens: there a plain cloth fades in under them.
+  const cloth = pts.length ? curve(thread(-.5)) + curve(thread(.5).reverse(), 'L') + 'Z' : '';
+  const tight = pts.map((f, i) => `<stop offset="${(along(i) / (down ? H : W)).toFixed(3)}" stop-color="#fff" stop-opacity="${(Math.max(0, Math.min(1, (1.9 - wide * f.visits / first / N) / .7)) * .9).toFixed(2)}"/>`).join('');
+  const way = `gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${down ? 0 : W}" y2="${down ? H : 0}"`, area = `x="${-far - 100}" y="-100" width="${W + far * 2 + 200}" height="${H + 200}"`;
   const box = `viewBox="0 0 ${W} ${H}" ${down ? '' : 'preserveAspectRatio="none" '}aria-hidden="true" focusable="false"`;
   const posts = pts.map((f, i) => { const at = along(i).toFixed(1), half = wide * f.visits / first / 2 + 10, c = mid + sway[i % sway.length]; return down ? `<path class="post" d="M4 ${at}H${W}"/>` : `<path class="post" d="M${at} ${(c - half).toFixed(1)}V${(c + half).toFixed(1)}M${at} ${(c + half + 12).toFixed(1)}V${H}"/>`; }).join('');
   const labels = pts.map((f, i) => `<li style="--at:${(along(i) / (down ? H : W) * 100).toFixed(2)}%"><b>${esc(fmt(f.visits))}</b><em>${has(f.pct_of_first) ? esc(fmt(f.pct_of_first)) + '%' : ''}</em><span>${esc(f.label)}</span></li>`).join('');
   const hem = cls => `<svg class="hem${cls}" aria-hidden="true" focusable="false" width="100%" height="72"><rect width="100%" height="72" fill="url(#hem)"/></svg>`;
   return `<section class="river" id="river" aria-labelledby="river-h">${hem('')}<div class="river-band"><div class="wrap reveal">` +
     heading(title, 'ความกว้างของสายไหม = จำนวนครั้งที่พบเวลาบันทึกในแต่ละจุด บาง Visit ผ่านเพียงบางจุด', 'river-h') +
-    `<div class="stream${down ? ' down' : ''}"><svg ${box}><defs><linearGradient id="dye" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${down ? 0 : W}" y2="${down ? H : 0}"><stop offset="0" stop-color="#b39cff"/><stop offset=".33" stop-color="#62c0ff"/><stop offset=".66" stop-color="#6cf7d8"/><stop offset="1" stop-color="#ffdf96"/></linearGradient></defs>` +
-    `<g class="lines">${lines}</g>${posts}</svg><svg class="lights" ${box}>${lights}</svg><ol>${labels}</ol></div>` +
+    `<div class="stream${down ? ' down' : ''}"><svg ${box}><defs><linearGradient id="dye" ${way}><stop offset="0" stop-color="#b39cff"/><stop offset=".33" stop-color="#62c0ff"/><stop offset=".66" stop-color="#6cf7d8"/><stop offset="1" stop-color="#ffdf96"/></linearGradient>` +
+    `<linearGradient id="tight" ${way}>${tight}</linearGradient><mask id="dense" maskUnits="userSpaceOnUse" ${area}><rect ${area} fill="url(#tight)"/></mask></defs>` +
+    `<path class="cloth" mask="url(#dense)" d="${cloth}"/><g class="lines">${lines}</g><g class="glints">${glints}</g>${posts}</svg><svg class="lights" ${box}>${lights}</svg><ol>${labels}</ol></div>` +
     `<p class="note">คำนวณไม่ได้ = ไม่มีเวลาบันทึก เป็น 00:00 หรือเวลาปลายก่อนเวลาต้น ไม่นับเป็นรอ 0 นาที · ขั้นผล LAB นับเฉพาะ Visit ที่มีใบสั่ง LAB</p></div></div>${hem(' flip')}</section>`;
 }
 // ---- Patients by hour ----
