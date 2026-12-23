@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#edf0f6">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfbff">
 <title>แดชบอร์ด OPD โรงพยาบาลนาคู | ระบบติดตามเวลารอคอยและสถิติผู้ป่วยนอก (Demo)</title>
 <meta name="description" content="แดชบอร์ดผู้ป่วยนอก (OPD Dashboard) โรงพยาบาลนาคู จังหวัดกาฬสินธุ์ ติดตามเวลารอคอยเฉลี่ย สัดส่วนจบบริการภายใน 2 ชั่วโมง จำนวนผู้รับบริการรายชั่วโมง เส้นทางผู้ป่วย 7 ขั้นตอน สิทธิการรักษา และการนัดหมาย (ฉบับสาธิตข้อมูลจำลอง)">
 <meta name="keywords" content="แดชบอร์ด OPD, โรงพยาบาลนาคู, รพ.นาคู, แดชบอร์ดผู้ป่วยนอก, OPD Dashboard, Nakhu Hospital, เวลารอคอยผู้ป่วยนอก, กาฬสินธุ์, ระบบข้อมูลโรงพยาบาล">
@@ -17,14 +17,15 @@
 <meta property="og:title" content="แดชบอร์ด OPD โรงพยาบาลนาคู | ระบบติดตามเวลารอคอยและผู้ป่วยนอก (Demo)">
 <meta property="og:description" content="ระบบแสดงผลข้อมูลงานผู้ป่วยนอก โรงพยาบาลนาคู จ.กาฬสินธุ์ ดูภาพรวมเวลารอคอย เส้นทางผู้ป่วย 7 ขั้นตอน กราฟรายชั่วโมง สิทธิการรักษา และการนัดหมาย รองรับธีมมืดและสว่าง (ข้อมูลจำลอง)">
 <meta property="og:url" content="https://manza5678.github.io/nakhu-opd-dashboard/">
-<meta property="og:image" content="https://manza5678.github.io/nakhu-opd-dashboard/og-preview.png">
+<meta property="og:image" content="https://manza5678.github.io/nakhu-opd-dashboard/og-preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="แดชบอร์ดผู้ป่วยนอก (OPD Dashboard) โรงพยาบาลนาคู จังหวัดกาฬสินธุ์">
+<meta property="og:image:alt" content="หน้าปัดเวลารวมเฉลี่ยต่อรายของแดชบอร์ดผู้ป่วยนอก (OPD) โรงพยาบาลนาคู บนริ้วผ้าไหมแพรวา ฉบับสาธิตข้อมูลจำลอง">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="แดชบอร์ด OPD โรงพยาบาลนาคู | ติดตามเวลารอคอยและสถิติผู้ป่วยนอก (Demo)">
 <meta name="twitter:description" content="แดชบอร์ดงานผู้ป่วยนอก โรงพยาบาลนาคู จ.กาฬสินธุ์ แสดงเวลารอคอย เส้นทางผู้ป่วย กราฟรายชั่วโมง และสิทธิการรักษา (ชุดข้อมูลจำลอง)">
-<meta name="twitter:image" content="https://manza5678.github.io/nakhu-opd-dashboard/og-preview.png">
+<meta name="twitter:image" content="https://manza5678.github.io/nakhu-opd-dashboard/og-preview.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -36,7 +37,7 @@
   "applicationCategory": "HealthApplication",
   "operatingSystem": "All",
   "isAccessibleForFree": true,
-  "image": "https://manza5678.github.io/nakhu-opd-dashboard/og-preview.png",
+  "image": "https://manza5678.github.io/nakhu-opd-dashboard/og-preview.jpg",
   "description": "แดชบอร์ดผู้ป่วยนอก (OPD Dashboard) โรงพยาบาลนาคู จังหวัดกาฬสินธุ์ แสดงภาพรวมเวลารอคอยเฉลี่ย สัดส่วนบริการภายใน 2 ชั่วโมง จำนวนผู้รับบริการรายชั่วโมง เส้นทางผู้ป่วย 7 ขั้นตอน สิทธิการรักษา และการนัดหมาย ด้วยชุดข้อมูลจำลองสาธารณะ",
   "about": {
     "@type": "Hospital",
@@ -51,505 +52,1731 @@
   }
 }
 </script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="OPD นาคู">
+<link rel="preload" as="font" type="font/ttf" href="fonts/Anuphan%5Bwght%5D.ttf" crossorigin>
 <style>
-/* Style C (approved 2026-12-08): bright pastel cards, indigo hero #2f3e9e, offline fonts in fonts/ (SIL OFL).
-   Light theme keeps that palette. Dark theme is the night stage. Colors live in tokens, not on each chart,
-   so one offline file can switch theme without a network font or a framework. */
-@font-face{font-family:'Anuphan';src:url('fonts/Anuphan%5Bwght%5D.ttf') format('truetype');font-weight:100 700;font-display:swap}
+/* Fonts are local files (SIL OFL); nothing on this page is fetched from another site. */
+@font-face{font-family:Anuphan;src:url('fonts/Anuphan%5Bwght%5D.ttf') format('truetype');font-weight:100 700;font-display:swap}
 @font-face{font-family:'IBM Plex Sans Thai';src:url('fonts/IBMPlexSansThai-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:'IBM Plex Sans Thai';src:url('fonts/IBMPlexSansThai-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
-:root{
+/* ---- Colours. Cool = normal or on target, warm = slower than the target. ---- */
+html{
   color-scheme:light;
-  --bg:#edf0f6;--ink:#141a33;--muted:#4b5578;--soft:#e7ebf5;--line:#e3e7f1;
-  --indigo:#2f3e9e;--indigo2:#5c6fe0;--lav:#7b86c4;
-  --bad:#e8590c;--badbg:#ffe9dc;--badink:#8f3205;
-  --card:#fff;--on-hero:#fff;--on-hero-soft:#dfe3ff;
-  --plot:#2f3e9e;--plot-2:#7b86c4;--plot-ink:#141a33;
-  --c1:#2f3e9e;--c2:#5c6fe0;--c3:#14a38b;--c4:#f2a43a;--c5:#e8590c;--c6:#8b93b8;
-  --glow-a:rgba(47,62,158,.16);--glow-b:rgba(232,89,12,.10);
-  --shadow:0 1px 2px rgba(20,26,51,.05),0 16px 40px rgba(20,26,51,.06);
-  --ring:#b45309;
-  --head:'Anuphan','Leelawadee UI','Tahoma',sans-serif;
-  --body:'IBM Plex Sans Thai','Leelawadee UI','Tahoma',sans-serif;
-  --mint:#e3f6ef;--mint-ink:#0e6b52;--sky:#dff3ff;--sky-ink:#0b5d8a;
-  --lilac:#ece6ff;--lilac-ink:#5a3fb5;--sand:#fff3c9;--sand-ink:#8a5a00;
-  --rose:#ffe9dc;--rose-ink:#b4440f;--wash:#e6e9fb;--wash-ink:#2f3e9e;
-  --ico:#fff;--pressed:#2f3e9e;--on-pressed:#fff;--hero-track:#4a58b8;--hero-fill:#ffb38a;
-  --pass-bg:#cdeedf;--pass-ink:#0b4d3a;--fail-bg:#ffd8c2;--fail-ink:#7a2a06;
-  --appt-bg:#e3f6ef;--appt-ink:#0e6b52;--appt-sub:#1f5143;
-  --chip0-bg:#e6e9fb;--chip0:#232f80;--chip1-bg:#dff3ff;--chip1:#0b4f75;
-  --chip2-bg:#e3f6ef;--chip2:#0e5a45;--chip3-bg:#fff3c9;--chip3:#6b4600;--chip4-bg:#ffe9dc;--chip4:#7a2a06;
-  --alert-line:#f6c9ad;--alert-val:#a63a06;--alert-src:#6b3a2c
+  --bg:#f3f4fb;--bg-2:#fbfbff;--card:#fff;--soft:#f1f3fc;--line:#dfe3f2;--ink:#11153a;--muted:#454d72;
+  --indigo:#2f3e9e;--accent:#4353d6;--violet:#6a4df5;--blue:#2676ec;--teal:#089685;
+  --good:#0a7560;--good-bg:#d8f5ea;--bad:#b03a02;--bad-bg:#ffe5d6;--warm:#e24a14;--warm-2:#f3a01c;
+  --gold:#80590c;--gold-line:#d5a545;
+  --appt:#3a49c8;--walk:#2391c4;
+  --c0:#3a49c8;--c1:#0a9a84;--c2:#2f9be0;--c3:#8a5be8;--c4:#c98a1c;--c5:#d4568c;--c6:#8d96b8;
+  --bar-bg:#fbfbff;--on-press:linear-gradient(135deg,#2f3e9e,#5a4be0);--on-text:#fff;
+  --stage:linear-gradient(0deg,var(--bg),rgba(243,244,251,0) 170px),radial-gradient(46% 64% at 94% 2%,rgba(186,172,255,.72),transparent 72%),radial-gradient(38% 54% at 3% 74%,rgba(156,230,218,.7),transparent 72%),radial-gradient(34% 44% at 62% 92%,rgba(255,220,168,.55),transparent 74%),linear-gradient(180deg,#fbfbff 0%,#eff0ff 60%,#f3f4fb 100%);
+  --off:#cfd5ec;
+  --plate:radial-gradient(circle at 50% 28%,#fff 44%,#e6e9f9 100%);
+  --plate-shadow:0 46px 70px -28px rgba(38,45,130,.55),0 12px 26px -10px rgba(38,45,130,.2),inset 0 2px 3px #fff,inset 0 -14px 28px rgba(60,70,160,.1);
+  --well:radial-gradient(circle at 50% 12%,#e9edfc,#fff 62%);
+  --well-shadow:inset 0 12px 24px -10px rgba(38,45,130,.26),inset 0 0 0 1px rgba(213,165,69,.55),0 2px 0 #fff;
+  --glass:rgba(255,255,255,.62);--glass-solid:rgba(255,255,255,.93);--glass-line:rgba(255,255,255,.95);--glass-shadow:0 20px 36px -22px rgba(38,45,130,.55),0 1px 3px rgba(38,45,130,.08);
+  --shadow:0 34px 70px -38px rgba(38,45,130,.42),0 3px 10px rgba(38,45,130,.05);
+  --number:linear-gradient(168deg,#12174f 8%,#3f4fd4 96%);
+  --say-ok:linear-gradient(100deg,#6a4df5,#1f66d8 45%,#067a6c);--say-late:linear-gradient(100deg,#b03a02,#cf3f0c 60%,#b55a04);
 }
 html[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#07080b;--ink:#f6f1e6;--muted:#c4bbaa;--soft:rgba(255,255,255,.06);--line:rgba(231,201,138,.22);
-  --indigo:#e7c98a;--indigo2:#7dffe1;--lav:#e7c98a;
-  --bad:#ff7a45;--badbg:#3a1c12;--badink:#ffd0bc;
-  --card:#121318;--on-hero:#f6f1e6;--on-hero-soft:#d9d0c0;
-  --plot:#7dffe1;--plot-2:#e7c98a;--plot-ink:#f6f1e6;
-  --c1:#9aa6f5;--c2:#7dffe1;--c3:#e7c98a;--c4:#ffb088;--c5:#f4efe6;--c6:#b7b0a4;
-  --glow-a:rgba(231,201,138,.14);--glow-b:rgba(125,255,225,.08);
-  --shadow:0 1px 0 rgba(255,255,255,.04),0 18px 48px rgba(0,0,0,.45);
-  --ring:#fbbf24;
-  --mint:#12332c;--mint-ink:#9cf6df;--sky:#102838;--sky-ink:#c5ebff;
-  --lilac:#241c3d;--lilac-ink:#e5dcff;--sand:#3a2e14;--sand-ink:#ffe7b8;
-  --rose:#3a1c12;--rose-ink:#ffd0bc;--wash:#1a2148;--wash-ink:#e4e8ff;
-  --ico:rgba(255,255,255,.08);--pressed:#e7c98a;--on-pressed:#1a1408;--hero-track:rgba(255,255,255,.12);--hero-fill:#e7c98a;
-  --pass-bg:#12382c;--pass-ink:#b6f3dc;--fail-bg:#3d2016;--fail-ink:#ffc7ae;
-  --appt-bg:#12332c;--appt-ink:#9cf6df;--appt-sub:#d7fff4;
-  --chip0-bg:#1c2448;--chip0:#e4e8ff;--chip1-bg:#102838;--chip1:#d7f1ff;
-  --chip2-bg:#12332c;--chip2:#d7fff4;--chip3-bg:#3a2e14;--chip3:#ffe7b8;--chip4-bg:#3a1c12;--chip4:#ffd0bc;
-  --alert-line:rgba(255,122,69,.35);--alert-val:#ffb088;--alert-src:#ffd0bc
+  --bg:#07080f;--bg-2:#0b0d18;--card:#10121f;--soft:#181b2c;--line:#262b45;--ink:#f3f1ea;--muted:#bfc3d8;
+  --indigo:#aab4ff;--accent:#8e9bff;--violet:#a897ff;--blue:#5cbcff;--teal:#5fe9cd;
+  --good:#7ff0d2;--good-bg:#0d332c;--bad:#ffb08a;--bad-bg:#40200f;--warm:#ff7a45;--warm-2:#ffc766;
+  --gold:#f0d59b;--gold-line:#c9a253;
+  --appt:#7f8cff;--walk:#4fc0ec;
+  --c0:#7f8cff;--c1:#4fdcc0;--c2:#5cbcff;--c3:#b79aff;--c4:#e8bf6a;--c5:#f08fb8;--c6:#8a92b4;
+  --bar-bg:#07080f;--on-press:linear-gradient(135deg,#e9cd8d,#c9a253);--on-text:#1b1405;
+  --stage:linear-gradient(0deg,var(--bg),rgba(7,8,15,0) 170px),radial-gradient(50% 66% at 92% 0%,rgba(98,82,224,.46),transparent 72%),radial-gradient(44% 58% at 4% 84%,rgba(14,140,122,.32),transparent 72%),radial-gradient(36% 40% at 62% 96%,rgba(190,130,40,.18),transparent 72%),linear-gradient(180deg,#07080f 0%,#0c0f2a 58%,#07080f 100%);
+  --off:#2a3056;
+  --plate:radial-gradient(circle at 50% 22%,#1d2248,#0a0c1a 78%);
+  --plate-shadow:0 46px 80px -26px #000,inset 0 1px 2px rgba(255,255,255,.16),inset 0 -14px 30px rgba(0,0,0,.5);
+  --well:radial-gradient(circle at 50% 112%,#1d2354,#090b18 66%);
+  --well-shadow:inset 0 14px 30px -8px rgba(0,0,0,.75),inset 0 0 0 1px rgba(201,162,83,.5),0 1px 0 rgba(255,255,255,.07);
+  --glass:rgba(16,19,40,.6);--glass-solid:rgba(14,16,32,.93);--glass-line:rgba(150,162,255,.24);--glass-shadow:0 20px 36px -20px rgba(0,0,0,.9);
+  --shadow:0 34px 70px -34px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.02);
+  --number:linear-gradient(168deg,#fffdf6 8%,#f0d49a 96%);
+  --say-ok:linear-gradient(100deg,#a897ff,#5cbcff 45%,#5fe9cd);--say-late:linear-gradient(100deg,#ffb08a,#ff7a45 60%,#ffc766);
 }
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:auto}
-body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip;touch-action:manipulation}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(880px 420px at 0% -10%,var(--glow-a),transparent 70%),radial-gradient(640px 360px at 100% 0%,var(--glow-b),transparent 68%)}
-.skip{position:absolute;left:16px;top:-48px;z-index:40;background:var(--pressed);color:var(--on-pressed);padding:8px 16px;border-radius:999px;font-weight:600}
-.skip:focus{top:12px}
-.wrap{position:relative;max-width:1360px;margin:0 auto;padding:24px max(16px,3vw) 48px;display:flex;flex-direction:column;gap:16px}
-header{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;padding:4px 4px 16px;border-bottom:1px solid var(--line)}
-header>div:first-child{flex:1 1 480px}
-.sub{font-size:14px;color:var(--muted)}
-h1{margin:4px 0;font-family:var(--head);font-size:clamp(28px,3vw,40px);line-height:1.2;font-weight:700;text-wrap:balance}
-h2{margin:0 0 12px;font-family:var(--head);font-size:20px;line-height:1.3;font-weight:700}
-.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
-.seg button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-weight:600;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--pressed);color:var(--on-pressed)}
-.seg button:hover{background:var(--soft)}
-.seg button[aria-pressed=true]:hover{background:var(--pressed)}
-label.sel{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
-select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
-.iconbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--indigo);display:flex;align-items:center;justify-content:center;cursor:pointer}
-.iconbtn:hover,.seg button:active{transform:scale(.98)}
-button,select{transition:background-color .18s ease,color .18s ease,transform .12s ease}
-button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
-.top{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.hero{background:#2f3e9e;color:var(--on-hero);border:0;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:8px;min-height:280px;box-shadow:var(--shadow)}
-html[data-theme="dark"] .hero{background:radial-gradient(120% 90% at 0% 0%,#241f16 0%,#101114 58%);border:1px solid rgba(231,201,138,.35);color:var(--ink)}
-.hero .lab{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--on-hero-soft)}
-.hero .lab span:first-child{display:inline-flex;align-items:center;gap:8px;color:var(--on-hero-soft)}
-.hero .big{display:flex;align-items:baseline;gap:8px}
-.hero .big b{font-family:var(--head);font-size:clamp(64px,7vw,92px);line-height:.95;font-weight:700;font-variant-numeric:tabular-nums}
-html[data-theme="dark"] .hero .big b{color:#f3e2bc}
-.hero .big span,.hero .d{font-size:16px;color:var(--on-hero-soft)}
-.hero .scale{margin-top:auto}
-.hero .ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--on-hero-soft);margin-bottom:8px}
-.hero .track{position:relative;height:14px;border-radius:7px;background:var(--hero-track)}
-.hero .fill{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--hero-fill)}
-.hero .mark{position:absolute;top:-4px;width:3px;height:22px;border-radius:2px;background:#fff}
-.hero .src{font-size:13px;color:var(--on-hero-soft);margin-top:8px}
-.tile{border-radius:24px;padding:20px 22px;display:flex;flex-direction:column;border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink)}
-.tile .row1{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.ico{width:44px;height:44px;border-radius:12px;background:var(--ico);color:var(--accent,#2f3e9e);display:flex;align-items:center;justify-content:center}
-.tile .l{font-size:14px;color:var(--muted);margin-top:12px}
-.tile .v{display:flex;align-items:baseline;gap:8px}
-.tile .v b{font-family:var(--head);font-size:40px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
-.tile .v span,.tile .d{font-size:14px;color:var(--muted)}
-.tone-mint{background:var(--mint)}.tone-mint .ico{color:var(--mint-ink)}
-.tone-sky{background:var(--sky)}.tone-sky .ico{color:var(--sky-ink)}
-.tone-lilac{background:var(--lilac)}.tone-lilac .ico{color:var(--lilac-ink)}
-.tone-sand{background:var(--sand)}.tone-sand .ico{color:var(--sand-ink)}
-.tone-bad{background:var(--rose)}.tone-bad .ico{color:var(--rose-ink)}
-.tone-indigo{background:var(--wash)}.tone-indigo .ico{color:var(--wash-ink)}
-.pill{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
-.pass{background:var(--pass-bg);color:var(--pass-ink)}.fail{background:var(--fail-bg);color:var(--fail-ink)}
-.grid2,.grid3{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.row{display:flex;flex-wrap:wrap;gap:16px}
-.big3{flex:3 1 560px}.side{flex:2 1 360px;display:flex;flex-direction:column;gap:16px}
-.hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:12px}.hd h2{margin:0}
-.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--muted)}
-.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:baseline}
-.sw.appt{background:var(--plot)}.sw.walk{background:var(--plot-2)}
-.sw.series{height:3px;width:14px;background:var(--plot);border-radius:2px}
-.sw.target{height:0;width:14px;border-top:2px dashed var(--bad);background:transparent;border-radius:0}
-.hours{display:flex;align-items:flex-end;gap:6px;height:220px}
-.hcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:2px}
-.hcol span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-.hbar{width:100%}
-.hbar.walk{background:var(--plot-2);border-radius:6px 6px 0 0}
-.hbar.appt{background:var(--plot);border-radius:0 0 4px 4px}
-.hbar.solo{border-radius:6px}
-.hlab{display:flex;gap:6px;margin-top:8px}.hlab div{flex:1;text-align:center;font-size:12px;color:var(--muted)}
-.note{margin:12px 0 0;font-size:14px;color:var(--muted)}
-.trend svg{display:block;width:100%;height:auto}
-.gridline{stroke:var(--line)}
-.axis{fill:var(--muted);font-size:12px}
-.area{fill:var(--plot);fill-opacity:.12}
-.series{fill:none;stroke:var(--plot);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
-.targetline{stroke:var(--bad);stroke-width:2;stroke-dasharray:7 5}
-.pt{fill:var(--plot)}
-.pt-last{fill:var(--card);stroke:var(--plot);stroke-width:3}
-.lastlab{fill:var(--plot-ink);font-size:14px;font-weight:600}
-.step{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:start}
-.step .rail{display:flex;flex-direction:column;align-items:center;height:100%}
-.step .dot{width:14px;height:14px;border-radius:50%;margin-top:4px;flex:none;background:var(--plot)}
-.step .dot.hot{background:var(--bad)}
-.step .line{flex:1;width:2px;background:var(--line);min-height:18px}
-.step .txt{padding-bottom:12px}
-.step .txt b{font-size:16px;font-weight:600}
-.step .meta{font-size:13px;color:var(--muted)}
-.mins{padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap;background:var(--soft);color:var(--indigo);font-variant-numeric:tabular-nums}
-.mins.hot{background:var(--badbg);color:var(--badink)}
-.flow{margin-top:8px;padding-top:16px;border-top:1px solid var(--line)}
-.flow h3{margin:0 0 12px;font-family:var(--head);font-size:16px}
-.fbar{display:grid;grid-template-columns:minmax(72px,116px) minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:8px;font-size:14px}
-.fbar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.track{background:var(--soft);border-radius:999px;height:10px;overflow:hidden}
-.fill{height:100%;border-radius:999px;background:var(--indigo2)}
-.fill.hot{background:var(--bad)}
-.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.alerts{background:var(--badbg)}
-.alerts h2{color:var(--badink)}
-.al{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px 0;border-top:1px solid var(--alert-line)}
-.al .val{font-family:var(--head);font-size:24px;font-weight:700;color:var(--alert-val);white-space:nowrap}
-.al .src{font-size:13px;color:var(--alert-src)}
-.li{padding:8px 0;border-top:1px solid var(--line);font-size:14px}
-.li .top2{display:flex;justify-content:space-between;gap:8px}
-.li .track{margin-top:8px;height:8px}
-.muted{color:var(--muted)}
-.donut{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.donut svg{flex:none}
-.donut-n{font-family:var(--head);font-size:28px;font-weight:700;fill:var(--ink)}
-.donut-u{font-size:13px;fill:var(--muted)}
-.lg{flex:1 1 180px;display:flex;flex-direction:column;gap:8px}
-.lg div{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px}
-.lg div span:nth-child(2){overflow-wrap:anywhere}
-.dept{margin-bottom:12px}.dept .top2{display:flex;justify-content:space-between;gap:8px;font-size:14px}.dept .top2 span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dept .track{margin-top:4px;height:8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:8px 14px;border-radius:16px;font-size:14px;line-height:1.4;max-width:100%;overflow-wrap:anywhere}
-.c0{background:var(--chip0-bg);color:var(--chip0)}.c1{background:var(--chip1-bg);color:var(--chip1)}.c2{background:var(--chip2-bg);color:var(--chip2)}.c3{background:var(--chip3-bg);color:var(--chip3)}.c4{background:var(--chip4-bg);color:var(--chip4)}
-.appt-box{margin-top:16px;padding:16px;border-radius:18px;background:var(--appt-bg);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.appt-k{font-size:13px;color:var(--appt-sub)}
-.appt-l{font-weight:600;color:var(--appt-ink)}
-.appt-box b{font-family:var(--head);font-size:34px;font-weight:700;color:var(--appt-ink);font-variant-numeric:tabular-nums}
-.empty{padding:48px 20px;text-align:center;color:var(--muted);font-size:18px}
-.demo-badge{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--soft);color:var(--plot);border:1px solid var(--line);vertical-align:middle}
-.demo-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c3)}
-footer{font-size:13px;color:var(--muted);padding:0 4px}
-footer p{margin:0 0 4px}
-@media(min-width:768px){
-  .grid2,.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .top{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hero{grid-column:1 / -1}
+*{box-sizing:border-box}
+html{--side:clamp(14px,3vw,44px);-webkit-text-size-adjust:100%;scroll-padding-top:112px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 'IBM Plex Sans Thai',Anuphan,'Leelawadee UI',Tahoma,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}
+ol,ul{list-style:none}
+h1,h2,h3{font-family:Anuphan,'IBM Plex Sans Thai',sans-serif;font-weight:600;line-height:1.4}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+b,strong{font-weight:600}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+:is(main,section,div)[tabindex="-1"]:focus{outline:none}
+.defs{position:absolute}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:100%;max-width:1400px;margin-inline:auto;padding-inline:var(--side)}
+.tight{display:none}
+.skip-link{position:absolute;left:12px;top:-80px;z-index:60;padding:12px 18px;border-radius:12px;background:var(--indigo);color:var(--bg)}
+.skip-link:focus{top:12px}
+.notice{padding-block:24px;font-weight:600}
+.n{font-variant-numeric:tabular-nums}
+.nb{white-space:nowrap}
+.sep{font-style:normal}
+.src{display:inline-block;max-width:100%}
+/* ---- Woven bands ---- */
+.h0{fill:#171b5e}.h1{fill:#e6bb62}.h2{fill:#e1573a}.h3{fill:#63dcc2}
+.hem,.trim{display:block;pointer-events:none}
+.hem.flip{transform:scaleY(-1)}
+/* ---- Top bar ---- */
+.bar{position:sticky;top:0;z-index:30;background:var(--bar-bg)}
+.trim{position:absolute;left:0;top:100%;filter:drop-shadow(0 7px 7px rgba(20,26,90,.2))}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:16px 22px;max-width:1400px;margin:auto;padding:12px var(--side)}
+.brand,.when,.tools,.name,.step{display:flex;align-items:center}
+.brand{gap:14px;min-width:0}
+.mark{width:50px;height:50px;flex:none;filter:drop-shadow(0 8px 14px rgba(52,62,170,.35))}
+.m1{fill:#2f3e9e}.m2{fill:none;stroke:#e6bb62;stroke-width:1.4}.m3{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.name{gap:16px;min-width:0}
+.name h1{font-size:18.5px;line-height:1.35;white-space:nowrap}
+.name h1 .full{display:block}
+.name h1 b{display:block;font-size:14.5px;font-weight:400;color:var(--muted);font-family:'IBM Plex Sans Thai',sans-serif}
+.name h1 b .full{display:inline}
+.demo-badge{flex:none;padding:5px 12px;border-radius:99px;border:1px solid var(--gold-line);color:var(--gold);font-size:13px;font-weight:600;line-height:1.5;white-space:nowrap}
+.when{gap:10px}.tools{gap:8px}
+.seg{display:flex;padding:3px;border-radius:15px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+.seg button{min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 16px;border:0;border-radius:12px;background:none;color:var(--muted);font-weight:600;font-size:15px;white-space:nowrap;transition:color .2s}
+.seg button[aria-pressed="true"]{background:var(--on-press);color:var(--on-text);box-shadow:0 8px 18px -10px rgba(47,62,158,.9)}
+.step{border-radius:15px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);padding:3px}
+.step button{min-height:44px;min-width:44px;display:flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:12px;background:none;transition:background .2s}
+.step #btn-pick{min-width:176px;padding:0 14px;background:var(--card);box-shadow:0 1px 4px rgba(38,45,130,.14);font-weight:600;font-size:15.5px;white-space:nowrap}
+.step #btn-pick .i{color:var(--accent)}
+#pick-text{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.step button[aria-disabled="true"]{opacity:.32;cursor:default}
+.round{width:50px;height:50px;display:grid;place-items:center;border:0;border-radius:15px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+@media(hover:hover){.step button:not([aria-disabled="true"]):hover,.round:hover{background:var(--card)}.seg button:not([aria-pressed="true"]):hover{color:var(--ink)}}
+/* ---- Stage ---- */
+.stage{position:relative;isolation:isolate;overflow:hidden;background:var(--stage)}
+#silk{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.hero{display:grid;grid-template-columns:minmax(340px,500px) minmax(0,1fr);align-items:center;gap:clamp(30px,5vw,80px);padding-block:clamp(52px,4.4vw,68px) 156px}
+.dial{position:relative;width:100%;max-width:500px;aspect-ratio:1;margin:auto;container-type:inline-size}
+.dial i{position:absolute;border-radius:50%}
+.halo{inset:-8% -15% -22%;opacity:.6;background:conic-gradient(from 200deg,var(--violet),var(--blue),var(--teal),var(--blue),var(--violet));-webkit-mask:radial-gradient(closest-side,#000 66%,rgba(0,0,0,.84) 73%,rgba(0,0,0,.5) 81%,rgba(0,0,0,.16) 90%,transparent);mask:radial-gradient(closest-side,#000 66%,rgba(0,0,0,.84) 73%,rgba(0,0,0,.5) 81%,rgba(0,0,0,.16) 90%,transparent)}
+.halo.late{background:conic-gradient(from 200deg,var(--warm-2),var(--warm),var(--violet),var(--blue),var(--warm-2))}
+.plate{inset:1.4%;background:var(--plate);box-shadow:var(--plate-shadow)}
+.bezel{inset:0;background:conic-gradient(from 315deg,#fff3cf,#d9a941 8%,#8a5f16 22%,#e9c46f 36%,#fff6dc 47%,#c08c2c 58%,#7d5410 72%,#e6bb62 86%,#fff3cf);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 8px),#000 calc(100% - 7px));mask:radial-gradient(closest-side,transparent calc(100% - 8px),#000 calc(100% - 7px))}
+.well{background:var(--well);box-shadow:var(--well-shadow)}
+.face{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.off,.on{fill:none;stroke-linecap:round}
+.off{stroke:var(--off);stroke-width:4}
+.on{stroke-width:7}
+.lit{filter:drop-shadow(0 3px 4px rgba(40,50,160,.3))}
+.hr{font:500 16px Anuphan,sans-serif;fill:var(--muted)}
+.gt{font-weight:600;fill:var(--gold)}
+.gl{stroke:var(--gold-line);stroke-width:3;stroke-linecap:round}
+.gd{fill:#fff0c4;stroke:#a87420;stroke-width:1.5}
+.dial .hand{left:50%;top:0;width:60px;height:50%;margin-left:-30px;border-radius:0;transform-origin:50% 100%;animation:turn 60s linear infinite paused}
+.live .hand{animation-play-state:running}
+.hand::before{content:'';position:absolute;left:50%;top:-3px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--blue),0 0 20px 6px var(--blue)}
+.core{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.core .cap{font-size:15px;font-size:clamp(13px,4.6cqw,17px);line-height:1.35;font-weight:600;color:var(--muted)}
+.core .big{font-family:Anuphan,sans-serif;font-weight:500;letter-spacing:-.045em;line-height:1.02;font-size:110px;font-size:calc(var(--size)*1cqw);margin:4px 0 0}
+.core .big b{font-weight:inherit;padding-right:.045em;background:var(--number);-webkit-background-clip:text;background-clip:text;color:transparent}
+.core .unit{font-size:18px;font-size:clamp(15px,5.6cqw,21px);line-height:1.3;font-weight:600;color:var(--muted);margin-bottom:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 14px 5px 10px;border-radius:99px;font-size:14px;font-weight:600;line-height:1.5;white-space:nowrap}
+.pill .i{width:16px;height:16px;stroke-width:2.4}
+.core .pill{font-size:clamp(13px,4.2cqw,15.5px)}
+.pill.pass{background:var(--good-bg);color:var(--good)}
+.pill.fail{background:var(--bad-bg);color:var(--bad)}
+.empty .hand,.empty .halo{display:none}
+.story{min-width:0}
+.period p:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:20px}
+.period p{font-size:14.5px;color:var(--muted);text-wrap:balance}
+.period strong{color:var(--ink);font-family:Anuphan,sans-serif}
+.now-chip,#btn-latest{padding:2px 12px;border-radius:99px;font-size:13.5px;font-weight:600}
+.now-chip{background:var(--good-bg);color:var(--good)}
+#btn-latest{min-height:44px;border:1px solid var(--accent);background:var(--card);color:var(--indigo);padding:0 16px}
+.period .old{display:flex;align-items:center;gap:8px;margin-top:6px;color:var(--bad);font-weight:600}
+#headline{margin:12px 0 16px;font-size:clamp(36px,5.2vw,76px);font-weight:600;line-height:1.28;letter-spacing:-.02em;text-wrap:balance}
+#headline span{display:inline-block;white-space:nowrap}
+#headline .cool,#headline .warm{padding-right:.04em;background:var(--say-ok);-webkit-background-clip:text;background-clip:text;color:transparent}
+#headline .warm{background-image:var(--say-late)}
+.lede-main{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:16.5px}
+.goal-chip,.late-chip{padding:3px 14px;border-radius:99px;font-weight:600;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.late-chip{background:var(--bad-bg);color:var(--bad);box-shadow:none}
+.lede-sub{margin-top:8px;font-size:14.5px;color:var(--muted);text-wrap:balance}
+.delta{display:inline-flex;align-items:baseline;gap:6px;font-weight:600;white-space:nowrap}
+.delta.better{color:var(--good)}.delta.worse{color:var(--bad)}
+.tri{width:10px;height:8px;fill:currentColor}.tri.down{transform:rotate(180deg)}
+.facts{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:14px;margin-top:30px}
+.fact{display:flex;align-items:center;gap:13px;min-height:84px;padding:12px 18px;border:1px solid var(--glass-line);border-radius:24px;background:var(--glass-solid);box-shadow:var(--glass-shadow);text-align:left;transition:transform .25s,box-shadow .25s}
+.fact .i{width:28px;height:28px;color:var(--accent);stroke-width:1.6}
+.fact span{min-width:0;line-height:1.4}
+.fact small{display:block;font-size:13.5px;color:var(--muted)}
+.fact strong{font:600 20px/1.35 Anuphan,sans-serif;white-space:nowrap}
+@media(min-width:900px){@supports((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.fact{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}}}
+@media(hover:hover){.fact:hover{transform:translateY(-3px)}}
+/* ---- Figures ---- */
+.kpis{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:-112px}
+.kpi{position:relative;display:flex;flex-direction:column;padding:22px 22px 20px;border-radius:28px;background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden;--tone:var(--accent)}
+.kpi.mint{--tone:var(--teal)}.kpi.warm{--tone:var(--warm)}.kpi.violet{--tone:var(--violet)}.kpi.gold{--tone:var(--gold-line)}
+.kpi::before,.kpi::after{content:'';position:absolute;pointer-events:none}
+.kpi::before{inset:0 0 auto;height:170px;background:radial-gradient(90% 100% at 100% 0,var(--tone),transparent 72%);opacity:.17}
+.kpi::after{top:0;right:0;width:210px;height:130px;opacity:.34;background:repeating-linear-gradient(118deg,transparent 0 5px,var(--tone) 5px 6px);-webkit-mask:radial-gradient(100% 100% at 100% 0,#000,transparent 78%);mask:radial-gradient(100% 100% at 100% 0,#000,transparent 78%)}
+.kpi>*{position:relative;z-index:1}
+.kpi-hd{display:flex;align-items:center;gap:12px;min-height:44px}
+.kpi-hd h3{flex:1;font-size:16.5px;line-height:1.35}
+.gem{position:relative;width:42px;height:42px;display:grid;place-items:center;flex:none;color:#fff;isolation:isolate}
+.gem::before{content:'';position:absolute;inset:5px;z-index:-1;border-radius:9px;transform:rotate(45deg);background:linear-gradient(135deg,rgba(255,255,255,.4),rgba(255,255,255,0) 60%),var(--tone);box-shadow:0 8px 16px -8px var(--tone)}
+html[data-theme="dark"] .gem,.gold .gem{color:#0b0d18}
+.kpi>.pill{position:absolute;z-index:2;top:0;right:0;padding:4px 18px 5px 13px;border-radius:0 0 0 18px;font-size:13px}
+.val{display:flex;align-items:baseline;gap:8px;margin-top:10px;font-family:Anuphan,sans-serif;font-size:17px;font-weight:600;color:var(--muted)}
+.val b{font-size:clamp(46px,4.6vw,66px);font-weight:600;line-height:1.05;letter-spacing:-.035em;color:var(--ink)}
+.art{position:relative;height:48px;margin:14px 0 14px}.art:empty{display:none}
+.art svg{display:block;width:100%;height:100%;overflow:visible}
+.cloth path{fill:none;stroke-width:1.25}
+.cloth .on{stroke:var(--tone)}.cloth .off{stroke:var(--off)}.cloth .new{stroke:var(--warm-2)}.cloth .back{stroke:var(--violet)}
+.cloth-goal{position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1.5px;border-radius:3px;background:var(--gold-line)}
+.cloth-goal i{position:absolute;right:7px;top:-15px;font-style:normal;font-size:13px;font-weight:600;line-height:1.4;white-space:nowrap;color:var(--gold)}
+.bars rect{fill:var(--tone);opacity:.28}.bars .cur{opacity:1}
+.wave .fill{fill:var(--tone);opacity:.18}.wave .line{fill:none;stroke:var(--tone);stroke-width:3;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.wave-dot{position:absolute;right:2%;width:13px;height:13px;margin:-6.5px -6.5px 0 0;border-radius:50%;background:var(--tone);border:3px solid var(--card);box-shadow:0 0 0 2px var(--tone)}
+.d{font-size:14px;line-height:1.6;color:var(--muted)}
+.d+.d{margin-top:3px}
+.d .sep,.about-step p+p .sep,.waits .hd .sep{display:block;height:0;overflow:hidden}
+.d .delta:not(.better):not(.worse){color:var(--ink)}
+.key{display:inline-flex;align-items:baseline;gap:7px;margin-right:12px}.er{margin-right:9px}
+.key::before{content:'';align-self:center;width:12px;height:12px;border-radius:3px;transform:rotate(45deg) scale(.78);background:var(--k)}
+.key.new{--k:var(--warm-2)}.key.back{--k:var(--violet)}.key.off,.key.none{--k:var(--c6)}.key.appt{--k:var(--appt)}.key.walk{--k:var(--walk)}
+.key.cool{--k:linear-gradient(135deg,var(--violet),var(--teal))}.key.warm{--k:linear-gradient(135deg,var(--warm-2),var(--warm))}
+.kpi-note{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 28px;font-size:13.5px;color:var(--muted)}
+.silk-note{display:flex;flex-wrap:wrap;gap:2px 16px}.silk-note .key{margin:0}
+.note{margin-top:8px;font-size:13.5px;line-height:1.6;color:var(--muted)}
+/* ---- Follow-up strip ---- */
+.alerts{display:flex;align-items:stretch;gap:14px 22px;margin-top:34px}
+.alerts h2{flex:none;display:flex;align-items:center;font-size:21px}
+.alerts ul{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.alerts li,.calm{display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:22px;background:var(--bad-bg);color:var(--bad)}
+.alerts li .i,.calm .i{width:26px;height:26px}
+.alerts li div{flex:1;min-width:0;line-height:1.45}
+.alerts li b{display:block;font-size:16.5px}
+.alerts small{display:block;font-size:13.5px}
+.alerts li strong{font:600 27px/1.2 Anuphan,sans-serif;white-space:nowrap}.alerts li strong span{font-size:15px}
+.calm{flex:1;background:var(--good-bg);color:var(--good);font-weight:600}
+.calm.unsure{background:var(--soft);color:var(--ink);font-weight:400}
+/* ---- Cards ---- */
+.card{padding:clamp(20px,2.4vw,34px);border-radius:32px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.hd{margin-bottom:20px}
+.hd h2{position:relative;font-size:clamp(23px,2.35vw,33px);letter-spacing:-.012em;text-wrap:balance}
+.card .hd h2,.trend h2{font-size:clamp(21px,1.9vw,27px);letter-spacing:-.01em}
+.hd p{margin-top:4px;font-size:14.5px;color:var(--muted)}
+.k{font-weight:600;white-space:nowrap}.k.gold{color:var(--gold)}.k.hot{color:var(--bad)}
+/* ---- Trend: the cloth between the line and the target, one thread for a few minutes ---- */
+.trend{margin-top:28px}
+.trend:empty{display:none}
+.trend-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 16px;min-height:46px;margin-bottom:8px}
+.read{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;font-size:15px}
+.read b{color:var(--muted)}.read strong{font:600 20px/1.4 Anuphan,sans-serif}
+.read em{font-style:normal;font-weight:600}.read .late{color:var(--bad)}.read .ok{color:var(--good)}
+.read button{min-height:44px;padding:0 18px;border:0;border-radius:13px;background:var(--on-press);color:var(--on-text);font-weight:600}
+.plot{touch-action:pan-y;cursor:crosshair}
+.plot svg{display:block;width:100%;height:auto;overflow:visible}
+.ax{font:400 13.5px 'IBM Plex Sans Thai',sans-serif;fill:var(--muted)}
+.ax.at{font-weight:600;fill:var(--gold)}
+.grid{stroke:var(--line)}
+.target{fill:none;stroke:var(--gold-line);stroke-width:2.5;stroke-dasharray:7 6}
+.trend .line{fill:none;stroke:url(#pace);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.p-far{stop-color:var(--warm)}.p-late{stop-color:var(--warm-2)}.p-ok{stop-color:var(--teal)}.p-fast{stop-color:var(--blue)}.p-mid{stop-color:var(--accent)}
+.above{fill:var(--warm-2)}.under{fill:var(--teal)}
+.above path:first-child{opacity:.5}.under path:first-child,path.under{opacity:.34}
+.above .warp-lines,.under .warp-lines{fill:url(#minutes)}
+#minutes path{stroke:var(--card);stroke-width:2.6}
+.pt{fill:var(--card);stroke:var(--teal);stroke-width:2.4}.pt.late{stroke:var(--warm)}
+.end-mark{font:600 16px Anuphan,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+.cross{stroke:var(--muted);stroke-dasharray:2 4;opacity:.75}
+.now{fill:var(--good);stroke:var(--card);stroke-width:3}.now.late{fill:var(--warm)}
+.now-glow{fill:var(--good);opacity:.24}.now-glow.late{fill:var(--warm)}
+/* ---- Bobbins: one wound thread per minute ---- */
+.journey.wrap{width:calc(100% - 2*var(--side));max-width:calc(1400px - 2*var(--side));margin-top:28px;padding:clamp(20px,2.4vw,34px)}
+.journey .hd h2{font-size:clamp(24px,2.7vw,38px)}
+.bobbins{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;--px:min(11px,calc(236px/var(--max)))}
+.bob{display:flex;flex-direction:column;--dye-1:#6a4df5;--dye-2:#2f7df0;--groove:rgba(12,16,70,.42)}
+.bob:nth-child(n+3){--dye-1:#4a5cf0;--dye-2:#1f9de0}.bob:nth-child(n+5){--dye-1:#2f86ee;--dye-2:#0ba394}
+.bob.worst{--dye-1:#e09a18;--dye-2:#f7cf6b;--groove:rgba(110,60,0,.42)}
+.bob.hot{--dye-1:#d8430c;--dye-2:#ff9a52;--groove:rgba(110,24,0,.42)}
+.spool{position:relative;height:340px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.bob:not(:last-child) .spool::after{content:'';position:absolute;left:50%;bottom:-13px;width:calc(100% + 12px);height:18px;border-bottom:2px solid var(--gold-line);border-radius:0 0 50% 50%/0 0 100% 100%}
+.bob .mins{font-family:Anuphan,sans-serif;font-size:15px;font-weight:600;color:var(--muted);margin-bottom:9px;white-space:nowrap}
+.bob .mins b{font-size:clamp(28px,2.9vw,43px);letter-spacing:-.03em;color:var(--ink);line-height:1.1}
+.bob.worst .mins b{color:var(--gold)}.bob.hot .mins b{color:var(--bad)}
+.tag{padding:2px 13px;margin-bottom:4px;border-radius:99px;font-size:13.5px;font-weight:600;background:linear-gradient(120deg,#ffe3a3,#e6bb62);color:#4b3203}
+.bob.hot .tag{background:var(--bad-bg);color:var(--bad)}
+.wound{position:relative;z-index:1;display:block;width:min(78px,62%);height:calc(var(--m)*var(--px));min-height:3px;margin:8px 0 9px;border-radius:3px;background:
+  repeating-linear-gradient(0deg,transparent 0 calc(var(--px)*.66),var(--groove) calc(var(--px)*.66) var(--px)),
+  linear-gradient(90deg,rgba(8,10,50,.42),rgba(255,255,255,.46) 28%,rgba(255,255,255,0) 54%,rgba(8,10,50,.46)),
+  linear-gradient(0deg,var(--dye-1),var(--dye-2));box-shadow:0 18px 24px -14px var(--dye-1)}
+.wound::before,.wound::after{content:'';position:absolute;left:50%;width:calc(100% + 26px);height:9px;transform:translateX(-50%);border-radius:5px;background:linear-gradient(90deg,#8a5f16,#ffe9b5 30%,#d5a545 62%,#7d5410);box-shadow:0 5px 9px -5px rgba(60,40,0,.7)}
+.wound::before{top:-8px}.wound::after{bottom:-9px}
+.bob.worst .wound,.bob.hot .wound{box-shadow:0 0 50px -2px var(--dye-2)}
+.about-step{padding-top:22px;text-align:center}
+.about-step h3{font-size:16.5px;line-height:1.4;text-wrap:balance}
+.no{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-right:7px;border-radius:8px;background:var(--soft);color:var(--indigo);font:600 14px/1 Anuphan,sans-serif}
+.about-step p{margin-top:5px;font-size:13.5px;line-height:1.55;color:var(--muted)}
+@media(min-width:900px){.about-step .sep{display:block;height:0;overflow:hidden}}
+/* ---- River of threads: a dark band in both themes ---- */
+.river{margin-top:72px;overflow:hidden;color:#f4f2ff}
+.river-band{background:radial-gradient(56% 90% at 80% 6%,rgba(116,96,255,.6),transparent 70%),radial-gradient(48% 80% at 8% 100%,rgba(14,170,148,.4),transparent 70%),linear-gradient(180deg,#0b0f36,#191e70 52%,#0c1040)}
+html[data-theme="dark"] .river-band{background:radial-gradient(56% 90% at 80% 6%,rgba(92,76,220,.36),transparent 70%),radial-gradient(48% 80% at 8% 100%,rgba(14,140,122,.24),transparent 70%),linear-gradient(180deg,#090b20,#11143c 52%,#090b20)}
+.river .wrap{padding-block:46px 44px}
+.river .hd h2{font-size:clamp(27px,3.5vw,52px);line-height:1.35}
+.river .hd p,.river .note{color:#e4e7ff}
+.river .hd p{font-size:15.5px}
+.stream{position:relative;margin-top:-6px}
+.stream svg{display:block;width:100%;height:320px;overflow:visible}
+.stream .lights{position:absolute;left:0;top:0;will-change:transform}
+.lines path{fill:none;stroke:url(#dye);stroke-width:1.5;stroke-opacity:.78;vector-effect:non-scaling-stroke}
+.lights path{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1.1 98.9;stroke-dashoffset:100;animation:flow var(--s) linear var(--d) infinite paused}
+.live .lights path{animation-play-state:running}
+.post{stroke:rgba(255,255,255,.55);stroke-dasharray:2 5;fill:none;vector-effect:non-scaling-stroke}
+.stream ol{position:relative;height:122px}
+.stream li{position:absolute;left:var(--at);top:4px;width:13.6%;transform:translateX(-50%);text-align:center;line-height:1.4}
+.stream li b{display:block;font:600 clamp(26px,2.6vw,38px)/1.2 Anuphan,sans-serif;letter-spacing:-.02em}
+.stream li em{display:block;min-height:1.4em;font-style:normal;font-weight:600;color:#ffe4a6}
+.stream li span{display:block;font-size:14.5px;color:#e6e8fd}
+/* ---- Hours, departments ---- */
+.duo{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;margin-top:64px}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:14.5px;margin-bottom:12px;min-height:44px}
+.legend output{margin-left:auto;padding:5px 14px;border-radius:12px;background:var(--soft);font-weight:600;font-size:14px}
+.columns{display:flex;align-items:flex-end;gap:clamp(3px,.8vw,12px);height:306px;touch-action:pan-y}
+.hcol{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;cursor:default}
+.hcol span{font:600 15px/1.5 Anuphan,sans-serif;color:var(--muted);white-space:nowrap}
+.hcol span.skip{visibility:hidden}
+.hcol em{font-style:normal;font-size:14px;color:var(--muted);padding-top:8px}
+.hcol i{display:block;flex:none;width:100%;max-width:58px;transition:filter .2s}
+.hcol .walk{background:var(--walk);border-radius:7px 7px 0 0}
+.hcol .appt{background:var(--appt);border-radius:0 0 4px 4px}
+.fine .hcol i{background-image:repeating-linear-gradient(0deg,transparent 0 max(calc(var(--u)*.68),calc(var(--u) - 2.5px)),var(--card) max(calc(var(--u)*.68),calc(var(--u) - 2.5px)) var(--u));border-radius:0}
+.hcol.peak span{font-size:23px;color:var(--gold)}
+.hcol.peak em{font-weight:600;color:var(--gold)}
+.hcol.peak i{filter:drop-shadow(0 0 12px rgba(58,73,200,.5))}
+.hcol.on em{color:var(--ink);font-weight:600}.hcol.on i{filter:brightness(1.2)}
+.waits{display:flex;flex-direction:column}
+.waits ol{flex:1;display:grid;gap:15px;align-content:space-between}
+.waits li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;align-content:start;--dye-1:#3a4fe0;--dye-2:#29a6e6;--groove:rgba(12,16,70,.4)}
+.waits li.hot{--dye-1:#d8430c;--dye-2:#ff9a52;--groove:rgba(110,24,0,.4)}
+.waits li p span{font-size:14px;color:var(--muted);white-space:nowrap}
+.waits .mins{color:var(--muted);font-size:14.5px;white-space:nowrap}
+.waits .mins b{font:600 23px/1.2 Anuphan,sans-serif;color:var(--ink)}
+.waits .mins em{font-style:normal;font-weight:600;color:var(--bad)}
+.waits .wound{grid-column:1/-1;height:20px;width:var(--w);min-width:3px;margin:2px 0 0;border-radius:3px;box-shadow:none;background:
+  repeating-linear-gradient(90deg,transparent 0 calc(100%/var(--m) - min(2px,38%/var(--m))),var(--groove) calc(100%/var(--m) - min(1.5px,34%/var(--m))) calc(100%/var(--m))),
+  linear-gradient(0deg,rgba(8,10,50,.36),rgba(255,255,255,.4) 66%,rgba(255,255,255,.06)),linear-gradient(90deg,var(--dye-1),var(--dye-2))}
+.waits .wound::before,.waits .wound::after{display:none}
+/* ---- Rights, places, diseases, appointments ---- */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px;margin-top:22px}
+.depts{grid-area:1/7/3/-1}.rights{grid-area:1/1/2/7}.codes{grid-area:2/1/3/7}.appts{grid-column:1/-1}
+.ringwrap{display:grid;grid-template-columns:minmax(170px,250px) minmax(0,1fr);gap:clamp(18px,2.4vw,34px);align-items:center}
+.ringwrap svg{width:100%;height:auto;display:block}
+.ringwrap path{fill:none;stroke-width:3.4;stroke-linecap:round;stroke:var(--k)}
+.c0{--k:var(--c0)}.c1{--k:var(--c1)}.c2{--k:var(--c2)}.c3{--k:var(--c3)}.c4{--k:var(--c4)}.c5{--k:var(--c5)}.c6{--k:var(--c6)}
+.rn{font:600 40px Anuphan,sans-serif;fill:var(--ink);letter-spacing:-.03em}.ru{font:600 15px 'IBM Plex Sans Thai',sans-serif;fill:var(--muted)}
+.ringwrap li{display:grid;grid-template-columns:12px minmax(0,1fr) auto 54px;gap:11px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
+.ringwrap li:first-child{border:0}
+.dot{width:11px;height:11px;border-radius:3px;transform:rotate(45deg) scale(.86);background:var(--k)}
+.ringwrap em{font-style:normal;color:var(--muted);text-align:right}
+.rank{display:flex;flex-direction:column}
+.rank ol{flex:1;display:grid;gap:13px;align-content:space-between}
+.rank li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;line-height:1.4}
+.rank .nm{min-width:0;font-size:15.5px}
+.rank .no{margin:0;min-width:28px;height:26px}
+.rank b{font:600 18px/1.3 Anuphan,sans-serif}
+.rank i{position:relative;grid-column:1/-1;height:10px;margin-right:6px;border-radius:5px;background:var(--soft);box-shadow:inset 0 1px 2px rgba(38,45,130,.14);--from:var(--c0);--to:var(--c2)}
+.rank i::before{content:'';position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:5px;background:linear-gradient(0deg,rgba(8,10,50,.3),rgba(255,255,255,.42) 64%,rgba(255,255,255,.1)),linear-gradient(90deg,var(--from),var(--to))}
+.rank i::after{content:'';position:absolute;left:var(--w);top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:2px;transform:rotate(45deg);background:linear-gradient(135deg,#ffeab8,#d5a545 55%,#9a6a1a);box-shadow:0 0 0 2px var(--card)}
+.codes .no{padding:0 9px;min-width:54px;background:var(--indigo);color:var(--bg)}
+.codes i{--from:var(--c3);--to:var(--c5)}
+.appts{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:0 clamp(24px,4vw,64px);align-items:center}
+.appts>*{grid-column:1}.appts .hd{margin:0}
+.appts .warp{grid-column:2;grid-row:1/4;width:100%;height:132px;display:block}
+.appts .note{grid-column:2;grid-row:4}
+.warp path{fill:none;vector-effect:non-scaling-stroke;stroke-width:min(4px,calc(420px/var(--n)))}
+.warp .on{stroke:var(--teal)}.warp .off{stroke:var(--off)}
+/* ---- Tables ---- */
+.tables{margin-top:34px}
+.tables summary{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 22px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-weight:600;cursor:pointer}
+.tables summary .i{transition:transform .25s}.tables[open] summary .i{transform:rotate(180deg)}
+.tbls{columns:2;column-gap:22px;margin-top:18px}
+.tbl{overflow-x:auto;break-inside:avoid;margin-bottom:22px;padding:18px 24px 12px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+caption{text-align:left;font:600 18px/1.5 Anuphan,sans-serif;padding-bottom:8px}
+th,td{padding:8px 10px;text-align:right;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:first-child{text-align:left;padding-left:0}tr>:last-child{padding-right:0}
+thead th{color:var(--muted);border-top:0}
+tbody th{font-weight:400}
+th small{display:block;font-size:13px;color:var(--muted)}
+/* ---- About and footer ---- */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px clamp(28px,5vw,80px);margin-top:84px}
+.about h2{font-size:clamp(23px,2.3vw,32px)}
+.about h2 span{display:inline-block}
+.about p{margin-top:14px;color:var(--muted)}
+.about .motif{font-size:14.5px;color:var(--gold)}
+.about dl{display:grid;grid-template-columns:1fr 1fr;gap:26px 34px}
+.about dt{font:600 17px/1.5 Anuphan,sans-serif}
+.about dd{margin-top:4px;font-size:14.5px;color:var(--muted)}
+.foot{margin-top:76px;color:#cfd4f4}
+.foot-band{background:linear-gradient(180deg,#0b0f36,#131862)}
+html[data-theme="dark"] .foot-band{background:linear-gradient(180deg,#090b20,#0e1130)}
+.foot-in{display:flex;align-items:center;justify-content:space-between;gap:20px 48px;padding-block:32px 44px}
+.foot p{font-size:14px;line-height:1.7}.foot p+p{margin-top:5px}.foot strong{color:#fff}
+.ghost{flex:none;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:15px;border:1px solid rgba(255,255,255,.38);background:none;color:#fff;font-weight:600}
+/* ---- Floating index ---- */
+.dock{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:25;display:flex;gap:2px;padding:6px;border-radius:25px;border:1px solid rgba(230,187,98,.6);background:linear-gradient(180deg,#232a7c,#0c1040);box-shadow:0 24px 46px -14px rgba(10,14,60,.75),inset 0 1px 0 rgba(255,255,255,.2);transform:translate(-50%,calc(100% + 50px));transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.dock.up{transform:translate(-50%,0)}
+.dock:has(:focus-visible){transform:translate(-50%,0)}      /* the Tab key can always reach it */
+.dock button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 18px;border:0;border-radius:19px;background:none;color:#d6dbfa;font-size:14.5px;font-weight:600;line-height:1.3;white-space:nowrap;transition:background .25s,color .25s}
+.dock [aria-current]{background:linear-gradient(135deg,#ffe9b5,#dcae4b);color:#2c1d03}
+.dock :focus-visible{outline-color:#ffe3a3}
+@media(hover:hover){.dock button:not([aria-current]):hover{background:rgba(255,255,255,.12);color:#fff}}
+/* ---- Calendar ---- */
+.cal{width:min(440px,calc(100vw - 24px));padding:20px;border:1px solid var(--line);border-radius:30px;background:var(--card);color:var(--ink);box-shadow:0 50px 120px -30px rgba(10,14,60,.6)}
+.cal::backdrop{background:rgba(9,12,44,.56)}
+.cal-head,.cal-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cal h2{font-size:20px}
+.cal-head button{width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:14px;background:var(--soft)}
+.cal button:disabled{opacity:.34;cursor:default}
+#cal-grid{display:grid;gap:5px;margin:14px 0}
+.days{grid-template-columns:repeat(7,1fr)}.months{grid-template-columns:repeat(4,1fr)}
+.dow{text-align:center;font-size:13.5px;font-weight:600;color:var(--muted)}
+#cal-grid button{position:relative;min-height:52px;padding:4px 0 6px;border:0;border-radius:13px;background:var(--soft);font:600 16px/1.25 Anuphan,sans-serif}
+#cal-grid small{display:block;font:400 13px/1.2 'IBM Plex Sans Thai',sans-serif;min-height:1.2em}
+#cal-grid .pass{background:var(--good-bg)}#cal-grid .pass small{color:var(--good)}
+#cal-grid .fail{background:var(--bad-bg)}#cal-grid .fail small{color:var(--bad)}
+#cal-grid .fail::after{content:'';position:absolute;right:5px;top:5px;border:4px solid transparent;border-top-color:var(--warm);border-right-color:var(--warm);border-radius:1px}
+#cal-grid [aria-current]{background:var(--on-press);color:var(--on-text)}
+#cal-grid [aria-current] small{color:inherit}
+.months button{min-height:64px!important}
+.cal-key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:var(--muted)}
+.cal-key span{position:relative;padding-left:22px}
+.cal-key span::before{content:'';position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:4px;background:var(--good-bg);box-shadow:inset 0 0 0 1px var(--good)}
+.cal-key .fail::before{background:var(--bad-bg);box-shadow:inset 0 0 0 1px var(--bad)}
+.cal-key em{font-style:normal;flex-basis:100%}
+.cal-foot{margin-top:16px}
+.cal-foot button{flex:1;min-height:48px;border-radius:15px;border:1px solid var(--line);background:var(--card);font-weight:600}
+#cal-latest{border:0;background:var(--on-press);color:var(--on-text)}
+/* ---- Movement ---- */
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes flow{to{stroke-dashoffset:0}}
+@keyframes lit{from{opacity:0}}
+@keyframes shade{from{filter:none}}
+@keyframes rise{from{clip-path:inset(100% -90px 0)}to{clip-path:inset(-90px)}}
+@keyframes unroll{from{clip-path:inset(-90px 100% -90px 0)}to{clip-path:inset(-90px)}}
+.motion.fresh .lit{animation:shade 1ms 2.4s backwards}
+.motion.fresh .lit .on{animation:lit .5s calc(var(--i)*14ms) backwards}
+.motion.fresh .bars rect{animation:lit .5s calc(var(--i)*35ms) backwards}
+.motion.fresh .wave{animation:unroll 1.3s cubic-bezier(.3,.7,.2,1) backwards}
+.motion .reveal:not(.in){opacity:0;transform:translateY(22px)}
+.motion .reveal.in{transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.motion .reveal.seen{transition:none}
+:is(.fresh.motion .trend.in,.motion .trend.in:not(.seen)) .sweep{animation:unroll 1.6s cubic-bezier(.4,.5,.2,1) backwards}
+:is(.fresh.motion .in,.motion .in:not(.seen)) .bob .wound{animation:rise .9s calc(var(--i)*90ms) cubic-bezier(.2,.8,.2,1) backwards}
+:is(.fresh.motion .in,.motion .in:not(.seen)) .hcol i{animation:rise .7s calc(var(--i)*40ms) cubic-bezier(.2,.8,.2,1) backwards}
+:is(.fresh.motion .waits.in,.motion .waits.in:not(.seen)) .wound,:is(.fresh.motion .rank.in,.motion .rank.in:not(.seen)) i{animation:unroll .9s calc(var(--i)*70ms) cubic-bezier(.2,.8,.2,1) backwards}
+:is(.fresh.motion .rights.in,.motion .rights.in:not(.seen)) path{animation:lit .4s calc(var(--i)*9ms) backwards}
+.swap *,.swap *::before,.swap *::after{transition:none!important}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.lights{display:none}}
+/* A computer that cannot keep up: no endless movement and no glass */
+.still .hand{animation:none}.still .lights{display:none}.still .fact{background:var(--glass-solid)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* ---- Laptops: the clock and the ring leave more room for the words beside them ---- */
+@media screen and (min-width:1120px) and (max-width:1399px),print and (max-width:899px){
+  .hero{grid-template-columns:min(36vw,460px) minmax(0,1fr);gap:clamp(34px,4vw,56px)}
+  .fact{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:space-between;gap:4px 10px;padding:14px 16px}
+  .fact span{display:contents}
+  .fact .i{width:22px;height:22px}
+  .fact small{line-height:1.35}
+  .fact strong{grid-column:1/-1;font-size:clamp(20px,1.8vw,24px)}
+  .ringwrap{grid-template-columns:180px minmax(0,1fr);gap:24px}.ru{font-size:17px}
 }
-@media(min-width:1100px){
-  .grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .top{grid-template-columns:minmax(280px,1.2fr) minmax(0,1fr) minmax(0,1fr)}
-  .hero{grid-column:1;grid-row:1 / span 2}
+/* ---- Tablets and small laptops ---- */
+@media screen and (max-width:1279px){
+  .themes .full{display:none!important}.themes button{padding:0;width:46px}
+  .name h1{font-size:17px}
+  .step #btn-pick{min-width:160px}
 }
-@media(max-width:600px){.fbar{grid-template-columns:92px minmax(0,1fr) 80px}.hcol span,.hlab div{font-size:12px}.hcol span.skip{visibility:hidden}.hours{gap:4px}.hlab{gap:4px}}
-@media(prefers-reduced-motion:reduce){button,select{transition:none}.iconbtn:hover,.seg button:active{transform:none}}
+@media screen and (max-width:1119px){
+  html{scroll-padding-top:100px}
+  .bar{top:-74px}
+  .bar-in{flex-wrap:wrap;padding-block:12px 8px}
+  .when{order:3;flex-basis:100%;justify-content:space-between}
+  .step{flex:1;max-width:420px}.step #btn-pick{flex:1}
+  .themes .full{display:inline!important}.themes button{width:auto;padding:0 14px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:34px}
+  .facts{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:22px}
+  .fact{min-height:60px;padding:8px 18px}
+  .hr{font-size:17px}
+  .duo{grid-template-columns:minmax(0,1fr)}
+  .rights,.depts,.codes{grid-area:auto/1/auto/-1}
+}
+@media screen and (max-width:899px){
+  .hero{grid-template-columns:minmax(0,1fr);padding-block:40px 136px;gap:18px}
+  .hero .dial{max-width:min(400px,88vw)}
+  .story{display:contents}
+  .period{order:-3;text-align:center}.period p:first-child{justify-content:center}
+  #headline{order:-2;text-align:center;margin:0 0 8px;font-size:clamp(35px,9.4vw,66px)}
+  .lede{text-align:center;margin-top:20px}.lede-main{justify-content:center}
+  .period .sep,.lede-sub .sep{display:block;height:0;overflow:hidden}
+  .facts{grid-template-columns:repeat(var(--n,3),minmax(0,1fr));margin:6px 0 0}
+  .tbls{columns:1}.about{grid-template-columns:minmax(0,1fr)}
+  .bobbins{grid-template-columns:minmax(0,1fr);gap:22px}
+  .bob{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:end}
+  .spool{display:contents}
+  .bob:not(:last-child) .spool::after{display:none}
+  .bob .tag{grid-column:1;grid-row:1;justify-self:start;margin:0 0 2px}
+  .about-step{grid-column:1;grid-row:2;padding:0;text-align:left}
+  .bob .mins{grid-column:2;grid-row:2;align-self:start;margin:0}
+  .bob .mins b{font-size:31px}
+  .bob .wound{grid-column:1/-1;grid-row:3;margin:8px 0 0 9px;height:30px;width:calc((100% - 20px)*var(--m)/var(--max));min-width:3px;min-height:0;background:
+    repeating-linear-gradient(90deg,transparent 0 calc(100%/var(--m) - min(4px,34%/var(--m))),var(--groove) calc(100%/var(--m) - min(3px,34%/var(--m))) calc(100%/var(--m))),
+    linear-gradient(0deg,rgba(8,10,50,.46),rgba(255,255,255,.42) 68%,rgba(255,255,255,.04)),linear-gradient(90deg,var(--dye-1),var(--dye-2))}
+  .bob .wound::before,.bob .wound::after{top:50%;bottom:auto;left:-8px;width:8px;height:44px;transform:translateY(-50%);background:linear-gradient(0deg,#8a5f16,#ffe9b5 60%,#b98a35)}
+  .bob .wound::after{left:auto;right:-8px}
+  :is(.fresh.motion .in,.motion .in:not(.seen)) .bob .wound{animation-name:unroll}
+}
+/* ---- Phones ---- */
+@media screen and (max-width:759px){
+  html{scroll-padding-top:98px}
+  .full,.themes .full{display:none!important}.tight{display:inline}
+  .bar{top:-60px}
+  .bar-in{gap:8px 10px;padding:8px 14px 8px}
+  .bar .round{display:none}
+  .mark{width:42px;height:42px}
+  .brand{gap:9px}.name{flex-direction:column;align-items:flex-start;gap:1px}
+  .name h1{font-size:16px;line-height:1.3}
+  .name h1 b{font:600 16px/1.3 Anuphan,sans-serif;color:var(--ink)}
+  .demo-badge{padding:0 9px;font-size:13px}
+  .themes button{width:46px;padding:0}
+  .when{gap:8px}.when .seg button{padding:0 13px}
+  .step #btn-pick{min-width:0;padding:0 6px;gap:6px;font-size:15px}
+  .step{min-width:0}
+  .hero{gap:14px}
+  .hr{font-size:20px}
+  .bezel{-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(closest-side,transparent calc(100% - 6px),#000 calc(100% - 5px))}
+  .period p:first-child{font-size:18px}
+  .facts{gap:8px}
+  .fact{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;padding:11px 9px;border-radius:18px}
+  .fact .i{width:22px;height:22px}
+  .fact small{font-size:13px;line-height:1.35}.fact strong{font-size:clamp(13.5px,3.7vw,18px);white-space:normal}
+  .kpis{grid-template-columns:minmax(0,1fr);gap:12px}
+  .kpi{padding:18px;border-radius:24px}
+  .val b{font-size:54px}
+  .alerts{flex-direction:column}.alerts ul{grid-template-columns:minmax(0,1fr)}
+  .alerts li{padding:14px 16px}
+  .alerts .sep{display:block;height:0;overflow:hidden}
+  .card,.journey.wrap{padding:20px 16px;border-radius:26px}
+  .trend{padding-inline:12px}.trend-hd{min-height:78px;align-content:flex-start}.read{font-size:14.5px}
+  .ax{font-size:14px}
+  .trend .line{stroke-width:3}.pt{stroke-width:1.8}
+  .river{margin-top:48px}.river .wrap{padding-block:30px 28px}
+  .stream{height:640px;margin-top:0}
+  .stream svg{position:absolute;left:0;top:0;width:128px;height:640px;-webkit-mask:linear-gradient(transparent,#000 22px calc(100% - 22px),transparent);mask:linear-gradient(transparent,#000 22px calc(100% - 22px),transparent)}
+  .stream ol{position:absolute;inset:0 0 0 146px;height:auto}
+  .stream li{left:0;right:0;top:var(--at);width:auto;transform:translateY(-50%);display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:baseline;text-align:left}
+  .stream li b{font-size:clamp(25px,8vw,30px)}.stream li em{min-height:0}.stream li span{grid-column:1/-1;font-size:15px}
+  .duo{margin-top:44px}.duo,.bento{gap:16px}.bento{margin-top:16px}
+  .columns{height:292px;gap:3px}
+  .hcol span{font-size:14px}.hcol em{font-size:13px}.hcol.peak span{font-size:20px}
+  .legend output{margin:2px 0 0;flex-basis:100%}
+  .ringwrap{grid-template-columns:minmax(0,1fr)}.ringwrap svg{max-width:230px;margin:auto}
+  .appts{grid-template-columns:minmax(0,1fr)}.appts>*,.appts .warp,.appts .note{grid-column:1;grid-row:auto}
+  .appts .warp{height:86px;margin-top:14px}.warp path{stroke-width:calc(170px/var(--n))}
+  .about{margin-top:56px;gap:26px}.about dl{grid-template-columns:minmax(0,1fr);gap:18px}
+  .foot{margin-top:52px}
+  .foot-in{flex-direction:column;align-items:flex-start}
+  .tbl{padding:14px}
+  .dock{width:calc(100% - 20px);max-width:430px;bottom:calc(10px + env(safe-area-inset-bottom))}
+  .dock button{flex:1;flex-direction:column;gap:2px;min-width:0;min-height:54px;padding:5px 2px;font-size:13px}
+  .cal{margin:auto auto 0;width:100%;max-width:none;border-radius:28px 28px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+}
+/* ---- Small phones ---- */
+@media screen and (max-width:374px){.step #btn-pick .i{display:none}}
+/* ---- The smallest phones ---- */
+@media screen and (max-width:359px){
+  .bar-in{padding-inline:10px}
+  .hr{font-size:22px}
+  .mark{width:34px;height:34px}.brand{gap:7px}
+  .name h1,.name h1 b{font-size:15px}
+  .themes button{width:44px}
+  .when .seg button{padding:0 6px;min-width:44px}
+  .step button{min-width:40px}.step #btn-pick{font-size:14.5px}
+  .facts{grid-template-columns:minmax(0,1fr)}.fact{flex-direction:row;align-items:center;gap:12px;padding:8px 14px}
+  .fact strong{font-size:17px}
+}
+/* ---- Paper: A4 landscape, the wide layout at three quarters, four pages ---- */
+@page{size:A4 landscape;margin:9mm}
 @media print{
-  @page{size:A4 landscape;margin:10mm}
-  html[data-theme="dark"]{color-scheme:light;--bg:#fff;--ink:#141a33;--muted:#4b5578;--soft:#e7ebf5;--line:#e3e7f1;--card:#fff;--plot:#2f3e9e;--plot-2:#7b86c4;--plot-ink:#141a33;--bad:#e8590c;--badbg:#ffe9dc;--badink:#8f3205;--indigo:#2f3e9e;--indigo2:#5c6fe0;--on-hero:#fff;--on-hero-soft:#dfe3ff;--c1:#2f3e9e;--c2:#5c6fe0;--c3:#14a38b;--c4:#f2a43a;--c5:#e8590c;--c6:#8b93b8;--pass-bg:#cdeedf;--pass-ink:#0b4d3a;--fail-bg:#ffd8c2;--fail-ink:#7a2a06;--appt-bg:#e3f6ef;--appt-ink:#0e6b52;--appt-sub:#1f5143;--hero-track:#4a58b8;--hero-fill:#ffb38a}
-  html[data-theme="dark"] .hero{background:#2f3e9e;color:#fff;border:0}
-  html[data-theme="dark"] .hero .big b{color:#fff}
-  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  body::before,.ctrl,.skip{display:none}
-  .wrap{padding:0}
-  .card,.hero,.tile,.alerts{break-inside:avoid;box-shadow:none}
-  .card{border:1px solid var(--line)}
+  html{zoom:.75;--shadow:none;--stage:none;--bg:#fff;--plate-shadow:inset 0 0 0 1px #dfe3f2}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .when,.tools,.trim,.dock,#silk,.halo,.hand,.facts,.tables,.ghost,.kpi-note,.silk-note,.lights,#trend-go,#btn-latest,#hours-read,.about,.hem{display:none!important}
+  .bar{position:static;box-shadow:none}
+  .reveal{opacity:1!important;transform:none!important}
+  .card,.kpi,.river,.hero,.alerts{break-inside:avoid}
+  .trend,.duo,.bento{margin-top:0}#trend-part,.river,.bento{break-before:page}
+  .card,.journey.wrap{padding:22px 26px}
+  .hero{grid-template-columns:330px minmax(0,1fr);gap:56px;padding-block:22px 132px}
+  .journey.wrap{margin-top:20px}.bobbins{--px:min(8px,calc(158px/var(--max)))}.spool{height:250px}
+  .river{color:var(--ink);margin-top:0}.river-band{background:none!important}.river .wrap{padding-block:8px 22px}.stream svg{height:190px}
+  .river .hd p,.river .note,.stream li span{color:var(--muted)}.stream li em{color:var(--gold)}
+  .columns{zoom:.9}
+  .codes{grid-area:2/1/4/7}.appts{grid-area:3/7/4/-1;column-gap:26px}.appts .warp{height:84px}.warp path{stroke-width:min(4px,calc(230px/var(--n)))}
+  .foot,.foot-band,html[data-theme="dark"] .foot-band{background:none;color:var(--muted);margin-top:0}.foot-in{padding-block:14px 0}.foot p{font-size:12.5px;line-height:1.5}.foot strong{color:var(--ink)}
 }
+@media print and (max-width:899px){html{zoom:.6}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
-<div class="wrap">
-<header>
-<div>
-<div class="sub">โรงพยาบาลนาคู จ.กาฬสินธุ์ · งานผู้ป่วยนอก <span class="demo-badge" title="แสดงผลด้วยชุดข้อมูลจำลอง ไม่เปิดเผยข้อมูลผู้ป่วยจริง">ข้อมูลจำลอง (Demo)</span></div>
-<h1 id="headline">แดชบอร์ดผู้ป่วยนอก (OPD) โรงพยาบาลนาคู</h1>
-<div class="sub" id="periodline"></div>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+<defs>
+<pattern id="hem" width="96" height="72" patternUnits="userSpaceOnUse"><path class="h0" d="M24 0h3v3h-3zM72 0h3v3h-3zM24 3h3v3h-3zM72 3h3v3h-3zM21 6h3v3h-3zM27 6h3v3h-3zM69 6h3v3h-3zM75 6h3v3h-3zM21 9h3v3h-3zM27 9h3v3h-3zM69 9h3v3h-3zM75 9h3v3h-3zM18 12h6v3h-6zM27 12h6v3h-6zM66 12h6v3h-6zM75 12h6v3h-6zM0 15h3v3h-3zM15 15h6v3h-6zM30 15h6v3h-6zM48 15h3v3h-3zM63 15h6v3h-6zM78 15h6v3h-6zM0 18h6v3h-6zM15 18h6v3h-6zM30 18h6v3h-6zM45 18h9v3h-9zM63 18h6v3h-6zM78 18h6v3h-6zM93 18h3v3h-3zM3 21h3v3h-3zM12 21h6v3h-6zM33 21h6v3h-6zM45 21h3v3h-3zM51 21h3v3h-3zM60 21h6v3h-6zM81 21h6v3h-6zM93 21h3v3h-3zM3 24h12v3h-12zM36 24h12v3h-12zM51 24h12v3h-12zM84 24h12v3h-12zM0 30h96v3h-96zM0 33h96v3h-96zM0 36h39v3h-39zM57 36h39v3h-39zM0 39h30v3h-30zM39 39h6v3h-6zM51 39h6v3h-6zM66 39h30v3h-30zM0 42h24v3h-24zM30 42h6v3h-6zM60 42h6v3h-6zM72 42h24v3h-24zM9 45h6v3h-6zM24 45h6v3h-6zM39 45h6v3h-6zM51 45h6v3h-6zM66 45h6v3h-6zM81 45h6v3h-6zM0 48h6v3h-6zM15 48h6v3h-6zM33 48h6v3h-6zM57 48h6v3h-6zM75 48h6v3h-6zM90 48h6v3h-6zM9 51h6v3h-6zM24 51h6v3h-6zM39 51h6v3h-6zM51 51h6v3h-6zM66 51h6v3h-6zM81 51h6v3h-6zM0 54h24v3h-24zM30 54h6v3h-6zM60 54h6v3h-6zM72 54h24v3h-24zM0 57h30v3h-30zM39 57h6v3h-6zM51 57h6v3h-6zM66 57h30v3h-30zM0 60h39v3h-39zM57 60h39v3h-39zM0 63h96v3h-96zM0 66h96v3h-96zM6 69h6v3h-6zM18 69h6v3h-6zM30 69h6v3h-6zM42 69h6v3h-6zM54 69h6v3h-6zM66 69h6v3h-6zM78 69h6v3h-6zM90 69h6v3h-6z"/><path class="h1" d="M24 6h3v3h-3zM72 6h3v3h-3zM24 9h3v3h-3zM72 9h3v3h-3zM24 12h3v3h-3zM72 12h3v3h-3zM24 15h3v3h-3zM72 15h3v3h-3zM24 18h3v3h-3zM72 18h3v3h-3zM0 21h3v3h-3zM24 21h3v3h-3zM48 21h3v3h-3zM72 21h3v3h-3zM0 24h3v3h-3zM24 24h3v3h-3zM48 24h3v3h-3zM72 24h3v3h-3zM0 27h96v3h-96zM39 36h18v3h-18zM30 39h9v3h-9zM57 39h9v3h-9zM24 42h6v3h-6zM66 42h6v3h-6zM15 45h9v3h-9zM45 45h6v3h-6zM72 45h9v3h-9zM6 48h9v3h-9zM39 48h18v3h-18zM81 48h9v3h-9zM15 51h9v3h-9zM45 51h6v3h-6zM72 51h9v3h-9zM24 54h6v3h-6zM66 54h6v3h-6zM30 57h9v3h-9zM57 57h9v3h-9zM39 60h18v3h-18zM0 69h6v3h-6zM12 69h6v3h-6zM24 69h6v3h-6zM36 69h6v3h-6zM48 69h6v3h-6zM60 69h6v3h-6zM72 69h6v3h-6zM84 69h6v3h-6z"/><path class="h2" d="M21 15h3v3h-3zM27 15h3v3h-3zM69 15h3v3h-3zM75 15h3v3h-3zM21 18h3v3h-3zM27 18h3v3h-3zM69 18h3v3h-3zM75 18h3v3h-3zM18 21h6v3h-6zM27 21h6v3h-6zM66 21h6v3h-6zM75 21h6v3h-6zM15 24h9v3h-9zM27 24h9v3h-9zM63 24h9v3h-9zM75 24h9v3h-9zM45 39h6v3h-6zM36 42h24v3h-24zM30 45h9v3h-9zM57 45h9v3h-9zM21 48h12v3h-12zM63 48h12v3h-12zM30 51h9v3h-9zM57 51h9v3h-9zM36 54h24v3h-24zM45 57h6v3h-6z"/><path class="h3" d="M0 45h9v3h-9zM87 45h9v3h-9zM0 51h9v3h-9zM87 51h9v3h-9z"/></pattern>
+<pattern id="trim" width="32" height="22" patternUnits="userSpaceOnUse"><path class="h0" d="M0 2h16v2h-16zM18 2h14v2h-14zM2 4h12v2h-12zM20 4h12v2h-12zM4 6h2v2h-2zM8 6h4v2h-4zM22 6h4v2h-4zM28 6h2v2h-2zM2 8h12v2h-12zM20 8h12v2h-12zM0 10h16v2h-16zM18 10h14v2h-14zM2 14h14v2h-14zM18 14h14v2h-14zM4 16h10v2h-10zM20 16h10v2h-10zM6 18h6v2h-6zM22 18h6v2h-6zM8 20h2v2h-2zM24 20h2v2h-2z"/><path class="h1" d="M0 0h32v2h-32zM16 2h2v2h-2zM14 4h2v2h-2zM18 4h2v2h-2zM6 6h2v2h-2zM12 6h2v2h-2zM20 6h2v2h-2zM26 6h2v2h-2zM14 8h2v2h-2zM18 8h2v2h-2zM16 10h2v2h-2zM0 12h32v2h-32z"/><path class="h2" d="M16 4h2v2h-2zM14 6h6v2h-6zM16 8h2v2h-2z"/><path class="h3" d="M0 4h2v2h-2zM0 6h4v2h-4zM30 6h2v2h-2zM0 8h2v2h-2z"/></pattern>
+<symbol id="mark" viewBox="0 0 48 48"><path class="m1" d="M24 1.5 46.5 24 24 46.5 1.5 24Z"/><path class="m2" d="M24 9 39 24 24 39 9 24Z"/><path class="m3" d="M4 24h13.5l3.5-8.5L26.5 33l4-9H44"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.5 5.5-6.500 6.500 6.500 6.500"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9.500 5.500 6.500 6.500-6.500 6.500"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 2.800V7M16 2.800V7"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.300M12 19.200v2.300M2.500 12h2.300M19.200 12h2.300M5.300 5.300l1.600 1.600M17.100 17.100l1.600 1.600M18.700 5.300l-1.600 1.600M6.900 17.100l-1.600 1.600"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.200A8.200 8.200 0 0 1 9.800 4a8.200 8.200 0 1 0 10.200 10.200Z"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8.500v-5h10v5M7 17H5a2 2 0 0 1-2-2v-4.500a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v6.500H7z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.400 2"/></symbol>
+<symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2.500 12.500h4.200l2.600-7 5 13 2.600-6h4.600"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.200" r="3.400"/><path d="M2.800 19.500c.3-3.600 2.900-5.700 6.200-5.700s5.900 2.100 6.200 5.700M15.600 5.200a3.200 3.200 0 0 1 0 6M17.600 14.200c2.200.6 3.500 2.400 3.700 5.100"/></symbol>
+<symbol id="i-wait" viewBox="0 0 24 24"><path d="M6.500 3h11M6.500 21h11M8 3v3.600L12 12l4-5.400V3M8 21v-3.600L12 12l4 5.400V21"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.500 21V4M5.500 4.500h11.700l-2.400 4 2.400 4H5.500"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.800 4.500 4.500L19.500 7"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17.500 8.500 11l4 3.500L21 6M15.500 6H21v5.500"/></symbol>
+<symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-6M10 20V9M15 20V4.500M20 20v-8"/></symbol>
+<symbol id="i-ward" viewBox="0 0 24 24"><path d="M4 20.500V7.500a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13M2.500 20.500h19M12 8.500v5M9.500 11h5M10 20.500v-3.500h4v3.500"/></symbol>
+<symbol id="i-open" viewBox="0 0 24 24"><path d="m5.500 9.500 6.500 6.500 6.500-6.500"/></symbol>
+<symbol id="i-path" viewBox="0 0 24 24"><circle cx="5" cy="18.500" r="2.200"/><circle cx="19" cy="5.500" r="2.200"/><path d="M7.200 18.500h7.300a3.250 3.250 0 0 0 0-6.500h-5a3.250 3.250 0 0 1 0-6.500h7.300"/></symbol>
+</defs>
+</svg>
+<a class="skip-link" href="#main">ข้ามไปเนื้อหา</a>
+<header class="bar" id="bar">
+<div class="bar-in">
+<div class="brand">
+<svg class="mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
+<div class="name">
+<h1><span class="full">แดชบอร์ดผู้ป่วยนอก (OPD) </span><b><span class="tight">OPD </span>โรงพยาบาลนาคู<span class="full"> จ.กาฬสินธุ์</span></b></h1>
+<span class="demo-badge" title="แสดงผลด้วยชุดข้อมูลจำลอง ไม่เปิดเผยข้อมูลผู้ป่วยจริง">ข้อมูลจำลอง (Demo)</span>
 </div>
-<div class="ctrl">
+</div>
+<div class="when">
 <div class="seg" role="group" aria-label="ช่วงเวลา">
-<button id="btn-day" type="button" aria-pressed="true">รายวัน</button>
-<button id="btn-month" type="button" aria-pressed="false">รายเดือน</button>
+<button id="btn-day" type="button" aria-pressed="true" aria-label="รายวัน"><span><span class="full">ราย</span>วัน</span></button>
+<button id="btn-month" type="button" aria-pressed="false" aria-label="รายเดือน"><span><span class="full">ราย</span>เดือน</span></button>
 </div>
-<div class="seg" role="group" aria-label="ธีม">
-<button id="btn-light" type="button" aria-pressed="true">สว่าง</button>
-<button id="btn-dark" type="button" aria-pressed="false">มืด</button>
+<div class="step">
+<button id="btn-prev" type="button" aria-label="ช่วงก่อนหน้า"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-prev"/></svg></button>
+<button id="btn-pick" type="button" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg><span id="pick-text">เลือกวันที่</span></button>
+<button id="btn-next" type="button" aria-label="ช่วงถัดไป"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></button>
 </div>
-<label class="sel" for="period">ช่วงที่แสดง<select id="period"></select></label>
-<button class="iconbtn" id="btn-print" type="button" aria-label="พิมพ์หรือบันทึกเป็น PDF" title="พิมพ์ / PDF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></button>
 </div>
+<div class="tools">
+<div class="seg themes" role="group" aria-label="ธีม">
+<button id="btn-light" type="button" aria-pressed="true" aria-label="ธีมสว่าง"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><span class="full">สว่าง</span></button>
+<button id="btn-dark" type="button" aria-pressed="false" aria-label="ธีมมืด"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><span class="full">มืด</span></button>
+</div>
+<button class="round" id="btn-print" type="button" aria-label="พิมพ์หรือบันทึกเป็น PDF" title="พิมพ์ / PDF"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-print"/></svg></button>
+</div>
+</div>
+<svg class="trim" aria-hidden="true" focusable="false" width="100%" height="22"><rect width="100%" height="22" fill="url(#trim)"/></svg>
 </header>
-<main id="main" tabindex="-1" style="display:flex;flex-direction:column;gap:16px">
-<article class="card">
-<h2>ภาพรวมแดชบอร์ดผู้ป่วยนอก (OPD Dashboard) โรงพยาบาลนาคู จังหวัดกาฬสินธุ์</h2>
-<p>ระบบติดตามคุณภาพบริการและเวลารอคอยงานผู้ป่วยนอก (Outpatient Department) โรงพยาบาลนาคู อำเภอนาคู จังหวัดกาฬสินธุ์ ออกแบบเพื่อวิเคราะห์ความคล่องตัวของการให้บริการผู้ป่วยนอกแบบรายวันและรายเดือน (ฉบับสาธิตข้อมูลจำลองสาธารณะ)</p>
-<ul>
-<li><strong>ตัวชี้วัดหลัก (KPIs):</strong> เวลารวมเฉลี่ยต่อราย (เป้าหมายไม่เกิน 60 นาที), สัดส่วนผู้รับบริการจบบริการภายใน 2 ชั่วโมง (เป้าหมายไม่น้อยกว่า 80%), จำนวนครั้งบริการ (Visit OPD), จำนวนผู้ป่วยไม่ซ้ำ และเวลารอพบแพทย์เฉลี่ย</li>
-<li><strong>สถิติรายชั่วโมงและแนวโน้ม:</strong> กราฟจำนวนผู้ป่วยตามช่วงเวลาเปิด Visit แยกผู้ป่วยตรงวันนัดและไม่พบวันนัด พร้อมกราฟแนวโน้มเวลารอคอยย้อนหลัง 22 วันทำการ และ 12 เดือน</li>
-<li><strong>เส้นทางผู้ป่วยนอก 7 ขั้นตอน:</strong> เปิด Visit ถึงซักประวัติ, ส่งตรวจ, รอผล LAB, รอแพทย์เริ่มตรวจ, บันทึกบริการ, จ่ายยา และออกใบเสร็จ</li>
-<li><strong>ข้อมูลจำแนกคลินิกและสิทธิ:</strong> สัดส่วนสิทธิการรักษา, แผนกที่รับบริการสูงสุด 10 อันดับ, เวลารอแพทย์แยกแผนก, โรคหลักที่พบบ่อย (Top 5 ICD-10) และอัตราการมาตามนัด</li>
-</ul>
-</article>
-</main>
+<nav class="dock" id="dock" aria-label="ไปยังส่วนของหน้า">
+<button type="button" data-to="stage"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><span>ภาพรวม</span></button>
+<button type="button" data-to="trend-part"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-trend"/></svg><span>แนวโน้ม</span></button>
+<button type="button" data-to="journey"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-path"/></svg><span>ขั้นตอน</span></button>
+<button type="button" data-to="hours"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-bars"/></svg><span>ช่วงเวลา</span></button>
+<button type="button" data-to="depts"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-ward"/></svg><span>แผนก</span></button>
+</nav>
+<main id="main" tabindex="-1">
+<section class="stage" id="stage" aria-labelledby="headline">
+<canvas id="silk" aria-hidden="true"></canvas>
+<div class="hero wrap" id="hero">
+<div class="dial" id="dial"></div>
+<div class="story">
+<div class="period" id="periodline"></div>
+<h2 id="headline" aria-live="polite">กำลังโหลดข้อมูล</h2>
+<div class="lede" id="lede"></div>
+<div class="facts" id="facts"></div>
 </div>
+</div>
+</section>
+<noscript><p class="wrap notice">หน้านี้ต้องเปิดใช้ JavaScript เพื่อแสดงตัวเลขและกราฟ</p></noscript>
+<div id="lead"></div>
+<section class="wrap" id="trend-part"><div class="card trend reveal" id="trend"></div></section>
+<div id="body"></div>
+<section class="wrap about" aria-labelledby="about-title">
+<div class="about-lead">
+<h2 id="about-title"><span>ภาพรวมแดชบอร์ดผู้ป่วยนอก</span> <span>(OPD Dashboard)</span> <span>โรงพยาบาลนาคู</span> <span>จังหวัดกาฬสินธุ์</span></h2>
+<p>ระบบติดตามคุณภาพบริการและเวลารอคอย<span class="nb">งานผู้ป่วยนอก</span> (Outpatient Department) <span class="nb">โรงพยาบาลนาคู</span> <span class="nb">อำเภอนาคู</span> จังหวัดกาฬสินธุ์ ดูได้ทั้งรายวันและรายเดือน ฉบับนี้เป็นฉบับสาธิตที่ใช้ชุดข้อมูลจำลองทั้งหมด</p>
+<p class="motif">ลายเส้นไหมและแถบเชิงผ้าบนหน้านี้ได้แรงบันดาลใจจาก<span class="nb">ผ้าไหมแพรวา</span>ของกาฬสินธุ์</p>
+</div>
+<dl>
+<div><dt>ตัวชี้วัดหลัก</dt><dd>เวลารวมเฉลี่ยต่อราย (เป้าหมายไม่เกิน 60 นาที) <span class="nb">สัดส่วนผู้รับบริการ</span>ที่เสร็จภายใน 2 ชั่วโมง (เป้าหมายไม่น้อยกว่า 80%) จำนวนครั้งบริการ จำนวนผู้ป่วยไม่ซ้ำ และเวลารอ<span class="nb">พบแพทย์เฉลี่ย</span></dd></div>
+<div><dt>ช่วงเวลาและแนวโน้ม</dt><dd>จำนวนผู้ป่วยตามชั่วโมงที่เปิด Visit แยกผู้ที่ตรงวันนัดและ<span class="nb">ไม่พบวันนัด</span> พร้อมแนวโน้มเวลารวมย้อนหลัง 22 วันทำการและ 12 เดือน</dd></div>
+<div><dt>เส้นทางผู้ป่วยนอก 7 ขั้นตอน</dt><dd>เปิด Visit ถึงซักประวัติ ส่งตรวจ รอผล LAB <span class="nb">รอแพทย์เริ่มตรวจ</span> บันทึกบริการ จ่ายยา และออกใบเสร็จ</dd></div>
+<div><dt>แผนก สิทธิ และโรค</dt><dd>สัดส่วนสิทธิการรักษา แผนกที่รับบริการสูงสุด 10 อันดับ เวลารอแพทย์แยกแผนก โรคหลักที่พบบ่อย 5 อันดับ <span class="nb">(ICD-10)</span> และอัตราการมาตามนัด</dd></div>
+</dl>
+</section>
+</main>
+<footer class="foot">
+<svg class="hem" aria-hidden="true" focusable="false" width="100%" height="72"><rect width="100%" height="72" fill="url(#hem)"/></svg>
+<div class="foot-band">
+<div class="wrap foot-in">
+<div class="foot-text">
+<p><strong>ฉบับเผยแพร่สาธารณะ (Public Demo)</strong> · ชุดข้อมูลจำลองอัปเดตอัตโนมัติทุกวันตามเวลาไทย · ไม่มีการเปิดเผย<span class="nb">ข้อมูลผู้ป่วย</span>หรือสถิติจริงจากระบบภายในโรงพยาบาล</p>
+<p>หน่วยนับ: ครั้งบริการ (VN) · วันอ้างอิงการรับบริการ · ไม่รวมผู้ป่วยฉุกเฉิน (ER) · ผู้ป่วยไม่ซ้ำนับภายในช่วงเวลาที่เลือก</p>
+<p>เวลารวม = เปิด Visit ถึงเวลาล่าสุดของบันทึกบริการ จ่ายยา หรือออกใบเสร็จ · รองรับมุมมองรายวัน รายเดือน และสลับธีมสว่าง/มืด</p>
+</div>
+<button class="ghost" id="btn-print-foot" type="button"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-print"/></svg>พิมพ์ / บันทึก PDF</button>
+</div>
+</div>
+</footer>
+<dialog id="cal" class="cal" aria-labelledby="cal-title">
+<div class="cal-head">
+<button id="cal-prev" type="button" aria-label="ย้อนกลับ"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-prev"/></svg></button>
+<h2 id="cal-title" aria-live="polite"></h2>
+<button id="cal-next" type="button" aria-label="ถัดไป"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></button>
+</div>
+<div id="cal-grid"></div>
+<p class="cal-key"><span class="pass">ผ่านเป้า</span><span class="fail">ต้องปรับปรุง</span><em>ตัวเลขเล็กคือเวลารวมเฉลี่ย (นาที)</em></p>
+<div class="cal-foot">
+<button id="cal-latest" type="button">ไปช่วงล่าสุด</button>
+<button id="cal-close" type="button">ปิด</button>
+</div>
+</dialog>
 <script src="data.js"></script>
 <script src="daily-sync.js"></script>
 <script>
 {
+// Rules and wording only: nothing here touches the page, so the tests can run this file on its own in Node.
+const TH_MONTH = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+const TH_MONTH_LONG = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+const TH_DAY = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
 const DATA = window.DASHBOARD_DATA || {days: {}, months: {}};
+const state = {mode: 'day', key: null};
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const fmt = v => v === null || v === undefined ? '–' : Number(v).toLocaleString('th-TH', {maximumFractionDigits: 1});
-const state = {mode: 'day', key: null};
-const pool = () => state.mode === 'day' ? DATA.days : DATA.months;
-const keys = () => Object.keys(pool()).sort().reverse();
-const TH_MONTH = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
-const ICON = {
-  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  check: '<path d="M20 6L9 17l-5-5"/>',
-  people: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
-  visit: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
-  wait: '<path d="M5 22h14M5 2h14M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2"/>'
-};
-const svgIcon = name => '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[name] + '</svg>';
-
+const pad = n => String(n).padStart(2, '0');
+const parts = key => key.split('-').map(Number);
+const dateOf = key => { const [y, m, d] = parts(key); return new Date(y, m - 1, d || 1); };
+const keyOf = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const isWeekend = key => { const w = dateOf(key).getDay(); return w === 0 || w === 6; };
+const shortDay = key => { const [, m, d] = parts(key); return d + ' ' + TH_MONTH[m - 1]; };
+const shortMonth = key => { const [y, m] = parts(key); return TH_MONTH[m - 1] + ' ' + String(y + 543).slice(-2); };
+const longDay = key => { const [y, m, d] = parts(key); return 'วัน' + TH_DAY[dateOf(key).getDay()] + 'ที่ ' + d + ' ' + TH_MONTH_LONG[m - 1] + ' ' + (y + 543); };
+const hourRange = h => pad(h) + ':00–' + pad(h + 1) + ':00 น.';
+const poolOf = mode => mode === 'day' ? DATA.days : DATA.months;
+const pool = () => poolOf(state.mode);
+const keysOf = mode => Object.keys(poolOf(mode) || {}).sort();          // oldest first
+const beforeWord = () => state.mode === 'day' ? 'วันก่อน' : 'เดือนก่อน';
 function label(s) {
   const p = s.period;
   if (!p.partial || !p.data_through) return p.label_th;
-  const [y, m, d] = p.data_through.split('-').map(Number);
-  return p.label_th + ' (ถึง ' + d + ' ' + TH_MONTH[m - 1] + ')';
+  return p.label_th + ' (ถึง ' + shortDay(p.data_through) + ')';
 }
-function defaultKey(ks) {
-  if (state.mode === 'month') { const full = ks.find(k => !pool()[k].period.partial); if (full) return full; }
-  return ks[0] || null;
-}
-function previousKey(key) {
-  if (state.mode === 'day') {
-    const d = new Date(key + 'T00:00:00'); d.setDate(d.getDate() - 1);
-    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+// A month that is still running would read as a drop, so months open on the newest finished one.
+function defaultKey(mode) {
+  const ks = keysOf(mode);
+  if (mode === 'month') {
+    for (let i = ks.length - 1; i >= 0; i--) if (!DATA.months[ks[i]].period.partial) return ks[i];
   }
-  const [y, m] = key.split('-').map(Number);
-  return m === 1 ? (y - 1) + '-12' : y + '-' + String(m - 1).padStart(2, '0');
+  return ks[ks.length - 1] || null;
 }
-function delta(cur, prev, field, unit) {
-  if (cur.period.partial || (prev && prev.period.partial)) return '';
+// The calendar period just before this one. Changes are only ever measured against it, never across a gap.
+function previousKey(key) {
+  if (state.mode === 'day') { const d = dateOf(key); d.setDate(d.getDate() - 1); return keyOf(d); }
+  const [y, m] = parts(key);
+  return m === 1 ? (y - 1) + '-12' : y + '-' + pad(m - 1);
+}
+// The neighbouring period that really has data, for the previous and next buttons.
+function neighbour(key, step) {
+  const ks = keysOf(state.mode), i = ks.indexOf(key);
+  return i < 0 ? null : ks[i + step] || null;
+}
+// Signed change against the previous period, or null when the two cannot be compared fairly.
+function change(cur, prev, field) {
+  if (cur.period.partial || (prev && prev.period.partial)) return null;
   const a = cur.kpi[field], b = prev && prev.kpi ? prev.kpi[field] : null;
-  if (a === null || a === undefined || b === null || b === undefined) return '';
-  const diff = Math.round((a - b) * 10) / 10;
-  if (diff === 0) return 'เท่ากับ' + (state.mode === 'day' ? 'วันก่อน' : 'เดือนก่อน');
-  return (diff > 0 ? '▲ ' : '▼ ') + fmt(Math.abs(diff)) + ' ' + unit + ' จาก' + (state.mode === 'day' ? 'วันก่อน' : 'เดือนก่อน');
+  if (a === null || a === undefined || b === null || b === undefined) return null;
+  return Math.round((a - b) * 10) / 10;
 }
+const targetValue = info => { const m = info && /[\d.]+/.exec(info.target_text || ''); return m ? Number(m[0]) : null; };
+const over = (value, goal) => Math.round((value - goal) * 10) / 10;
+// Points of the trend line, oldest first. Days leave out weekends, which have a very different case mix.
+function trendSeries(kind, key) {
+  const all = poolOf(kind);
+  const ks = keysOf(kind).filter(k => k <= key && (kind !== 'day' || !isWeekend(k))).slice(kind === 'day' ? -22 : -12);
+  return ks.map(k => {
+    const s = all[k], p = s.period;
+    const name = kind === 'day' ? shortDay(k) : shortMonth(k);
+    return {key: k, kpi: s.kpi, value: s.kpi.total_avg_min, partial: !!p.partial,
+      label: name + (p.partial && p.data_through ? ' (ถึง ' + shortDay(p.data_through) + ')' : '')};
+  }).filter(p => p.value !== null && p.value !== undefined && Number.isFinite(Number(p.value)));
+}
+// The one-line verdict, as phrases that must not be broken in the middle of a Thai word.
+function headline(s) {
+  const k = s.kpi, goal = targetValue((s.targets_info || {}).total_avg_min), status = (s.status || {}).total_avg_min;
+  if (!k.visits) return ['ไม่มีข้อมูลผู้ป่วยนอก', 'ในช่วงนี้'];
+  if (k.total_avg_min === null || k.total_avg_min === undefined) return ['ยังคำนวณ', 'เวลารวมเฉลี่ยไม่ได้'];
+  if (status === 'fail' && goal !== null) return ['บริการช้ากว่าเป้า', fmt(over(k.total_avg_min, goal)) + ' นาที'];
+  if (status === 'pass') return [(s.status || {}).within_2h_pct === 'fail' ? 'เวลาเฉลี่ย' : 'บริการเสร็จ', 'ทันเป้าหมาย'];      // the average alone may be on target
+  return ['ผู้ป่วยใช้เวลาเฉลี่ย', fmt(k.total_avg_min) + ' นาที'];
+}
+// A step needs attention when it misses its own target, or, without one, when it runs past 40 minutes.
+const isHot = x => x.status === 'fail' || (x.status !== 'pass' && x.avg_min !== null && x.avg_min > 40);
+const slowest = steps => (steps || []).filter(x => x.avg_min !== null && x.avg_min !== undefined).sort((a, b) => b.avg_min - a.avg_min)[0] || null;
+// The hours worth drawing: 06:00–18:00, wider when somebody came earlier or later.
+function hourWindow(hours) {
+  const used = (hours || []).filter(h => h.visits > 0).map(h => h.hour);
+  if (!used.length) return [];
+  const from = Math.min(6, ...used), to = Math.max(18, ...used);
+  return hours.filter(h => h.hour >= from && h.hour <= to);
+}
+// Whole threads per share that always add up to n, so small groups never vanish by rounding.
+function shareOut(values, n) {
+  const sum = values.reduce((a, b) => a + b, 0);
+  if (!sum) return values.map(() => 0);
+  const exact = values.map(v => v / sum * n), out = exact.map(Math.floor);
+  const order = exact.map((v, i) => [v - out[i], i]).sort((a, b) => b[0] - a[0]);
+  for (let left = n - out.reduce((a, b) => a + b, 0), i = 0; left > 0; left--, i++) out[order[i % order.length][1]]++;
+  return out;
+}
+// Days between the newest daily figures and today, so an old page says so instead of looking current.
+function daysBehind(today) {
+  const newest = keysOf('day').pop();
+  return newest ? Math.round((dateOf(today) - dateOf(newest)) / 864e5) : null;
+}
+// The address keeps the chosen period: #day=2026-12-23 or #month=2026-11. Anything else is ignored.
+function readHash(hash) {
+  const m = /^#(day|month)=(\d{4}-\d{2}(?:-\d{2})?)$/.exec(hash || '');
+  return m && poolOf(m[1])[m[2]] ? {mode: m[1], key: m[2]} : null;
+}
+// Drawings. Every function returns HTML text for one part of the page; anything from the database goes through esc().
+const icon = name => `<svg class="i" aria-hidden="true" focusable="false"><use href="#i-${name}"/></svg>`;
+const isDark = () => document.documentElement.dataset.theme === 'dark';
+const has = v => v !== null && v !== undefined;
 const two = (...a) => a.filter(Boolean).join(' · ');
+const sum = list => list.reduce((a, b) => a + b, 0);
+const tie = html => `<span class="nb">${html}</span>`;          // words that must stay on one line
+const SEP = '<i class="sep"> · </i>';                             // a dot, or a new line where the style sheet says there is no room
+// Where a target comes from; a long name moves to its own line before it wraps.
+const sourceNote = source => source ? `${SEP}<span class="src">${esc(source)}</span>` : '';
+// Thai is written without spaces, so a browser may break a line inside a compound word. These stay whole.
+const WHOLE = /ซักประวัติ|จ่ายยา|ส่งตรวจ|เริ่มตรวจ|บันทึกบริการ|ออกใบเสร็จ|เปิด Visit|ผล LAB|แห่งชาติ|กรมบัญชีกลาง|บัญชีกลาง|ท้องถิ่น|ประกันสังคม|ผู้สูงอายุ|กายภาพบำบัด|ครอบครัว|สุขภาพจิต|เบาหวาน|ความดันโลหิต|ภาวะแทรกซ้อน/g;
+const thai = text => esc(text).replace(WHOLE, tie('$&'));
+// Cool colours always mean normal or on target, warm ones slower than the target.
+const RAMP = {
+  light: {cool: [[106, 77, 245], [38, 118, 236], [8, 150, 133]], warm: [[238, 148, 18], [226, 74, 20]], none: [[148, 156, 194], [148, 156, 194]]},
+  dark: {cool: [[158, 140, 255], [92, 190, 255], [104, 245, 214]], warm: [[255, 210, 120], [255, 112, 64]], none: [[120, 128, 170], [120, 128, 170]]}
+};
+const ramp = () => RAMP[isDark() ? 'dark' : 'light'];
+const rgb = (c, a = 1) => `rgba(${c.join(',')},${a})`;
+function mix(stops, t) {
+  const n = stops.length - 1, i = Math.max(0, Math.min(n - 1, Math.floor(t * n))), f = t * n - i;
+  return stops[i].map((v, c) => Math.round(v + (stops[i + 1][c] - v) * f));
+}
+// The finished figure is always in the page first; counting up is only an effect on top of it.
+const num = (key, v) => `<b class="n" data-k="${key}"${has(v) ? ` data-n="${Number(v)}"` : ''}>${esc(fmt(v))}</b>`;
 function pill(status) {
-  if (status === 'pass') return '<span class="pill pass">ผ่านเป้า</span>';
-  if (status === 'fail') return '<span class="pill fail">ต้องปรับปรุง</span>';
+  if (status === 'pass') return `<span class="pill pass">${icon('check')}ผ่านเป้า</span>`;
+  if (status === 'fail') return `<span class="pill fail">${icon('flag')}ต้องปรับปรุง</span>`;
   return '';
 }
-const targetNote = info => info ? 'เป้าหมาย ' + info.target_text + (info.source ? ' · ' + info.source : '') : '';
-const targetValue = info => { const m = info && /[\d.]+/.exec(info.target_text || ''); return m ? Number(m[0]) : null; };
-
-// Trend points ending at `key`: weekdays only for days (22), last 12 months for months; null values dropped.
-function trendSeries(kind, key) {
-  const src = kind === 'day' ? DATA.days : DATA.months;
-  let ks = Object.keys(src).filter(k => k <= key).sort();
-  if (kind === 'day') ks = ks.filter(k => { const w = new Date(k + 'T00:00:00').getDay(); return w >= 1 && w <= 5; });
-  ks = ks.slice(kind === 'day' ? -22 : -12);
-  return ks.map(k => {
-    const s = src[k], v = s && s.kpi ? s.kpi.total_avg_min : null;
-    let lab;
-    if (kind === 'day') { const [y, m, d] = k.split('-').map(Number); lab = d + ' ' + TH_MONTH[m - 1]; }
-    else { const [y, m] = k.split('-').map(Number); lab = TH_MONTH[m - 1] + ' ' + String(y + 543).slice(2); }
-    const thru = s && s.period && s.period.partial ? s.period.data_through : null;
-    if (thru) { const [ty, tm, td] = thru.split('-').map(Number); lab += ' (ถึง ' + td + ' ' + TH_MONTH[tm - 1] + ')'; }
-    return {key: k, label: lab, value: v === null || v === undefined ? null : Number(v), partial: !!(s && s.period && s.period.partial)};
-  }).filter(p => p.value !== null && Number.isFinite(p.value));
+// words = [when it goes up, when it goes down]; good = the direction that is an improvement, if there is one.
+function delta(s, prev, field, unit, words = ['เพิ่มขึ้น', 'ลดลง'], good = '', since = true) {
+  const d = change(s, prev, field);
+  if (d === null) return '';
+  if (d === 0) return `<span class="delta">${since ? 'เท่ากับ' + beforeWord() : 'เท่าเดิม'}</span>`;
+  const tone = !good ? '' : (d < 0) === (good === 'down') ? ' better' : ' worse';
+  return `<span class="delta${tone}"><svg class="tri${d < 0 ? ' down' : ''}" viewBox="0 0 10 8" aria-hidden="true" focusable="false"><path d="M5 0 10 8H0Z"/></svg>` +
+    `${words[d > 0 ? 0 : 1]} ${esc(fmt(Math.abs(d)))} ${unit}${since ? ' จาก' + beforeWord() : ''}</span>`;
 }
-
-function headline(s) {
-  const k = s.kpi;
-  if (!k.visits) return 'ไม่มีข้อมูลผู้ป่วยนอกในช่วงนี้';
-  const t = (s.alerts || []).find(a => a.kpi === 'total_avg_min');
-  if (k.total_avg_min !== null && t) return 'เวลารวมเฉลี่ย ' + fmt(k.total_avg_min) + ' นาที ยังไม่ถึงเป้า (' + t.target_text + ')';
-  if (k.total_avg_min !== null) return 'เวลารวมเฉลี่ย ' + fmt(k.total_avg_min) + ' นาที ผู้ป่วยนอก ' + fmt(k.visits) + ' ครั้ง';
-  return 'ผู้ป่วยนอก ' + fmt(k.visits) + ' ครั้ง';
-}
-
-function heroCard(s, prev) {
-  const k = s.kpi, st = (s.status || {}).total_avg_min, info = (s.targets_info || {}).total_avg_min;
-  const tv = targetValue(info), v = k.total_avg_min;
-  const max = Math.max(180, Math.ceil(((v || 0) * 1.1) / 30) * 30);
-  const fill = v === null ? 0 : Math.min(v / max, 1) * 100;
-  const over = tv !== null && v !== null && v > tv ? 'เกินเป้า ' + fmt(Math.round((v - tv) * 10) / 10) + ' นาที' : '';
-  return '<div class="hero"><div class="lab"><span>' + svgIcon('clock') + 'เวลารวมเฉลี่ยต่อราย</span>' + pill(st) + '</div>' +
-    '<div class="big"><b>' + esc(fmt(v)) + '</b><span>นาที</span></div>' +
-    '<div class="d">' + esc(two(info ? 'เป้าหมาย ' + info.target_text : '', over, delta(s, prev, 'total_avg_min', 'นาที'))) + '</div>' +
-    '<div class="d">คำนวณได้ ' + esc(fmt(k.total_usable)) + ' ครั้ง · คำนวณไม่ได้ ' + esc(fmt(k.visits - k.total_usable)) + ' ครั้ง</div>' +
-    '<div class="scale"><div class="ticks"><span>0</span>' + (tv !== null ? '<span>เป้า ' + esc(fmt(tv)) + '</span>' : '') + '<span>' + max + ' นาที</span></div>' +
-    '<div class="track"><div class="fill" style="width:' + fill.toFixed(1) + '%"></div>' + (tv !== null ? '<div class="mark" style="left:calc(' + (tv / max * 100).toFixed(1) + '% - 1px)"></div>' : '') + '</div>' +
-    (info && info.source ? '<div class="src">' + esc(info.source) + '</div>' : '') + '</div></div>';
-}
-
-function tile(o) {
-  return '<div class="tile ' + o.tone + '"><div class="row1"><span class="ico">' + svgIcon(o.icon) + '</span>' + (o.pill || '') + '</div>' +
-    '<div class="l">' + esc(o.label) + '</div><div class="v"><b>' + esc(fmt(o.value)) + '</b><span>' + esc(o.unit) + '</span></div>' +
-    o.notes.filter(Boolean).map(n => '<div class="d">' + esc(n) + '</div>').join('') + '</div>';
-}
-
-function topSection(s, prev) {
-  const k = s.kpi, st = s.status || {}, ti = s.targets_info || {};
-  const w = st.within_2h_pct;
-  const tiles = [
-    tile({label: 'จบบริการภายใน 2 ชม.', value: k.within_2h_pct, unit: '%', icon: 'check', pill: pill(w),
-      tone: w === 'fail' ? 'tone-bad' : w === 'pass' ? 'tone-mint' : 'tone-indigo',
-      notes: [two(fmt(k.within_2h) + ' จาก ' + fmt(k.total_usable) + ' ครั้งที่คำนวณได้', delta(s, prev, 'within_2h_pct', 'จุด')), targetNote(ti.within_2h_pct)]}),
-    tile({label: 'Visit OPD', value: k.visits, unit: 'ครั้ง', icon: 'visit', tone: 'tone-sky',
-      notes: [delta(s, prev, 'visits', 'ครั้ง'), 'Visit ER (อ้างอิง) ' + fmt(k.er_visits) + ' ครั้ง ไม่รวมในตัวชี้วัด' + (delta(s, prev, 'er_visits', 'ครั้ง') ? ' (' + delta(s, prev, 'er_visits', 'ครั้ง') + ')' : '')]}),
-    tile({label: 'ผู้ป่วยไม่ซ้ำ', value: k.people, unit: 'คน', icon: 'people', tone: 'tone-lilac',
-      notes: [delta(s, prev, 'people', 'คน'), 'ใหม่ ' + fmt(k.new_people) + ' · เก่า ' + fmt(k.returning_people) + ' · ไม่ระบุวันลงทะเบียน ' + fmt(k.unclassified_people),
-        two(delta(s, prev, 'new_people', 'คน') ? 'ใหม่ ' + delta(s, prev, 'new_people', 'คน') : '', delta(s, prev, 'returning_people', 'คน') ? 'เก่า ' + delta(s, prev, 'returning_people', 'คน') : '')]}),
-    tile({label: 'รอพบแพทย์เฉลี่ย', value: k.doctor_wait_avg_min, unit: 'นาที', icon: 'wait', tone: 'tone-sand',
-      notes: [delta(s, prev, 'doctor_wait_avg_min', 'นาที'), 'ซักประวัติเสร็จถึงแพทย์เริ่มตรวจ · คำนวณได้ ' + fmt(k.doctor_wait_usable) + ' ครั้ง']})
-  ];
-  return '<section class="top">' + heroCard(s, prev) + tiles.join('') + '</section>';
-}
-
-function hoursCard(s) {
-  const used = s.hours.filter(h => h.visits > 0).map(h => h.hour);
-  const lo = Math.min(6, ...used), hi = Math.max(18, ...used);
-  const hs = s.hours.filter(h => h.hour >= lo && h.hour <= hi);
-  const max = Math.max(1, ...hs.map(h => h.visits));
-  const peak = s.peak_hour;
-  const title = peak ? 'คนไข้มากสุด ' + String(peak.hour).padStart(2, '0') + ':00–' + String(peak.hour + 1).padStart(2, '0') + ':00 น. (' + fmt(peak.visits) + ' ครั้ง)' : 'คนไข้ตามชั่วโมง';
-  return '<div class="card"><div class="hd"><h2>' + esc(title) + '</h2><div class="legend"><span><span class="sw appt"></span>ตรงวันนัด</span><span><span class="sw walk"></span>ไม่พบวันนัด</span></div></div><div class="hours">' +
-    hs.map(h => { const walk = h.visits - h.appointment_matched; return '<div class="hcol" title="' + esc(h.hour + ':00 น. ' + h.visits + ' ครั้ง') + '"><span' + (peak && h.hour === peak.hour || h.hour % 3 === 0 ? '' : ' class="skip"') + '>' + (h.visits ? esc(fmt(h.visits)) : '') + '</span>' +
-      '<div class="hbar walk' + (h.appointment_matched ? '' : ' solo') + '" style="height:' + (walk / max * 180).toFixed(1) + 'px"></div>' +
-      '<div class="hbar appt' + (walk ? '' : ' solo') + '" style="height:' + (h.appointment_matched / max * 180).toFixed(1) + 'px"></div></div>'; }).join('') +
-    '</div><div class="hlab">' + hs.map(h => '<div>' + String(h.hour).padStart(2, '0') + '</div>').join('') + '</div><p class="note">นับตามเวลาเปิด Visit · ตรงวันนัด = มีนัดของผู้ป่วยคนเดียวกันในวันเดียวกัน</p></div>';
-}
-
-function trendCard(s) {
-  const pts = trendSeries(state.mode, state.key);
-  const info = (s.targets_info || {}).total_avg_min, tv = targetValue(info);
-  const unitText = state.mode === 'day' ? pts.length + ' วันทำการ' : pts.length + ' เดือน';
-  const head = '<div class="hd"><h2>แนวโน้มเวลารวมเฉลี่ย ' + esc(unitText) + '</h2><div class="legend"><span><span class="sw series"></span>เวลารวมเฉลี่ย (นาที)</span>' +
-    (tv !== null ? '<span><span class="sw target"></span>เป้า ' + esc(fmt(tv)) + ' นาที</span>' : '') + '</div></div>';
-  if (pts.length < 2) return '<div class="card trend">' + head + '<p class="note">ข้อมูลย้อนหลังยังไม่พอวาดแนวโน้ม (ต้องมีอย่างน้อย 2 ช่วง)</p></div>';
-  const W = innerWidth < 600 ? 360 : 600, H = 230, L = 40, R = 16, T = 14, B = 34, pw = W - L - R, ph = H - T - B;
-  const top = Math.max(...pts.map(p => p.value), tv || 0);
-  const ymax = Math.max(60, Math.ceil(top * 1.15 / 30) * 30);
-  const x = i => L + i * pw / (pts.length - 1), y = v => T + ph - v / ymax * ph;
-  const grid = [0, ymax / 3, ymax * 2 / 3, ymax].map(g => '<line class="gridline" x1="' + L + '" y1="' + y(g).toFixed(1) + '" x2="' + (W - R) + '" y2="' + y(g).toFixed(1) + '"></line><text class="axis" x="' + (L - 8) + '" y="' + (y(g) + 4).toFixed(1) + '" text-anchor="end">' + Math.round(g) + '</text>').join('');
-  const line = pts.map((p, i) => x(i).toFixed(1) + ',' + y(p.value).toFixed(1)).join(' ');
-  const area = L + ',' + y(0).toFixed(1) + ' ' + line + ' ' + x(pts.length - 1).toFixed(1) + ',' + y(0).toFixed(1);
-  const last = pts[pts.length - 1], lx = x(pts.length - 1), ly = y(last.value);
-  const mid = Math.floor((pts.length - 1) / 2);
-  const xl = [[0, 'start'], [mid, 'middle'], [pts.length - 1, 'end']].filter((a, i, arr) => arr.findIndex(b => b[0] === a[0]) === i)
-    .map(([i, anchor]) => '<text class="axis" x="' + x(i).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="' + anchor + '">' + esc(pts[i].label) + '</text>').join('');
-  const target = tv !== null ? '<line class="targetline" x1="' + L + '" y1="' + y(tv).toFixed(1) + '" x2="' + (W - R) + '" y2="' + y(tv).toFixed(1) + '"></line>' : '';
-  const aria = 'กราฟเส้นเวลารวมเฉลี่ย ' + unitText + ' จาก ' + fmt(pts[0].value) + ' ถึง ' + fmt(last.value) + ' นาที';
-  return '<div class="card trend">' + head + '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '">' + grid +
-    '<polygon class="area" points="' + area + '"></polygon>' + target +
-    '<polyline class="series" points="' + line + '" fill="none"></polyline>' +
-    pts.map((p, i) => '<circle class="pt" cx="' + x(i).toFixed(1) + '" cy="' + y(p.value).toFixed(1) + '" r="2.6"><title>' + esc(p.label + ' ' + fmt(p.value) + ' นาที') + '</title></circle>').join('') +
-    '<circle class="pt-last" cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="6"></circle>' +
-    '<text class="lastlab" x="' + (lx - 10).toFixed(1) + '" y="' + Math.max(T + 12, ly - 12).toFixed(1) + '" text-anchor="end">' + esc(fmt(last.value)) + ' นาที</text>' + xl +
-    '</svg><p class="note">แต่ละจุดคือค่าเฉลี่ยของ' + (state.mode === 'day' ? 'วัน (เฉพาะวันจันทร์–ศุกร์)' : 'เดือน') + ' ช่วงที่ไม่มีเวลาที่คำนวณได้จะไม่แสดง</p></div>';
-}
-
-function journeyCard(s) {
-  const usable = s.steps.filter(x => x.avg_min !== null);
-  const worst = usable.length ? usable.reduce((a, b) => (b.avg_min > a.avg_min ? b : a)) : null;
-  const title = worst ? 'คอขวด: ' + worst.label + ' เฉลี่ย ' + fmt(worst.avg_min) + ' นาที' : 'เส้นทางคนไข้';
-  const steps = s.steps.map((x, i) => {
-    const hot = x.status === 'fail' || (x.status !== 'pass' && x.avg_min !== null && x.avg_min > 40);
-    return '<div class="step"><div class="rail"><span class="dot' + (hot ? ' hot' : '') + '"></span>' + (i < s.steps.length - 1 ? '<span class="line"></span>' : '') + '</div>' +
-      '<div class="txt"><b>' + esc(x.label) + '</b><div class="meta">' + esc(x.source) + ' · คำนวณได้ ' + esc(fmt(x.usable)) + ' · คำนวณไม่ได้ ' + esc(fmt(x.missing + x.negative)) +
-      (x.target ? ' · เป้า ' + esc(({'<=': '≤', '>=': '≥', '<': '<', '>': '>'})[x.target.op] || x.target.op || '≤') + ' ' + esc(fmt(x.target.value)) + ' นาที' + (x.target.source ? ' · ' + esc(x.target.source) : '') : '') + '</div>' + (x.target ? pill(x.status) : '') + '</div>' +
-      '<span class="mins' + (hot ? ' hot' : '') + '">' + esc(fmt(x.avg_min)) + ' นาที</span></div>';
+const FASTER = ['ช้าลง', 'เร็วขึ้น'];
+const heading = (text, note = '', id = '') => `<header class="hd"><h2${id ? ` id="${id}"` : ''}>${text}</h2>${note ? `<p>${note}</p>` : ''}</header>`;
+// ---- Clock face: one tick is one minute, one lap is an hour, the gold mark is the target ----
+function dialFace(s) {
+  const k = s.kpi, v = k.total_avg_min, info = (s.targets_info || {}).total_avg_min, goal = targetValue(info);
+  const minutes = has(v) ? v : 0, laps = Math.min(4, Math.max(1, Math.ceil(minutes / 60)));
+  const len = [30, 20, 15, 12][laps - 1], gap = 5, C = 240, edge = 216, colours = ramp();
+  const ring = lap => edge + 6 - (laps - lap) * (len + gap) - len;            // inner radius of a lap, the last one touches the edge
+  const tick = (cls, m, colour, part) => {
+    const lap = Math.floor(m / 60), r = ring(lap + 1), deg = (m % 60) * 6 + 3;
+    return `<path class="${cls}" style="--i:${m}${colour ? `;stroke:${colour}` : ''}${part < 1 ? `;stroke-opacity:${Math.max(.3, part).toFixed(2)}` : ''}" d="M${C} ${C - r}V${C - r - len}" transform="rotate(${deg} ${C} ${C})"/>`;
+  };
+  let faint = '', lit = '';
+  for (let m = 0; m < laps * 60; m++) {
+    const part = Math.min(1, minutes - m);
+    if (part <= 0) { faint += tick('off', m, '', 1); continue; }
+    const late = goal !== null && m >= goal;
+    const colour = late ? mix(colours.warm, Math.min(1, (m - goal) / Math.max(30, minutes - goal))) : mix(colours.cool, m / Math.max(1, (goal || 60) - 1));
+    lit += tick('on', m, rgb(colour), part);
+  }
+  const inner = ring(1), hours = [15, 30, 45].map(m => {
+    const a = m * 6 * Math.PI / 180, r = inner - (m === 30 ? 22 : 26);
+    return `<text class="hr" x="${(C + r * Math.sin(a)).toFixed(1)}" y="${(C - r * Math.cos(a) + 5).toFixed(1)}" text-anchor="middle">${m}</text>`;
   }).join('');
-  const pharm = s.flow.find(f => f.point === 6);
-  const ftitle = pharm && pharm.pct_of_first !== null ? 'เส้นทางบริการ: จ่ายยา ' + fmt(pharm.pct_of_first) + '% ของผู้เปิด Visit' : 'เส้นทางบริการ';
-  const flow = s.flow.map(f => '<div class="fbar"><span title="' + esc(f.label) + '">' + esc(f.label) + '</span><div class="track"><div class="fill" style="width:' + (f.pct_of_first || 0) + '%"></div></div><span class="num">' + esc(fmt(f.visits)) + ' <span class="muted">' + esc(f.pct_of_first === null ? '' : fmt(f.pct_of_first) + '%') + '</span></span></div>').join('');
-  return '<div class="card big3"><h2>' + esc(title) + '</h2><div class="note" style="margin:-6px 0 14px">จุดสีส้ม = นานกว่า 40 นาที หรือไม่ผ่านเป้าที่ตั้งไว้</div>' + steps +
-    '<div class="flow"><h3>' + esc(ftitle) + '</h3>' + flow + '<p class="note">จำนวนครั้งที่พบเวลาบันทึกในแต่ละจุด บาง Visit ผ่านเพียงบางจุด · คำนวณไม่ได้ = ไม่มีเวลาบันทึก เป็น 00:00 หรือเวลาปลายก่อนเวลาต้น ไม่นับเป็นรอ 0 นาที · ขั้นผล LAB นับเฉพาะ Visit ที่มีใบสั่ง LAB</p></div></div>';
+  const goalDeg = goal === null ? 0 : (goal % 60) * 6;
+  const goalMark = goal === null || goal > 240 ? '' : `<g class="goal" transform="rotate(${goalDeg} ${C} ${C})"><path class="gl" d="M${C} ${C - inner + 6}V${C - edge - 7}"/><path class="gd" d="M${C} ${C - edge - 20}l7 8-7 8-7-8z"/></g>` +
+    (goalDeg ? '' : `<text class="hr gt" x="${C}" y="${C - inner + 28}" text-anchor="middle">เป้า ${esc(fmt(goal))}</text>`);
+  const text = fmt(v), size = Math.min(148, (inner - 32) * 2 - 148, (inner - 42) * 2 / (text.replace('.', '').length * .6 + (text.includes('.') ? .28 : 0)));      // as tall as the lines around it allow, and no wider than the clock
+  const say = has(v) ? `เวลารวมเฉลี่ยต่อราย ${text} นาที${info ? ' เป้าหมาย ' + info.target_text : ''}` : 'ยังคำนวณเวลารวมเฉลี่ยไม่ได้';
+  const late = goal !== null && minutes > goal;
+  return `<i class="halo${late ? ' late' : ''}"></i><i class="plate"></i><i class="bezel"></i><i class="well" style="inset:${((C - inner + 7) / 4.8).toFixed(2)}%"></i>` +
+    `<svg class="face" viewBox="0 0 480 480" role="img" aria-label="${esc(say)}">${faint}<g class="lit">${lit}</g>${hours}${goalMark}</svg><i class="hand"></i>` +
+    `<div class="core" style="--size:${(size / 4.8).toFixed(2)}"><p class="cap">เวลารวมเฉลี่ยต่อราย</p><p class="big">${num('total', v)}</p><p class="unit">นาที</p>${pill((s.status || {}).total_avg_min)}</div>`;
 }
-
-function sideCards(s) {
-  const al = s.alerts || [];
-  const alertHtml = al.length ? al.map(a => '<div class="al"><div><div><b>' + esc(a.label) + '</b></div><div class="src">เป้าหมาย ' + esc(a.target_text) + (a.source ? ' · ' + esc(a.source) : '') + '</div></div><div class="val">' + esc(fmt(a.value) + ' ' + (a.unit || '')) + '</div></div>').join('') : '<p class="note">ไม่มีตัวชี้วัดที่ต่ำกว่าเป้าในช่วงนี้</p>';
-  const maxW = Math.max(1, ...s.department_wait.map(d => d.doctor_wait_avg_min || 0));
-  const dw = s.department_wait.map(d => '<div class="li"><div class="top2"><span>' + esc(d.label) + ' <span class="muted">' + esc(fmt(d.visits)) + ' ครั้ง</span></span><span class="num"><b>' + esc(fmt(d.doctor_wait_avg_min)) + '</b> นาที</span></div>' +
-    '<div class="track"><div class="fill' + ((d.doctor_wait_avg_min || 0) > 60 ? ' hot' : '') + '" style="width:' + ((d.doctor_wait_avg_min || 0) / maxW * 100).toFixed(1) + '%"></div></div></div>').join('');
-  return '<div class="side"><div class="card alerts"><h2>ประเด็นติดตาม</h2>' + alertHtml + '</div><div class="card"><h2>รอพบแพทย์รายแผนก</h2><div class="note" style="margin:-6px 0 8px">5 แผนกที่มีผู้ป่วยมากที่สุด · ซักประวัติเสร็จ (service11) ถึงแพทย์เริ่มตรวจ (service5)</div>' + dw + '</div></div>';
+function storyText(s, prev) {
+  const k = s.kpi, info = (s.targets_info || {}).total_avg_min, goal = targetValue(info);
+  const slow = goal !== null && has(k.total_avg_min) && k.total_avg_min > goal, share = (s.status || {}).within_2h_pct === 'fail' ? targetValue(s.targets_info.within_2h_pct) : null;
+  const late = slow ? `เกินเป้า ${fmt(over(k.total_avg_min, goal))} นาที` : share === null ? '' : `เสร็จใน 2 ชม. ${fmt(k.within_2h_pct)}% ยังไม่ถึงเป้า ${fmt(share)}%`;
+  return `<p class="lede-main">${info ? `<span class="goal-chip">เป้าหมาย ${esc(info.target_text)}</span>` : ''}${late ? `<span class="late-chip">${late}</span>` : ''}${delta(s, prev, 'total_avg_min', 'นาที', FASTER, 'down')}</p>` +
+    `<p class="lede-sub">${tie(`คำนวณได้ ${esc(fmt(k.total_usable))} ครั้ง ·`)} ${tie(`คำนวณไม่ได้ ${esc(fmt(k.visits - k.total_usable))} ครั้ง`)}${info ? sourceNote(info.source) : ''}</p>`;
 }
-
-function bottomCards(s) {
-  const k = s.kpi, pal = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)', 'var(--c6)'];
-  const total = s.rights.reduce((a, r) => a + r.visits, 0) || 1, C = 2 * Math.PI * 58;
-  let acc = 0;
-  const segs = s.rights.map((r, i) => { const len = r.visits / total * C; const seg = '<circle cx="80" cy="80" r="58" fill="none" stroke="' + pal[i % pal.length] + '" stroke-width="24" stroke-dasharray="' + Math.max(len - 2, 0).toFixed(1) + ' ' + C.toFixed(1) + '" stroke-dashoffset="' + (-acc).toFixed(1) + '" transform="rotate(-90 80 80)"><title>' + esc(r.label + ' ' + r.visits + ' ครั้ง') + '</title></circle>'; acc += len; return seg; }).join('');
-  const legend = s.rights.map((r, i) => '<div><span class="sw" style="background:' + pal[i % pal.length] + ';margin:0"></span><span>' + esc(r.label) + '</span><span class="num"><b>' + esc(fmt(r.visits)) + '</b> <span class="muted">' + esc(k.visits ? fmt(r.visits / k.visits * 100) + '%' : '') + '</span></span></div>').join('');
-  const top = s.rights[0];
-  const rights = '<div class="card"><h2>สิทธิการรักษา</h2><div class="donut"><svg width="150" height="150" viewBox="0 0 160 160" role="img" aria-label="' + esc('สัดส่วนสิทธิการรักษา' + (top ? ' มากที่สุด ' + top.label : '')) + '">' + segs +
-    '<text class="donut-n" x="80" y="82" text-anchor="middle">' + esc(fmt(k.visits)) + '</text><text class="donut-u" x="80" y="104" text-anchor="middle">ครั้ง</text></svg><div class="lg">' + legend + '</div></div></div>';
-  const maxD = Math.max(1, ...s.departments.map(d => d.visits));
-  const depts = '<div class="card"><h2>แผนกที่รับบริการ (Top 10)</h2>' + s.departments.map(d => '<div class="dept"><div class="top2"><span title="' + esc(d.label) + '">' + esc(d.label) + '</span><b class="num">' + esc(fmt(d.visits)) + '</b></div><div class="track"><div class="fill" style="width:' + (d.visits / maxD * 100).toFixed(1) + '%"></div></div></div>').join('') + '</div>';
-  const ap = s.appointments;
-  const dx = '<div class="card"><h2>โรคหลัก (Top 5)</h2><div class="chips">' + s.diagnoses.map((x, i) => '<span class="chip c' + (i % 5) + '"><b>' + esc(fmt(x.visits)) + '</b> ' + esc(x.label) + ' <span style="opacity:.8">' + esc(x.code) + '</span></span>').join('') + '</div>' +
-    '<div class="appt-box"><div><div class="appt-k">การนัดหมาย</div><div class="appt-l">มาตามนัด ' + esc(fmt(ap.attended)) + ' จาก ' + esc(fmt(ap.booked)) + ' รายการ</div></div><b>' + esc(ap.attended_pct === null ? '–' : fmt(ap.attended_pct) + '%') + '</b></div></div>';
-  return '<section class="grid3">' + rights + depts + dx + '</section>';
+function factButtons(s) {
+  const worst = slowest(s.steps), peak = s.peak_hour;
+  const fact = (to, name, small, big) => `<button type="button" class="fact" data-to="${to}">${icon(name)}<span><small>${small}</small><strong>${big}</strong></span></button>`;
+  return fact('kpis', 'people', 'ผู้ป่วยนอก', `${esc(fmt(s.kpi.visits))} ครั้ง`) +
+    (worst ? fact('journey', 'wait', `ช้าที่สุด: ${thai(worst.label)}`, `${esc(fmt(worst.avg_min))} นาที`) : '') +
+    (peak ? fact('hours', 'clock', 'แน่นที่สุด', esc(hourRange(peak.hour)).replace(' น.', '<span class="full"> น.</span>')) : '');
 }
-
-function footer(s) {
-  return '<footer><p>หน่วยนับ: ครั้งบริการ (VN) · วันอ้างอิงการรับบริการ · ไม่รวมผู้ป่วยฉุกเฉิน (ER) · ผู้ป่วยไม่ซ้ำนับภายในช่วงเวลาที่เลือก</p>' +
-    '<p>เวลารวม = เปิด Visit ถึงเวลาล่าสุดของบันทึกบริการ จ่ายยา หรือออกใบเสร็จ · รองรับมุมมองรายวัน รายเดือน และสลับธีมสว่าง/มืด</p>' +
-    '<p>ฉบับเผยแพร่สาธารณะ (Public Demo) · ชุดข้อมูลจำลองอัปเดตอัตโนมัติทุกวันตามเวลาไทย · ไม่มีการเปิดเผยข้อมูลผู้ป่วยหรือสถิติจริงจากระบบภายในโรงพยาบาล</p></footer>';
+// ---- Trend line ----
+// A smooth curve through the points that never rises above or falls below its neighbours.
+function curve(p) {
+  if (p.length < 3) return 'M' + p.map(q => q.map(n => n.toFixed(1)).join(' ')).join('L');
+  const n = p.length, slope = [], m = [];
+  for (let i = 0; i < n - 1; i++) slope.push((p[i + 1][1] - p[i][1]) / (p[i + 1][0] - p[i][0]));
+  for (let i = 0; i < n; i++) {
+    const a = slope[i - 1], b = slope[i];
+    m.push(a === undefined ? b : b === undefined ? a : a * b <= 0 ? 0 : 2 * a * b / (a + b));
+  }
+  let d = `M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}`;
+  for (let i = 0; i < n - 1; i++) {
+    const h = (p[i + 1][0] - p[i][0]) / 3;
+    d += `C${(p[i][0] + h).toFixed(1)} ${(p[i][1] + m[i] * h).toFixed(1)} ${(p[i + 1][0] - h).toFixed(1)} ${(p[i + 1][1] - m[i + 1] * h).toFixed(1)} ${p[i + 1][0].toFixed(1)} ${p[i + 1][1].toFixed(1)}`;
+  }
+  return d;
 }
-
+let trendPlot = null;      // what the pointer and the arrow keys need to find a point again
+let paper = false;         // true while the page is drawn for printing
+function trendPanel(s) {
+  const pts = trendSeries(state.mode, state.key), goal = targetValue((s.targets_info || {}).total_avg_min);
+  const day = state.mode === 'day', unit = pts.length + (day ? ' วันทำการ' : ' เดือน');
+  const title = `<h2 id="trend-h">แนวโน้มเวลารวมเฉลี่ย ${unit}</h2>`;
+  trendPlot = null;
+  if (pts.length < 2) return `<h2 id="trend-h">แนวโน้มเวลารวมเฉลี่ย</h2><p class="note">ข้อมูลย้อนหลังยังไม่พอวาดแนวโน้ม ${tie(`ต้องมีอย่างน้อย 2 ${day ? 'วันทำการ' : 'เดือน'}`)}</p>`;
+  // Drawn at the real width of the card, so the lettering keeps its size on every screen.
+  const pads = e => { const c = getComputedStyle(e); return parseFloat(c.paddingLeft) + parseFloat(c.paddingRight); };
+  const small = innerWidth < 600 && !paper, card = document.getElementById('trend'), frame = card.parentElement, room = frame.clientWidth - pads(frame) - pads(card);
+  const W = paper || !(room > 200) ? 1000 : Math.round(room), H = small ? 224 : paper ? 226 : 280, L = 38, R = 16, T = 26, B = 32;
+  const all = pts.map(p => p.value).concat(goal === null ? [] : goal), low = Math.min(...all), high = Math.max(...all);
+  const step = [5, 10, 20, 25, 50, 100, 200, 500].find(n => (high - low) / n <= 3) || 1000;
+  const lo = Math.max(0, Math.floor((low - step * .15) / step) * step), hi = Math.ceil((high + step * .15) / step) * step;
+  const x = i => L + i * (W - L - R) / (pts.length - 1), y = v => T + (hi - v) / (hi - lo) * (H - T - B), n = pts.length - 1;
+  let grid = '';
+  for (let g = lo; g <= hi; g += step) if (goal === null || Math.abs(y(g) - y(goal)) > 11) grid += `<path class="grid" d="M${L} ${y(g).toFixed(1)}H${W - R}"/><text class="ax" x="${L - 10}" y="${(y(g) + 4).toFixed(1)}" text-anchor="end">${fmt(g)}</text>`;
+  const line = curve(pts.map((p, i) => [x(i), y(p.value)])), base = Number(y(goal === null ? lo : goal).toFixed(1));
+  const area = `${line}L${x(n).toFixed(1)} ${base}L${L} ${base}Z`;
+  const minute = (H - T - B) / (hi - lo), each = [1, 2, 5, 10, 20, 50].find(k => k * minute >= 4.4) || 100, gap = (each * minute).toFixed(3);
+  const hatch = `<pattern id="minutes" patternUnits="userSpaceOnUse" y="${base}" width="40" height="${gap}"><path d="M0 0H40"/></pattern>`;
+  const split = ((base - T) / (H - T - B)).toFixed(4), pace = `<linearGradient id="pace" gradientUnits="userSpaceOnUse" x1="0" y1="${T}" x2="0" y2="${H - B}">` +
+    (goal === null ? '<stop class="p-mid"/>' : `<stop class="p-far"/><stop class="p-late" offset="${split}"/><stop class="p-ok" offset="${split}"/><stop class="p-fast" offset="1"/>`) + '</linearGradient>';
+  const target = goal === null ? `<path class="under" d="${area}"/>` :
+    `<clipPath id="slow"><rect x="0" y="0" width="${W}" height="${base}"/></clipPath><clipPath id="fast"><rect x="0" y="${base}" width="${W}" height="${H}"/></clipPath>` +
+    `<g class="above" clip-path="url(#slow)"><path d="${area}"/><path class="warp-lines" d="${area}"/></g><g class="under" clip-path="url(#fast)"><path d="${area}"/><path class="warp-lines" d="${area}"/></g>` +
+    `<path class="target" d="M${L} ${base}H${W - R}"/><text class="ax at" x="${L - 10}" y="${base + 4}" text-anchor="end">${esc(fmt(goal))}</text>`;
+  const every = Math.ceil((small ? 74 : 92) / ((W - L - R) / n));
+  const names = pts.map((p, i) => (n - i) % every ? '' : `<text class="ax" x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="${i === n ? 'end' : i ? 'middle' : 'start'}">${esc(p.label.split(' (')[0])}</text>`).join('');
+  const dots = pts.map((p, i) => `<circle class="pt${goal !== null && p.value > goal ? ' late' : ''}" cx="${x(i).toFixed(1)}" cy="${y(p.value).toFixed(1)}" r="${small ? 2.6 : 3.6}"/>`).join('');
+  const top = pts.findIndex(p => p.value === Math.max(...pts.map(q => q.value))), least = pts.findIndex(p => p.value === Math.min(...pts.map(q => q.value)));
+  const ends = top === least ? '' : [[top, -12], [least, 22]].map(([i, dy]) => `<text class="end-mark" x="${x(i).toFixed(1)}" y="${(y(pts[i].value) + dy).toFixed(1)}" text-anchor="${i === n ? 'end' : i ? 'middle' : 'start'}">${esc(fmt(pts[i].value))}</text>`).join('');
+  trendPlot = {pts, x, y, W, goal, at: n, floor: H - B};
+  const weekend = day && isWeekend(state.key) ? ' · วันที่เลือกเป็นวันหยุดสุดสัปดาห์ กราฟจึงจบที่วันทำการก่อนหน้า' : '';
+  return `<div class="trend-hd">${title}<p class="read" id="trend-read"></p></div>` +
+    `<div class="plot" id="trend-plot" tabindex="0" role="slider" aria-label="แนวโน้มเวลารวมเฉลี่ย ${unit} ใช้ปุ่มลูกศรซ้ายขวาเพื่อดูทีละจุด" aria-valuemin="1" aria-valuemax="${pts.length}" aria-valuenow="${pts.length}">` +
+    `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false"><defs>${hatch}${pace}</defs>${grid}<g class="sweep">${target}<path class="line" d="${line}"/>${dots}${ends}</g><path class="cross" id="trend-cross" d=""/><circle class="now-glow" id="trend-glow" r="12"/><circle class="now" id="trend-dot" r="6"/>${names}</svg></div>` +
+    `<p class="note">แต่ละจุดคือค่าเฉลี่ยของ${day ? 'วัน (เฉพาะวันจันทร์–ศุกร์)' : 'เดือน'} ช่วงที่ไม่มีเวลาที่คำนวณได้จะไม่แสดง${goal === null ? '' : ` · เส้นประ = เป้า ${esc(fmt(goal))} นาที · เส้นไหม 1 เส้น = ${each} นาทีที่ห่างจากเป้า`}${weekend}</p>`;
+}
+// ---- Headline figures ----
+// The latest periods up to the chosen one, for the small bars and lines on the cards.
+function recent(field) {
+  const all = poolOf(state.mode);
+  return keysOf(state.mode).filter(k => k <= state.key && (state.mode === 'month' || k === state.key || !isWeekend(k))).slice(-14)
+    .map(k => ({key: k, v: all[k].kpi[field]})).filter(p => has(p.v));
+}
+function threads(counts, classes, goal) {
+  let at = 0;
+  const rows = counts.map((n, i) => { let d = ''; for (let j = 0; j < n; j++, at++) d += `M${at * 2 + 1} 0V40`; return d ? `<path class="${classes[i]}" d="${d}"/>` : ''; }).join('');
+  return `<svg class="cloth" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">${rows}</svg>` +
+    (has(goal) ? `<span class="cloth-goal" style="left:${goal}%"><i>เป้า ${esc(fmt(goal))}%</i></span>` : '');
+}
+function sparkBars(field) {
+  const list = recent(field), max = Math.max(1, ...list.map(p => p.v)), w = 200 / Math.max(8, list.length), from = 200 - w * list.length;
+  return `<svg class="bars" viewBox="0 0 200 48" preserveAspectRatio="none" aria-hidden="true" focusable="false">${list.map((p, i) => { const h = Math.max(2, p.v / max * 46); return `<rect${p.key === state.key ? ' class="cur"' : ''} style="--i:${i}" x="${(from + i * w + w * .16).toFixed(1)}" y="${(48 - h).toFixed(1)}" width="${(w * .68).toFixed(1)}" height="${h.toFixed(1)}" rx="1.500"/>`; }).join('')}</svg>`;
+}
+function sparkLine(field) {
+  const list = recent(field);
+  if (list.length < 2) return '';
+  const lo = Math.min(...list.map(p => p.v)), hi = Math.max(...list.map(p => p.v)), x = i => 4 + i * 192 / (list.length - 1), y = v => 42 - (v - lo) / ((hi - lo) || 1) * 34;
+  const line = curve(list.map((p, i) => [x(i), y(p.v)])), last = list.length - 1;
+  return `<svg class="wave" viewBox="0 0 200 48" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="fill" d="${line}L${x(last).toFixed(1)} 48L4 48Z"/><path class="line" d="${line}"/></svg>` +
+    `<i class="wave-dot" style="top:${(y(list[last].v) / 48 * 100).toFixed(1)}%"></i>`;
+}
+function kpiCards(s, prev) {
+  const k = s.kpi, st = s.status || {}, ti = s.targets_info || {}, goal = targetValue(ti.within_2h_pct);
+  const card = o => `<article class="kpi ${o.cls}"><div class="kpi-hd"><span class="gem">${icon(o.icon)}</span><h3>${o.name}</h3></div>${o.pill || ''}` +
+    `<p class="val">${num(o.key, o.value)}<span>${o.unit}</span></p><div class="art">${o.art}</div>${o.notes.filter(Boolean).map(n => `<p class="d">${n}</p>`).join('')}</article>`;
+  const on = Math.max(0, Math.min(100, Math.round(k.within_2h_pct || 0)));
+  const er = delta(s, prev, 'er_visits', 'ครั้ง');
+  const group = (cls, name, field) => `<span class="key ${cls}">${name} ${esc(fmt(k[field]))}</span>${cls === 'off' ? '' : delta(s, prev, field, 'คน', undefined, '', false)}`;
+  const trail = state.mode === 'day' ? 'วันทำการ' : 'เดือน';
+  return `<section class="kpis wrap" id="kpis" aria-label="ตัวชี้วัดหลัก">` + [
+    card({cls: st.within_2h_pct === 'fail' ? 'warm' : 'mint', icon: 'clock', name: 'จบบริการภายใน 2 ชม.', key: 'w2', value: k.within_2h_pct, unit: '%', pill: pill(st.within_2h_pct),
+      art: has(k.within_2h_pct) ? threads([on, 100 - on], ['on', 'off'], goal) : '',
+      notes: [`${esc(fmt(k.within_2h))} จาก ${esc(fmt(k.total_usable))} ครั้งที่คำนวณได้`, delta(s, prev, 'within_2h_pct', 'จุด', undefined, 'up'), ti.within_2h_pct ? tie('เป้าหมาย ' + esc(ti.within_2h_pct.target_text)) + sourceNote(ti.within_2h_pct.source) : '']}),
+    card({cls: 'indigo', icon: 'pulse', name: 'Visit OPD', key: 'visits', value: k.visits, unit: 'ครั้ง', art: sparkBars('visits'),
+      notes: [delta(s, prev, 'visits', 'ครั้ง'), `Visit ER (อ้างอิง) ${esc(fmt(k.er_visits))} ครั้ง ไม่รวมในตัวชี้วัด`, er ? `<span class="er">ER</span>${er}` : '']}),
+    card({cls: 'violet', icon: 'people', name: 'ผู้ป่วยไม่ซ้ำ', key: 'people', value: k.people, unit: 'คน',
+      art: threads(shareOut([k.new_people || 0, k.returning_people || 0, k.unclassified_people || 0], 100), ['new', 'back', 'off']),
+      notes: [delta(s, prev, 'people', 'คน'), group('new', 'ใหม่', 'new_people'), group('back', 'เก่า', 'returning_people'), group('off', 'ไม่ระบุวันลงทะเบียน', 'unclassified_people')]}),
+    card({cls: 'gold', icon: 'wait', name: 'รอพบแพทย์เฉลี่ย', key: 'wait', value: k.doctor_wait_avg_min, unit: 'นาที', art: sparkLine('doctor_wait_avg_min'),
+      notes: [delta(s, prev, 'doctor_wait_avg_min', 'นาที', FASTER, 'down'), `ซักประวัติเสร็จถึงแพทย์เริ่มตรวจ${SEP}${tie(`คำนวณได้ ${esc(fmt(k.doctor_wait_usable))} ครั้ง`)}`]})
+  ].join('') + `<div class="kpi-note">${silkNote(k.visits)}<p>กราฟเล็กบนการ์ด Visit OPD และรอพบแพทย์ แสดง ${tie(`${recent('visits').length} ${trail}ล่าสุด`)}</p></div></section>`;
+}
+// What the silk behind the headline is made of.
+function silkNote(visits) {
+  const each = Math.max(1, Math.ceil(visits / SILK_MOST));
+  return `<p class="silk-note">ผืนไหมด้านบน 1 เส้น = ${each > 1 ? 'ประมาณ ' + fmt(each) : 1} ครั้งบริการ <span class="key cool">เสร็จภายใน 2 ชม.</span><span class="key warm">เกิน 2 ชม.</span><span class="key none">คำนวณเวลาไม่ได้</span></p>`;
+}
+function alertStrip(s) {
+  const list = s.alerts || [], judged = Object.values(s.status || {}).some(x => x === 'pass' || x === 'fail');
+  const body = list.length ? `<ul>${list.map(a => `<li>${icon('flag')}<div><b>${esc(a.label)}</b><small>${tie('เป้าหมาย ' + esc(a.target_text))}${sourceNote(a.source)}</small></div><strong>${esc(fmt(a.value))} <span>${esc(a.unit || '')}</span></strong></li>`).join('')}</ul>`
+    : judged ? `<p class="calm">${icon('check')}ไม่มีตัวชี้วัดที่ต่ำกว่าเป้าในช่วงนี้</p>`
+    : '<p class="calm unsure">ยังเทียบกับเป้าหมายไม่ได้ เพราะยังไม่มีค่าที่คำนวณได้หรือยังไม่ได้ตั้งเป้าหมาย</p>';
+  return `<section class="alerts wrap reveal${list.length || !judged ? '' : ' clear'}" id="alerts" aria-labelledby="alerts-h"><h2 id="alerts-h">ประเด็นติดตาม</h2>${body}</section>`;
+}
+// ---- Seven steps as silk bobbins: every wound thread is one minute ----
+function journey(s) {
+  const worst = slowest(s.steps), max = Math.max(1, ...s.steps.map(x => x.avg_min || 0)), op = {'<=': '≤', '>=': '≥', '<': '<', '>': '>'};
+  const title = worst ? `คอขวด: ${esc(worst.label)} เฉลี่ย ${esc(fmt(worst.avg_min))} นาที` : 'เส้นทางคนไข้';
+  const items = s.steps.map((x, i) => {
+    const cls = (isHot(x) ? ' hot' : '') + (x === worst ? ' worst' : '');
+    return `<li class="bob${cls}" style="--m:${x.avg_min || 0};--i:${i}"><div class="spool">${x === worst ? '<span class="tag">คอขวด</span>' : isHot(x) ? '<span class="tag">ต้องดู</span>' : ''}` +
+      `<p class="mins"><b>${esc(fmt(x.avg_min))}</b> นาที</p><i class="wound" aria-hidden="true"></i></div>` +
+      `<div class="about-step"><h3><span class="no">${i + 1}</span>${thai(x.label)}</h3><p>${tie(`คำนวณได้ ${esc(fmt(x.usable))}`)}${SEP}${tie(`ไม่ได้ ${esc(fmt(x.missing + x.negative))}`)}</p>` +
+      (x.target ? `<p>เป้า ${esc(op[x.target.op] || x.target.op || '≤')} ${esc(fmt(x.target.value))} นาที${sourceNote(x.target.source)}</p>${pill(x.status)}` : '') + '</div></li>';
+  }).join('');
+  return `<section class="wrap card journey reveal" id="journey" aria-labelledby="journey-h">` +
+    heading(title, 'หลอดไหม 1 เส้น = 1 นาที · <span class="k gold">สีทอง</span> ขั้นที่ช้าที่สุด · <span class="k hot">สีส้ม</span> นานกว่า 40 นาที หรือไม่ผ่านเป้าที่ตั้งไว้', 'journey-h') +
+    `<ol class="bobbins" style="--max:${max}">${items}</ol></section>`;
+}
+// ---- The river of threads: its width at each point is the number of visits seen there ----
+function river(s) {
+  const pts = s.flow || [], pharm = pts.find(f => f.point === 6);
+  const title = pharm && has(pharm.pct_of_first) ? `เส้นทางบริการ: ${tie(`จ่ายยา ${esc(fmt(pharm.pct_of_first))}%`)} ${tie('ของผู้เปิด Visit')}` : 'เส้นทางบริการ';
+  const down = innerWidth < 760 && !paper, N = down ? 52 : 110, n = Math.max(1, pts.length - 1), first = Math.max(1, ...pts.map(p => p.visits));
+  const W = down ? 128 : 1200, H = down ? 640 : 300, pad = down ? 26 : 74, far = down ? 0 : 1300, sway = down ? [0] : [0, -13, 9, -8, 12, -10, 6];
+  const along = i => pad + i * ((down ? H : W) - pad * 2) / n, mid = (down ? W : H) / 2, wide = down ? 104 : 236;
+  // One thread as a path; u runs from -0.5 (top edge of the cloth) to 0.5 (bottom edge).
+  const run = u => {
+    const p = pts.map((f, i) => [along(i), mid + sway[i % sway.length] + u * wide * f.visits / first]);
+    if (!p.length) return '';
+    return [[-far, p[0][1] + (down ? 0 : 20)], ...p, [(down ? H : W) + far, p[p.length - 1][1] - (down ? 0 : 26)]].reduce((path, q, i, list) => {
+      const at = down ? `${q[1].toFixed(1)} ${q[0].toFixed(1)}` : `${q[0].toFixed(1)} ${q[1].toFixed(1)}`;
+      if (!i) return 'M' + at;
+      const b = list[i - 1], h = (q[0] - b[0]) / 2;
+      return path + (down ? `C${b[1].toFixed(1)} ${(b[0] + h).toFixed(1)} ${q[1].toFixed(1)} ${(q[0] - h).toFixed(1)} ${at}` : `C${(b[0] + h).toFixed(1)} ${b[1].toFixed(1)} ${(q[0] - h).toFixed(1)} ${q[1].toFixed(1)} ${at}`);
+    }, '');
+  };
+  let lines = '', lights = '';
+  for (let t = 0; t < N; t++) {
+    const d = run((t + .5) / N - .5);
+    lines += `<path d="${d}"/>`;
+    if (t % Math.round(N / 13) === 3) lights += `<path pathLength="100" style="--d:${(-(t * 37 % 90) / 10).toFixed(1)}s;--s:${(9 + t * 13 % 6).toFixed(0)}s" d="${d}"/>`;
+  }
+  const box = `viewBox="0 0 ${W} ${H}" ${down ? '' : 'preserveAspectRatio="none" '}aria-hidden="true" focusable="false"`;
+  const posts = pts.map((f, i) => { const at = along(i).toFixed(1), half = wide * f.visits / first / 2 + 10, c = mid + sway[i % sway.length]; return down ? `<path class="post" d="M4 ${at}H${W}"/>` : `<path class="post" d="M${at} ${(c - half).toFixed(1)}V${(c + half).toFixed(1)}M${at} ${(c + half + 12).toFixed(1)}V${H}"/>`; }).join('');
+  const labels = pts.map((f, i) => `<li style="--at:${(along(i) / (down ? H : W) * 100).toFixed(2)}%"><b>${esc(fmt(f.visits))}</b><em>${has(f.pct_of_first) ? esc(fmt(f.pct_of_first)) + '%' : ''}</em><span>${esc(f.label)}</span></li>`).join('');
+  const hem = cls => `<svg class="hem${cls}" aria-hidden="true" focusable="false" width="100%" height="72"><rect width="100%" height="72" fill="url(#hem)"/></svg>`;
+  return `<section class="river" id="river" aria-labelledby="river-h">${hem('')}<div class="river-band"><div class="wrap reveal">` +
+    heading(title, 'ความกว้างของสายไหม = จำนวนครั้งที่พบเวลาบันทึกในแต่ละจุด บาง Visit ผ่านเพียงบางจุด', 'river-h') +
+    `<div class="stream${down ? ' down' : ''}"><svg ${box}><defs><linearGradient id="dye" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${down ? 0 : W}" y2="${down ? H : 0}"><stop offset="0" stop-color="#b39cff"/><stop offset=".33" stop-color="#62c0ff"/><stop offset=".66" stop-color="#6cf7d8"/><stop offset="1" stop-color="#ffdf96"/></linearGradient></defs>` +
+    `<g class="lines">${lines}</g>${posts}</svg><svg class="lights" ${box}>${lights}</svg><ol>${labels}</ol></div>` +
+    `<p class="note">คำนวณไม่ได้ = ไม่มีเวลาบันทึก เป็น 00:00 หรือเวลาปลายก่อนเวลาต้น ไม่นับเป็นรอ 0 นาที · ขั้นผล LAB นับเฉพาะ Visit ที่มีใบสั่ง LAB</p></div></div>${hem(' flip')}</section>`;
+}
+// ---- Patients by hour ----
+function hoursCard(s) {
+  const list = hourWindow(s.hours), max = Math.max(10, ...list.map(h => h.visits)), peak = s.peak_hour, unit = 230 / max;
+  const title = peak ? `คนไข้มากสุด ${tie(esc(hourRange(peak.hour)))} ${tie(`(${esc(fmt(peak.visits))} ครั้ง)`)}` : 'คนไข้ตามชั่วโมง';
+  // On screen fitHours() finds room for the numbers; on paper those beside the peak give way when they would touch its number.
+  const beside = h => paper && peak && Math.abs(h.hour - peak.hour) === 1 && (peak.visits - h.visits) * unit < 26;
+  const bars = list.map((h, i) => {
+    const walk = h.visits - h.appointment_matched, top = peak && h.hour === peak.hour;
+    return `<div class="hcol${top ? ' peak' : ''}" style="--i:${i}" data-say="${esc(`${hourRange(h.hour)} รวม ${fmt(h.visits)} ครั้ง · ตรงวันนัด ${fmt(h.appointment_matched)} · ไม่พบวันนัด ${fmt(walk)}`)}">` +
+      `<span>${h.visits && !beside(h) ? esc(fmt(h.visits)) : ''}</span><i class="walk" style="height:${(walk * unit).toFixed(1)}px"></i><i class="appt" style="height:${(h.appointment_matched * unit).toFixed(1)}px"></i><em>${pad(h.hour)}</em></div>`;
+  }).join('');
+  const say = `จำนวนผู้ป่วยตามชั่วโมงที่เปิด Visit ${peak ? 'มากที่สุด ' + hourRange(peak.hour) + ' ' + fmt(peak.visits) + ' ครั้ง' : ''}`;
+  return `<section class="card hours reveal" id="hours" aria-labelledby="hours-h">${heading(title, '', 'hours-h')}` +
+    `<div class="legend"><span class="key appt">ตรงวันนัด</span><span class="key walk">ไม่พบวันนัด</span><output id="hours-read">แตะหรือชี้แท่งเพื่อดูรายละเอียด</output></div>` +
+    `<div class="columns${unit >= 3 ? ' fine' : ''}" id="hours-plot" style="--u:${unit.toFixed(3)}px" role="img" aria-label="${esc(say)}">${bars}</div>` +
+    `<p class="note">${unit >= 3 ? '1 เส้น = 1 ครั้ง · ' : ''}นับตามเวลาเปิด Visit · ตรงวันนัด = มีนัดของผู้ป่วยคนเดียวกันในวันเดียวกัน</p></section>`;
+}
+function waitCard(s) {
+  const list = s.department_wait || [], max = Math.max(1, ...list.map(d => d.doctor_wait_avg_min || 0));
+  return `<section class="card waits reveal" aria-labelledby="waits-h">${heading('รอพบแพทย์รายแผนก', `5 แผนกที่มีผู้ป่วยมากที่สุด${SEP}${tie('ซักประวัติเสร็จ (service11)')} ${tie('ถึงแพทย์เริ่มตรวจ (service5)')}`, 'waits-h')}<ol>` +
+    list.map((d, i) => { const m = d.doctor_wait_avg_min, hot = (m || 0) > 60; return `<li${hot ? ' class="hot"' : ''} style="--i:${i}"><p><b>${esc(d.label)}</b> <span>${esc(fmt(d.visits))} ครั้ง</span></p><p class="mins"><b>${esc(fmt(m))}</b> นาที${hot ? ' <em>เกิน 60 นาที</em>' : ''}</p>` +
+      `<i class="wound" aria-hidden="true" style="--m:${m || 0};--w:${((m || 0) / max * 100).toFixed(1)}%"></i></li>`; }).join('') + '</ol></section>';
+}
+// ---- Rights, departments, diagnoses, appointments ----
+function rightsCard(s) {
+  const rest = Math.max(0, s.kpi.visits - sum(s.rights.map(r => r.visits)));
+  const list = s.rights.map(r => [r.label, r.visits]).concat(rest ? [['สิทธิอื่น ๆ', rest]] : []);
+  const share = shareOut(list.map(r => r[1]), 120), top = s.rights[0];
+  let at = 0;
+  const ticks = share.map((n, i) => { let out = ''; for (let j = 0; j < n; j++, at++) out += `<path class="c${i % 7}" style="--i:${at}" d="M110 10V34" transform="rotate(${at * 3 + 1.5} 110 110)"/>`; return out; }).join('');
+  return `<section class="card rights reveal" id="rights" aria-labelledby="rights-h">${heading('สิทธิการรักษา', '', 'rights-h')}<div class="ringwrap"><svg viewBox="0 0 220 220" role="img" aria-label="${esc('สัดส่วนสิทธิการรักษา' + (top ? ' มากที่สุด ' + top.label : ''))}">${ticks}` +
+    `<text class="rn" x="110" y="116" text-anchor="middle">${esc(fmt(s.kpi.visits))}</text><text class="ru" x="110" y="140" text-anchor="middle">ครั้ง</text></svg><ul>` +
+    list.map((r, i) => `<li><i class="dot c${i % 7}"></i><span>${thai(r[0])}</span><b>${esc(fmt(r[1]))}</b><em>${s.kpi.visits ? esc(fmt(r[1] / s.kpi.visits * 100)) + '%' : ''}</em></li>`).join('') + '</ul></div></section>';
+}
+function ranking(cls, id, title, rows) {
+  const max = Math.max(1, ...rows.map(r => r.visits));
+  return `<section class="card rank ${cls} reveal" id="${cls}" aria-labelledby="${id}">${heading(title, '', id)}<ol>` + rows.map((r, i) =>
+    `<li style="--i:${i};--w:${(r.visits / max * 100).toFixed(1)}%"><span class="no">${r.code || i + 1}</span><span class="nm">${thai(r.label)}</span><b>${esc(fmt(r.visits))}</b><i aria-hidden="true"></i></li>`).join('') + '</ol></section>';
+}
+function visitsByPlace(s) {
+  return ranking('depts', 'depts-h', 'แผนกที่รับบริการ (Top 10)', s.departments.map(d => ({label: d.label, visits: d.visits})));
+}
+function diseases(s) {
+  return ranking('codes', 'codes-h', 'โรคหลัก (Top 5)', s.diagnoses.map(d => ({label: d.label, visits: d.visits, code: esc(d.code)})));
+}
+function appointmentsCard(s) {
+  const a = s.appointments || {booked: 0, attended: 0, attended_pct: null}, each = Math.max(1, Math.ceil(a.booked / (innerWidth < 760 && !paper ? 120 : 160))), n = Math.round(a.booked / each), on = Math.round(a.attended / each);
+  let came = '', missed = '';
+  for (let i = 0; i < n; i++) { const d = `M${(i + .5) * 1000 / n} 0V100`; if (i < on) came += d; else missed += d; }
+  return `<section class="card appts reveal" aria-labelledby="appts-h">${heading('การนัดหมาย', '', 'appts-h')}<p class="val">${num('appt', a.attended_pct)}<span>${has(a.attended_pct) ? '%' : ''}</span></p>` +
+    `<p class="d">มาตามนัด ${esc(fmt(a.attended))} จาก ${esc(fmt(a.booked))} รายการ</p>` +
+    (n ? `<svg class="warp" style="--n:${n}" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="off" d="${missed}"/><path class="on" d="${came}"/></svg><p class="note">1 เส้น = ${each > 1 ? 'ประมาณ ' + fmt(each) : 1} นัด · เส้นจาง = ไม่มาตามนัด</p>` : '') + '</section>';
+}
+// ---- The same figures as plain tables, for screen readers and for copying ----
+function tables(s) {
+  const table = (name, head, rows) => `<div class="tbl" tabindex="0" role="region" aria-label="${esc(name)}"><table><caption>${esc(name)}</caption><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(([name, ...cells]) => `<tr><th scope="row">${[].concat(name).map((t, i) => i ? `<small>${esc(t)}</small>` : esc(t)).join('')}</th>${cells.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  return `<details class="wrap tables"><summary>ดูตัวเลขทั้งหมดเป็นตาราง${icon('open')}</summary><div class="tbls">` +
+    table('แนวโน้มเวลารวมเฉลี่ย', [state.mode === 'day' ? 'วันที่' : 'เดือน', 'นาที', 'Visit OPD'], trendSeries(state.mode, state.key).map(p => [p.label, fmt(p.value), fmt(p.kpi.visits)])) +
+    table('ผู้ป่วยตามชั่วโมง', ['ช่วงเวลา', 'รวม', 'ตรงวันนัด', 'ไม่พบวันนัด'], hourWindow(s.hours).map(h => [hourRange(h.hour), fmt(h.visits), fmt(h.appointment_matched), fmt(h.visits - h.appointment_matched)])) +
+    table('เวลาแต่ละขั้น', ['ขั้น และที่มาของเวลา', 'นาทีเฉลี่ย', 'คำนวณได้', 'ไม่มีเวลาบันทึก', 'เวลาย้อนลำดับ'], s.steps.map(x => [[x.label, x.source], fmt(x.avg_min), fmt(x.usable), fmt(x.missing), fmt(x.negative)])) +
+    table('จำนวนครั้งในแต่ละจุดบริการ', ['จุดบริการ', 'ครั้ง', '% ของผู้เปิด Visit'], s.flow.map(f => [f.label, fmt(f.visits), fmt(f.pct_of_first)])) + '</div></details>';
+}
+// The moving silk behind the headline. One thread is one visit: cool threads finished within two hours,
+// gold ones took longer, pale ones have no usable times.
+// The graphics chip draws it, so the cloth moves smoothly and leaves the processor alone. A browser without a
+// graphics chip paints the same cloth once, as a still picture.
+const SILK_STEPS = 96, SILK_DYES = 26, SILK_FOLDS = 20, SILK_MOST = 300, SILK_REST = 9000, SILK_INTRO = 4000;
+const silk = {gl: null, ctx: null, at: {}, dpr: 1, w: 0, h: 0, r: 1, line: 1, threads: [], flow: [], raf: 0, woke: 0, last: 0, moment: SILK_REST, born: 0, late: 0, still: false, seen: true, x: 0, y: 0, pull: 0, near: false};
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const smooth = v => { const t = clamp(v); return t * t * (3 - 2 * t); };
+const resting = () => calm.matches || silk.still || !silk.gl;
+function weaveSilk(s) {
+  const k = s.kpi, usable = k.total_usable || 0, within = k.within_2h || 0;
+  const n = Math.round(k.visits / Math.max(1, Math.ceil(k.visits / SILK_MOST)));
+  const counts = shareOut([within, Math.max(0, usable - within), Math.max(0, k.visits - usable)], n);
+  silk.threads = [];
+  counts.forEach((count, kind) => { for (let i = 0; i < count; i++) silk.threads.push({kind, shade: (i + .5) / count, a: ((silk.threads.length + .5) / n - .5) * 3.9, wait: silk.threads.length * 61 % 100 / 100}); });
+  dyeSilk();
+}
+const silkStrength = () => (isDark() ? .5 : .46) * clamp(Math.pow(200 / Math.max(1, silk.threads.length), .6), .6, 1.25);
+// Where the cloth runs: in from the left, gathered behind the clock as if drawn through a ring, wide again
+// under the text, then up and out on the right. Loose text never has silk behind it.
+function laySilk(box) {
+  const at = el => { const b = el.getBoundingClientRect(); return {left: b.left - box.left, right: b.right - box.left, top: b.top - box.top, w: b.width, h: b.height}; };
+  const dial = at($('dial')), facts = at($('facts')), w = box.width, r = dial.h / 2, x = dial.left + r, y = dial.top + r;
+  if (!facts.w || facts.left < dial.right) {
+    const roomy = dial.left > r * .5;
+    return [
+      {x: -40, y: y + r * .16, half: r * .74, stir: .5}, {x: x - r * .5, y, half: r * (roomy ? .34 : .78), stir: .5},
+      {x: x + r * .5, y, half: r * (roomy ? .34 : .78), stir: .5}, {x: w + 40, y: y - r * .1, half: r * .76, stir: .5}];
+  }
+  const words = Math.max(facts.left, ...[...$('headline').children].map(el => at(el).right)), low = (facts.top + box.height) / 2 + 4, body = (box.height - facts.top) / 2;
+  const left = clamp(dial.left / (2 * r)), right = clamp((w - words) / (1.5 * r));
+  return [
+    {x: -40, y: y + r * (.3 + .5 * left), half: r * (.5 + .4 * left), stir: 1},
+    {x: x - r * .95, y: y + r * .2, half: r * .5, stir: .9},
+    {x: x + r * .1, y: y + r * .04, half: r * .26, stir: .5},
+    {x: x + r * 1.05, y: y + (low - y) * .6, half: r * .28, stir: .4},
+    {x: facts.left + facts.w * .32, y: low, half: body * .74, stir: .34},
+    {x: facts.left + facts.w * .76, y: low - 4, half: body * .72, stir: .34},
+    {x: w + 40, y: facts.top - r * (.1 + .75 * right), half: r * (.4 + .34 * right), stir: .8}];
+}
+// A smooth line through those few places.
+function along(list, x, field) {
+  let i = 0;
+  while (i < list.length - 2 && x > list[i + 1].x) i++;
+  const a = list[i], b = list[i + 1], h = b.x - a.x, t = clamp((x - a.x) / h), t2 = t * t, t3 = t2 * t;
+  const slope = j => { const p = list[Math.max(0, j - 1)], q = list[Math.min(list.length - 1, j + 1)]; return (q[field] - p[field]) / (q.x - p.x); };
+  return (2 * t3 - 3 * t2 + 1) * a[field] + (t3 - 2 * t2 + t) * h * slope(i) + (3 * t2 - 2 * t3) * b[field] + (t3 - t2) * h * slope(i + 1);
+}
+// The cloth at one moment: for every step from left to right its middle, its half width, its fold and the pull of the pointer.
+function bend(t) {
+  const out = new Float32Array((SILK_STEPS + 1) * 4);
+  silk.flow.forEach((p, i) => {
+    const wave = i / SILK_STEPS * clamp(silk.w / 1300, .5, 1.5);
+    out[i * 4] = p.y + silk.r * p.stir * (.13 * Math.sin(3.1 * wave + .23 * t) + .06 * Math.sin(6.7 * wave - .17 * t));
+    out[i * 4 + 1] = p.half * (1 + .2 * p.stir * Math.sin(3.7 * wave + .19 * t + 1));
+    out[i * 4 + 2] = 1.3 * Math.sin(2.6 * wave - .2 * t) + .5 * Math.sin(5.1 * wave + .14 * t);
+    out[i * 4 + 3] = silk.pull * .3 * Math.exp(-Math.pow((p.x - silk.x) / 150, 2));
+  });
+  return out;
+}
+// ---- On the graphics chip ----
+const SILK_CLOTH = `#version 300 es
+precision highp float;
+uniform vec4 uCloth[${SILK_STEPS + 1}];
+uniform vec2 uSize;                       // the stage
+uniform vec4 uPen;                        // thread width, screen dots per unit, seconds since the first thread, height of the pointer
+uniform vec3 uCool[3], uWarm[2], uNone;
+uniform float uStrength;
+uniform bool uBody;                       // true: the cloth between the threads, false: the threads
+in vec4 aThread;                          // place in the cloth, kind, shade, wait
+in float aNext;                           // place of the next thread
+out vec3 vDye;
+out vec4 vLight;                          // strength, facing the light, distance from the middle of the thread, carries the gleam
+out vec3 vAt;                             // along (0 to 1), down, how far this thread has been drawn
+vec2 place(int i, float a) {
+  vec4 c = uCloth[i];
+  float y = c.x + c.y * sin(a + c.z);
+  return vec2(-40. + float(i) / ${SILK_STEPS}. * (uSize.x + 80.), y + c.w * (uPen.w - y));
+}
+void main() {
+  int i = gl_VertexID >> 1;
+  float side = float(gl_VertexID & 1) * 2. - 1., a = uBody && side > 0. ? aNext : aThread.x, x = float(i) / ${SILK_STEPS}.;
+  vec2 p = place(i, a);
+  float edge = 0.;
+  if (!uBody) {
+    vec2 d = place(min(i + 1, ${SILK_STEPS}), a) - place(max(i - 1, 0), a);
+    edge = side * (uPen.x * .5 + 1. / uPen.y);
+    p += normalize(vec2(-d.y, d.x)) * edge;
+  }
+  float tone = clamp(aThread.y < .5 ? aThread.z * .72 + x * .34 - .04 : aThread.z * .7 + x * .3, 0., 1.);
+  vDye = aThread.y < .5 ? (tone < .5 ? mix(uCool[0], uCool[1], tone * 2.) : mix(uCool[1], uCool[2], tone * 2. - 1.)) : aThread.y < 1.5 ? mix(uWarm[0], uWarm[1], tone) : uNone;
+  vLight = vec4(uStrength * (aThread.y > 1.5 ? .5 : 1.), cos(a + uCloth[i].z - .35), edge, gl_InstanceID % 3 == 0 ? 1. : 0.);
+  vAt = vec3(x, p.y, smoothstep(0., 1., (uPen.z - .8 * aThread.w) / 1.5) * 1.06);
+  gl_Position = vec4(p.x / uSize.x * 2. - 1., 1. - p.y / uSize.y * 2., 0., 1.);
+}`;
+const SILK_LIGHT = `#version 300 es
+precision highp float;
+uniform vec2 uSize;
+uniform vec4 uPen;
+uniform bool uBody;
+uniform float uDark, uSpot, uShown;       // dark theme, where the band of light is, how much of the cloth is there
+in vec3 vDye;
+in vec4 vLight;
+in vec3 vAt;
+out vec4 colour;
+void main() {
+  float fade = clamp((uSize.y - 20. - vAt.y) / 130., 0., 1.), face = vLight.y;
+  if (uBody) {
+    // Lit where the cloth faces the light, shaded where it turns away.
+    float lit = face > 0. ? pow(face, 5.) * mix(.5, .2, uDark) : pow(-face, 1.4) * mix(.16, .5, uDark), base = vLight.x * mix(.62, .5, uDark);
+    vec3 tint = face > 0. ? vec3(1.) : mix(vec3(.133, .118, .47), vec3(.016, .024, .094), uDark);
+    colour = vec4(tint * lit + vDye * base * (1. - lit), lit + base * (1. - lit)) * fade * uShown;
+  } else {
+    float cover = clamp((uPen.x * .5 - abs(vLight.z)) * uPen.y + .5, 0., 1.) * clamp((vAt.z - vAt.x) * 24., 0., 1.);
+    float gleam = vLight.w * max(0., 1. - abs(vAt.x - uSpot) / .17) * mix(.9, .55, uDark), shine = pow(max(face, 0.), 6.) * mix(.34, .26, uDark);
+    vec3 dye = mix(vDye, vec3(1.), shine) * vLight.x;
+    colour = vec4(dye * (1. - gleam) + gleam, vLight.x * (1. - gleam) + gleam) * cover * fade;
+  }
+}`;
+function openSilk() {
+  const canvas = $('silk'), gl = canvas.getContext('webgl2', {antialias: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true});
+  if (!gl) { silk.ctx = canvas.getContext('2d'); return; }
+  const program = gl.createProgram();
+  [[gl.VERTEX_SHADER, SILK_CLOTH], [gl.FRAGMENT_SHADER, SILK_LIGHT]].forEach(([type, text]) => { const part = gl.createShader(type); gl.shaderSource(part, text); gl.compileShader(part); gl.attachShader(program, part); });
+  gl.bindAttribLocation(program, 0, 'aThread');
+  gl.bindAttribLocation(program, 1, 'aNext');
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;      // no cloth is better than a broken page
+  gl.useProgram(program);
+  silk.at = {};
+  ['uCloth', 'uSize', 'uPen', 'uCool', 'uWarm', 'uNone', 'uStrength', 'uBody', 'uDark', 'uSpot', 'uShown'].forEach(name => { silk.at[name] = gl.getUniformLocation(program, name); });
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  [[0, 4, 0], [1, 1, 16]].forEach(([place, size, from]) => { gl.enableVertexAttribArray(place); gl.vertexAttribPointer(place, size, gl.FLOAT, false, 20, from); gl.vertexAttribDivisor(place, 1); });
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  silk.gl = gl;
+}
+// Threads and colours only change with the data and the theme.
+function dyeSilk() {
+  const {gl, at, threads} = silk;
+  if (!gl) return dyeStill();
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(threads.flatMap((t, i) => [t.a, t.kind, t.shade, t.wait, (threads[i + 1] || t).a])), gl.STATIC_DRAW);
+  const colours = ramp(), flat = stops => stops.flat().map(v => v / 255);
+  gl.uniform3fv(at.uCool, flat(colours.cool));
+  gl.uniform3fv(at.uWarm, flat(colours.warm));
+  gl.uniform3fv(at.uNone, flat(colours.none.slice(0, 1)));
+  gl.uniform1f(at.uStrength, silkStrength());
+  gl.uniform1f(at.uDark, isDark() ? 1 : 0);
+}
+function drawSilk(now) {
+  const {gl, at, threads} = silk;
+  if (!silk.flow.length) return;
+  silk.moment = now;
+  if (!gl) return paintStill();
+  const t = now / 1000, age = silk.born ? (now - silk.born) / 1000 : 99, points = (SILK_STEPS + 1) * 2;
+  gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.uniform4fv(at.uCloth, bend(t));
+  gl.uniform2f(at.uSize, silk.w, silk.h);
+  gl.uniform4f(at.uPen, silk.line, silk.dpr, age, silk.y);
+  gl.uniform1f(at.uSpot, (t / 9 % 1.5) - .25);
+  gl.uniform1f(at.uShown, smooth((age - .9) / 1.5));
+  gl.uniform1i(at.uBody, 1);
+  gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, points, Math.max(0, threads.length - 1));
+  gl.uniform1i(at.uBody, 0);
+  gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, points, threads.length);
+}
+// ---- The still picture ----
+function dyeStill() {
+  if (!silk.ctx || !silk.w) return;
+  const colours = ramp(), base = [colours.cool, colours.warm, colours.none], groups = new Map(), strength = silkStrength();
+  silk.threads.forEach((thread, i) => {
+    const id = Math.floor(i / Math.max(1, silk.threads.length) * SILK_DYES) + ':' + thread.kind;
+    if (!groups.has(id)) {
+      const g = silk.ctx.createLinearGradient(0, 0, silk.w, 0), t = thread.shade;
+      [0, .25, .5, .75, 1].forEach(x => g.addColorStop(x, rgb(mix(base[thread.kind], clamp(thread.kind === 0 ? t * .72 + x * .34 - .04 : t * .7 + x * .3)), strength * (thread.kind === 2 ? .5 : 1))));
+      groups.set(id, g);
+    }
+    thread.dye = groups.get(id);
+  });
+}
+function paintStill() {
+  const {ctx, w, h, flow, threads} = silk, cloth = bend(SILK_REST / 1000), dark = isDark();
+  if (!ctx) return;
+  const at = (a, i) => cloth[i * 4] + cloth[i * 4 + 1] * Math.sin(a + cloth[i * 4 + 2]);
+  ctx.setTransform(silk.dpr, 0, 0, silk.dpr, 0, 0);
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.clearRect(0, 0, w, h);
+  const step = Math.max(1, Math.ceil(threads.length / SILK_FOLDS));
+  for (let g = 0; g + 1 < threads.length; g += step) {
+    const a = threads[g].a, b = threads[Math.min(threads.length - 1, g + step)].a, sheen = ctx.createLinearGradient(0, 0, w, 0);
+    ctx.beginPath();
+    for (let i = 0; i <= SILK_STEPS; i++) ctx.lineTo(flow[i].x, at(a, i));
+    for (let i = SILK_STEPS; i >= 0; i--) ctx.lineTo(flow[i].x, at(b, i));
+    for (let i = 0; i <= SILK_STEPS; i += 4) {
+      const face = Math.cos((a + b) / 2 + cloth[i * 4 + 2] - .35);
+      sheen.addColorStop(i / SILK_STEPS, face > 0 ? `rgba(255,255,255,${(Math.pow(face, 5) * (dark ? .2 : .5)).toFixed(3)})` : `rgba(${dark ? '4,6,24' : '34,30,120'},${(Math.pow(-face, 1.4) * (dark ? .5 : .16)).toFixed(3)})`);
+    }
+    ctx.globalAlpha = dark ? .5 : .62;
+    ctx.fillStyle = threads[g].dye;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = sheen;
+    ctx.fill();
+  }
+  ctx.lineWidth = silk.line;
+  threads.forEach(thread => {
+    ctx.beginPath();
+    for (let i = 0; i <= SILK_STEPS; i++) ctx.lineTo(flow[i].x, at(thread.a, i));
+    ctx.strokeStyle = thread.dye;
+    ctx.stroke();
+  });
+  const fade = ctx.createLinearGradient(0, h - 150, 0, h - 20);
+  fade.addColorStop(0, '#000');
+  fade.addColorStop(1, 'transparent');
+  ctx.globalCompositeOperation = 'destination-in';
+  ctx.fillStyle = fade;
+  ctx.fillRect(0, 0, w, h);
+}
+// ---- Size and movement ----
+function measureSilk() {
+  const canvas = $('silk'), box = $('stage').getBoundingClientRect(), small = box.width < 760;
+  if (!box.width || !$('dial').offsetWidth) return;
+  silk.dpr = Math.min(window.devicePixelRatio || 1, small ? 2 : 1.5);
+  const wide = Math.round(box.width * silk.dpr), high = Math.round(box.height * silk.dpr);
+  if (canvas.width !== wide || canvas.height !== high) { canvas.width = wide; canvas.height = high; }
+  silk.w = box.width; silk.h = box.height; silk.r = $('dial').offsetHeight / 2; silk.line = small ? .9 : 1.05;
+  const places = laySilk(box);
+  silk.flow = Array.from({length: SILK_STEPS + 1}, (_, i) => { const x = -40 + i / SILK_STEPS * (silk.w + 80); return {x, y: along(places, x, 'y'), half: Math.max(8, along(places, x, 'half')), stir: along(places, x, 'stir')}; });
+  if (!silk.gl) dyeStill();
+  drawSilk(resting() ? silk.moment : performance.now());
+}
+// A computer that cannot keep up keeps the finished picture without the movement, until the visitor comes back to the page.
+// The opening seconds do not count: fonts and numbers are still arriving then. Nor does a gap of half a second or more:
+// that is the browser holding back a covered window, not a slow computer.
+function holdSilk(still) {
+  silk.still = still;
+  silk.late = 0;
+  silk.woke = performance.now();
+  root.classList.toggle('still', still);
+  if (still) { silk.born = 0; drawSilk(silk.moment); }
+}
+function runSilk(now) {
+  silk.raf = 0;
+  if (resting() || document.hidden || !silk.seen) { silk.last = 0; return; }
+  const gap = silk.last ? now - silk.last : 33;
+  if (gap > 30 || silk.near || silk.pull > .01) {
+    if (now - silk.woke > SILK_INTRO && gap < 500) silk.late = gap > 80 ? silk.late + gap : Math.max(0, silk.late - gap * 2);
+    if (silk.late > 2400) return holdSilk(true);
+    silk.pull += ((silk.near ? 1 : 0) - silk.pull) * (1 - Math.exp(-gap / 520));
+    silk.last = now;
+    drawSilk(now);
+  }
+  silk.raf = requestAnimationFrame(runSilk);
+}
+const wakeSilk = () => { if (!silk.raf) silk.raf = requestAnimationFrame(runSilk); };
+function startSilk() {
+  const stage = $('stage'), canvas = $('silk');
+  openSilk();
+  dyeSilk();
+  silk.woke = performance.now();
+  if (!resting() && !document.hidden) silk.born = silk.woke;
+  measureSilk();
+  if (window.ResizeObserver) new ResizeObserver(measureSilk).observe(stage); else window.addEventListener('resize', measureSilk);
+  if (window.IntersectionObserver) new IntersectionObserver(list => { silk.seen = list[0].isIntersecting; if (silk.seen) wakeSilk(); }).observe(stage);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (silk.still) holdSilk(false); wakeSilk(); } });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureSilk);
+  stage.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const box = stage.getBoundingClientRect(); silk.x = e.clientX - box.left; silk.y = e.clientY - box.top; silk.near = true; });
+  stage.addEventListener('pointerleave', () => { silk.near = false; });
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); silk.gl = null; });
+  canvas.addEventListener('webglcontextrestored', () => { openSilk(); dyeSilk(); measureSilk(); wakeSilk(); });
+  calm.addEventListener('change', () => { silk.born = 0; drawSilk(SILK_REST); wakeSilk(); });
+  wakeSilk();
+}
+// The page itself: what is on screen, and what the buttons do.
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const root = document.documentElement;
+const today = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);      // the date in Thailand, wherever the page is opened
+let follow = true;             // stay on the newest period when fresh figures arrive
+const shown = new Map();       // last figure per name, so a number glides from the old value to the new one
+const revealed = new Set();    // parts already seen once do not fade in again
+const finish = new Set();      // running count-ups, so printing can jump to the end
+// ---- Figures and reveals ----
+function countUp(still) {
+  finish.forEach(end => end());
+  document.querySelectorAll('.n[data-n]').forEach(el => {
+    const to = Number(el.dataset.n), from = shown.has(el.dataset.k) ? shown.get(el.dataset.k) : 0, text = el.textContent;
+    shown.set(el.dataset.k, to);
+    if (still || calm.matches || document.hidden || from === to) return;
+    const digits = Number.isInteger(to) ? 0 : 1, begin = performance.now();
+    let open = true;
+    const end = () => { open = false; el.textContent = text; finish.delete(end); };
+    const step = now => {
+      if (!open) return;
+      const p = Math.min(1, Math.max(0, now - begin) / 1200);
+      if (p === 1) return end();
+      el.textContent = (from + (to - from) * (1 - Math.pow(1 - p, 4))).toLocaleString('th-TH', {minimumFractionDigits: digits, maximumFractionDigits: digits});
+      requestAnimationFrame(step);
+    };
+    finish.add(end);
+    requestAnimationFrame(step);
+  });
+}
+const partName = el => el.id || el.className.replace(/ ?(reveal|in|seen)\b/g, '');
+const moving = window.IntersectionObserver && new IntersectionObserver(list => list.forEach(e => e.target.classList.toggle('live', e.isIntersecting)));      // endless movement only runs while it is on screen
+const watcher = window.IntersectionObserver && new IntersectionObserver(list => list.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  revealed.add(partName(e.target));
+  watcher.unobserve(e.target);
+}));
+function reveal() {
+  root.classList.toggle('motion', !!watcher && !calm.matches);
+  document.querySelectorAll('.reveal').forEach(el => {
+    if (!watcher || calm.matches || revealed.has(partName(el))) el.classList.add('in', 'seen'); else watcher.observe(el);
+  });
+  if (moving) ['stage', 'river'].map($).filter(Boolean).forEach(el => moving.observe(el));
+}
+// ---- Drawing the page ----
 function syncTheme() {
-  const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-  document.getElementById('btn-light').setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
-  document.getElementById('btn-dark').setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', theme === 'dark' ? '#07080b' : '#edf0f6');
+  const dark = isDark();
+  $('btn-light').setAttribute('aria-pressed', String(!dark));
+  $('btn-dark').setAttribute('aria-pressed', String(dark));
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#07080f' : '#fbfbff';
 }
-function chooseTheme(theme) {
-  document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
-  syncTheme();
+function syncControls(s) {
+  const day = state.mode === 'day';
+  $('btn-day').setAttribute('aria-pressed', String(day));
+  $('btn-month').setAttribute('aria-pressed', String(!day));
+  const text = s ? (day ? s.period.label_th : label(s)) : 'เลือก' + (day ? 'วันที่' : 'เดือน');
+  const [year, month] = s ? parts(state.key) : [];
+  $('pick-text').innerHTML = s && !day ? `<span class="full">${esc(text)}</span><span class="tight">${TH_MONTH[month - 1]} ${year + 543}</span>` : esc(text);      // a phone has no room for the long name here; the line under the header has it
+  $('btn-pick').setAttribute('aria-label', (day ? 'เลือกวันที่' : 'เลือกเดือน') + (s ? ' ขณะนี้ ' + text : ''));
+  [['btn-prev', -1, 'ก่อนหน้า'], ['btn-next', 1, 'ถัดไป']].forEach(([id, step, word]) => {
+    $(id).setAttribute('aria-disabled', String(!s || !neighbour(state.key, step)));
+    $(id).setAttribute('aria-label', (day ? 'วัน' : 'เดือน') + word);
+  });
 }
-
-function render() {
-  const sel = document.getElementById('period');
-  const ks = keys();
-  document.getElementById('btn-day').setAttribute('aria-pressed', state.mode === 'day');
-  document.getElementById('btn-month').setAttribute('aria-pressed', state.mode === 'month');
+// Months open on the newest finished one, and the wording says so.
+const newestName = () => state.mode === 'day' ? 'วันล่าสุด' : ((DATA.months[defaultKey('month')] || {period: {}}).period.partial ? 'เดือนล่าสุด' : 'เดือนเต็มล่าสุด');
+function periodLine(s) {
+  const late = daysBehind(today()), newest = keysOf('day').pop(), latest = state.key === defaultKey(state.mode);
+  const name = state.mode === 'day' ? longDay(state.key) : label(s);
+  let note = 'ไม่รวม ER · ', extra = '', patience = 1;
+  note += 'ชุดข้อมูลจำลองอัปเดตทุกวัน'; if (state.key === today()) extra = SEP + 'ตัวเลขของวันนี้จำลองไว้เต็มวัน';
+  
+  return `<p><strong>${esc(name)}</strong>${latest ? `<span class="now-chip">${newestName()}</span>` : `<button type="button" id="btn-latest">กลับไป${newestName()}</button>`}</p><p>${esc(note)}${extra}</p>` +
+    (late !== null && late > patience ? `<p class="old">${icon('flag')}ข้อมูลมีถึง${esc(longDay(newest))} (${late} วันก่อน)</p>` : '');
+}
+function drawTrend(s, at) {
+  const reading = $('trend').contains(document.activeElement);
+  $('trend').innerHTML = trendPanel(s);
+  if (!trendPlot) return;
+  showPoint(at === undefined ? trendPlot.at : at);
+  if (reading) $('trend-plot').focus({preventScroll: true});
+}
+// Numbers over the hour bars: the peak first, then the busiest hours. One that would touch a taller bar or another number moves aside, or gives way.
+function fitHours() {
+  const plot = $('hours-plot'), first = plot && plot.firstElementChild;
+  if (!first || paper) return;
+  const cols = [...plot.children].map(el => {
+    const [say, walk, appt] = el.children, high = walk.offsetHeight + appt.offsetHeight, tall = say.offsetHeight;
+    return {say, high, low: high + tall * .27, up: high + tall * .73, wide: say.offsetWidth, half: appt.offsetWidth / 2, mid: el.offsetLeft - first.offsetLeft + el.offsetWidth / 2, top: el.classList.contains('peak')};
+  });
+  const last = cols[cols.length - 1], placed = [];
+  cols.filter(c => c.wide).sort((a, b) => b.top - a.top || b.high - a.high).forEach(c => {
+    let left = -8, right = last.mid + last.half + 8, open = true;
+    const avoid = (from, to) => { if (to <= c.mid) left = Math.max(left, to); else if (from >= c.mid) right = Math.min(right, from); else open = false; };
+    cols.forEach(o => { if (o !== c && o.high > c.low - 1) avoid(o.mid - o.half - 2, o.mid + o.half + 2); });
+    placed.forEach(p => { if (p.low < c.up + 2 && c.low < p.up + 2) avoid(p.at - p.wide / 2 - 4, p.at + p.wide / 2 + 4); });
+    c.at = Math.min(Math.max(c.mid, left + c.wide / 2), right - c.wide / 2);
+    c.shown = open && right - left >= c.wide && Math.abs(c.at - c.mid) < c.wide / 2;
+    if (c.shown) placed.push(c);
+  });
+  cols.forEach(c => { c.say.classList.toggle('skip', !c.shown); c.say.style.transform = c.shown && c.at !== c.mid ? `translateX(${(c.at - c.mid).toFixed(1)}px)` : ''; });
+}
+function render(still = false) {
+  if (!state.key || !pool()[state.key]) state.key = defaultKey(state.mode);
+  const s = state.key ? pool()[state.key] : null, stage = $('stage');
+  root.classList.toggle('fresh', !still);      // a new theme or a new width does not play the opening again
   syncTheme();
-  if (!ks.includes(state.key)) state.key = defaultKey(ks);
-  sel.innerHTML = ks.map(k => '<option value="' + esc(k) + '">' + esc(label(pool()[k])) + '</option>').join('');
-  const main = document.getElementById('main');
-  if (!state.key) {
-    document.getElementById('headline').textContent = 'ไม่มีข้อมูล';
-    document.getElementById('periodline').textContent = 'ยังไม่พบไฟล์ data.js หรือยังไม่ได้สร้างข้อมูล';
-    main.innerHTML = '<div class="card empty">ไม่มีข้อมูล</div>';
+  syncControls(s);
+  stage.classList.toggle('empty', !s || !s.kpi.visits);
+  if (!s) {
+    $('headline').textContent = 'ไม่มีข้อมูล';
+    let why = 'ยังไม่พบไฟล์ data.js หรือยังไม่ได้สร้างข้อมูล';
+    why = 'โหลดไฟล์ data.js ไม่สำเร็จ ลองเปิดหน้านี้ใหม่อีกครั้ง';
+    $('periodline').innerHTML = `<p>${why}</p>`;
+    ['dial', 'lede', 'facts', 'lead', 'trend', 'body'].forEach(id => { $(id).innerHTML = ''; });
+    syncDock();
     return;
   }
-  sel.value = state.key;
-  const s = pool()[state.key], prev = pool()[previousKey(state.key)];
-  document.getElementById('headline').textContent = headline(s);
-  document.getElementById('periodline').textContent = label(s) + ' · ไม่รวม ER · ชุดข้อมูลจำลองอัปเดตอัตโนมัติรายวัน (Public Demo)';
-  if (!s.kpi.visits) { main.innerHTML = '<div class="card empty">ไม่มีข้อมูลผู้ป่วยนอกในช่วงนี้</div>' + footer(s); return; }
-  main.innerHTML = topSection(s, prev) + '<section class="grid2">' + hoursCard(s) + trendCard(s) + '</section>' +
-    '<section class="row">' + journeyCard(s) + sideCards(s) + '</section>' + bottomCards(s) + footer(s);
+  const prev = pool()[previousKey(state.key)];
+  const phrases = headline(s), words = phrases.map((p, i) => `<span${i ? ` class="${(s.status || {}).total_avg_min === 'fail' ? 'warm' : 'cool'}"` : ''}>${esc(p)}</span>`).join(' ');
+  if ($('headline').innerHTML !== words) $('headline').innerHTML = words;
+  $('periodline').innerHTML = periodLine(s);
+  $('dial').innerHTML = dialFace(s);
+  $('lede').innerHTML = s.kpi.visits ? storyText(s, prev) : '<p class="lede-sub">ไม่พบการเปิด Visit OPD ในช่วงนี้ อาจเป็นวันหยุด หรือยังไม่ได้ดึงข้อมูล</p>';
+  $('facts').innerHTML = s.kpi.visits ? factButtons(s) : '';
+  $('facts').style.setProperty('--n', $('facts').children.length || 1);
+  $('lead').innerHTML = s.kpi.visits ? kpiCards(s, prev) + alertStrip(s) : '';
+  drawTrend(s);
+  $('body').innerHTML = !s.kpi.visits ? '' : journey(s) + river(s) +
+    `<div class="wrap duo">${hoursCard(s)}${waitCard(s)}</div><div class="wrap bento">${visitsByPlace(s)}${rightsCard(s)}${diseases(s)}${appointmentsCard(s)}</div>${tables(s)}`;
+  
+  fitHours();
+  weaveSilk(s);
+  if (silk.gl || silk.ctx) { measureSilk(); wakeSilk(); }
+  countUp(still);
+  reveal();
+  syncDock();
 }
-
-document.getElementById('btn-day').addEventListener('click', () => { state.mode = 'day'; state.key = null; render(); });
-document.getElementById('btn-month').addEventListener('click', () => { state.mode = 'month'; state.key = null; render(); });
-document.getElementById('btn-light').addEventListener('click', () => chooseTheme('light'));
-document.getElementById('btn-dark').addEventListener('click', () => chooseTheme('dark'));
-document.getElementById('period').addEventListener('change', e => { state.key = e.target.value; render(); });
-document.getElementById('btn-print').addEventListener('click', () => window.print());
-let narrow = innerWidth < 600;
-window.addEventListener('resize', () => { if ((innerWidth < 600) !== narrow) { narrow = innerWidth < 600; render(); } });
-window.__opdRender = () => { if (state.mode === 'day') state.key = null; render(); };
+// ---- Moving between periods; the address follows, so a link or the Back button returns to the same view ----
+function go(mode, key, push = true) {
+  state.mode = mode;
+  state.key = key || defaultKey(mode);
+  follow = state.key === defaultKey(mode);
+  render();
+  const plain = !state.key || (mode === 'day' && follow), hash = plain ? '' : `#${mode}=${state.key}`;
+  if (location.hash !== hash) try { history[push ? 'pushState' : 'replaceState'](null, '', hash || location.pathname + location.search); } catch (e) { /* a page opened from disk may refuse; the view still changes */ }
+}
+function openAddress() {
+  const asked = readHash(location.hash);
+  if (!asked && location.hash) return;
+  state.mode = asked ? asked.mode : 'day';
+  state.key = asked ? asked.key : defaultKey('day');
+  follow = state.key === defaultKey(state.mode);
+  render();
+}
+function step(by) {
+  const next = state.key && neighbour(state.key, by);
+  if (next) go(state.mode, next, false);
+}
+// The new theme spreads out from its button like dye through cloth. Where the browser cannot do that, it changes at once.
+function chooseTheme(theme) {
+  if (theme === root.dataset.theme) return;
+  const from = $('btn-' + theme).getBoundingClientRect(), x = from.left + from.width / 2, y = from.top + from.height / 2;
+  const turn = () => {
+    root.classList.add('swap');
+    root.dataset.theme = theme;
+    render(true);
+    void root.offsetWidth;      // every colour settles now, so no button fades behind the rest
+    root.classList.remove('swap');
+  };
+  
+  if (!document.startViewTransition || resting() || document.hidden) return turn();
+  const change = document.startViewTransition(turn), far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  change.ready.then(() => root.animate({clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`]}, {duration: 750, easing: 'cubic-bezier(.45,0,.2,1)', pseudoElement: '::view-transition-new(root)'})).catch(() => { /* the page is already in the new theme */ });
+}
+// ---- Reading single points off the charts ----
+function showPoint(i) {
+  const p = trendPlot;
+  p.at = Math.max(0, Math.min(p.pts.length - 1, i));
+  const q = p.pts[p.at], x = p.x(p.at).toFixed(1), y = p.y(q.value).toFixed(1), late = p.goal !== null && q.value > p.goal;
+  const verdict = p.goal === null ? '' : late ? `เกินเป้า ${fmt(over(q.value, p.goal))} นาที` : 'ทันเป้า';
+  [$('trend-dot'), $('trend-glow')].forEach(c => { c.setAttribute('cx', x); c.setAttribute('cy', y); c.classList.toggle('late', late); });
+  $('trend-cross').setAttribute('d', `M${x} 12V${p.floor}`);
+  $('trend-read').innerHTML = `<b>${esc(q.label)}</b> <strong>${esc(fmt(q.value))} นาที</strong>${verdict ? ` <em class="${late ? 'late' : 'ok'}">${esc(verdict)}</em>` : ''}` +
+    (q.key === state.key ? '' : `<button type="button" id="trend-go" data-key="${esc(q.key)}">เปิดดู</button>`);
+  $('trend-plot').setAttribute('aria-valuenow', p.at + 1);
+  $('trend-plot').setAttribute('aria-valuetext', two(q.label, fmt(q.value) + ' นาที', verdict));
+}
+function pointAt(e) {
+  const plot = e.target.closest('#trend-plot');
+  if (!plot || !trendPlot) return;
+  const box = plot.getBoundingClientRect(), px = (e.clientX - box.left) / box.width * trendPlot.W;
+  let best = 0;
+  trendPlot.pts.forEach((p, i) => { if (Math.abs(trendPlot.x(i) - px) < Math.abs(trendPlot.x(best) - px)) best = i; });
+  if (best !== trendPlot.at) showPoint(best);
+}
+function hourAt(e) {
+  const col = e.target.closest('.hcol');
+  if (!col || col.classList.contains('on')) return;
+  col.parentElement.querySelectorAll('.on').forEach(c => c.classList.remove('on'));
+  col.classList.add('on');
+  $('hours-read').textContent = col.dataset.say;
+}
+// ---- Calendar ----
+const cal = {at: ''};      // the month on show, or the year when choosing a month
+const shift = (at, by) => at.length === 4 ? String(Number(at) + by) : keyOf(new Date(Number(at.slice(0, 4)), Number(at.slice(5)) - 1 + by, 1)).slice(0, 7);
+function drawCalendar(focusKey) {
+  const all = pool(), ks = keysOf(state.mode), day = state.mode === 'day', size = day ? 7 : 4;
+  const [y, m] = parts(cal.at), cell = (key, text) => {
+    const s = all[key], v = s && s.kpi.total_avg_min, st = s ? (s.status || {}).total_avg_min || 'none' : '';
+    const name = day ? longDay(key) : TH_MONTH_LONG[Number(key.slice(5)) - 1] + ' ' + (y + 543);
+    const say = !s ? 'ไม่มีข้อมูล' : has(v) ? `เวลารวมเฉลี่ย ${fmt(v)} นาที${st === 'pass' ? ' ผ่านเป้า' : st === 'fail' ? ' ต้องปรับปรุง' : ''}` : 'คำนวณเวลาไม่ได้';
+    return `<button type="button" class="${st}" data-key="${key}"${key === state.key ? ' aria-current="date"' : ''}${s ? '' : ' disabled'} tabindex="-1" aria-label="${esc(name + ' ' + say)}">${text}<small>${has(v) ? esc(fmt(Math.round(v))) : ''}</small></button>`;
+  };
+  $('cal-latest').textContent = 'ไป' + newestName();
+  $('cal-title').textContent = day ? TH_MONTH_LONG[m - 1] + ' ' + (y + 543) : 'พ.ศ. ' + (y + 543);
+  let html = '';
+  if (day) {
+    html = ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'].map(d => `<span class="dow">${d}</span>`).join('') + '<span></span>'.repeat(new Date(y, m - 1, 1).getDay());
+    for (let d = 1; d <= new Date(y, m, 0).getDate(); d++) html += cell(cal.at + '-' + pad(d), d);
+  } else for (let i = 1; i <= 12; i++) html += cell(cal.at + '-' + pad(i), TH_MONTH[i - 1]);
+  $('cal-grid').className = day ? 'days' : 'months';
+  $('cal-grid').innerHTML = html;
+  const cut = key => key.slice(0, cal.at.length);
+  $('cal-prev').disabled = !ks.length || cut(ks[0]) >= cal.at;
+  $('cal-next').disabled = !ks.length || cut(ks[ks.length - 1]) <= cal.at;
+  const open = [...$('cal-grid').querySelectorAll('button:not(:disabled)')], pick = open.find(b => b.dataset.key === focusKey) || open.find(b => b.dataset.key === state.key) || open[open.length - 1];
+  if (pick) { pick.tabIndex = 0; if (focusKey) pick.focus(); }
+  cal.size = size;
+}
+function openCalendar() {
+  if (!state.key) return;
+  cal.at = state.key.slice(0, state.mode === 'day' ? 7 : 4);
+  drawCalendar();
+  const box = $('cal');
+  if (box.showModal) box.showModal(); else box.setAttribute('open', '');
+  const now = $('cal-grid').querySelector('[tabindex="0"]');
+  if (now) now.focus();
+}
+const closeCalendar = () => { const box = $('cal'); if (box.close) box.close(); else box.removeAttribute('open'); $('btn-pick').focus(); };
+function calendarKeys(e) {
+  const by = {ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cal.size, ArrowDown: cal.size}[e.key], at = e.target.dataset.key, ks = keysOf(state.mode);
+  if (!at || (by === undefined && !['Home', 'End', 'PageUp', 'PageDown'].includes(e.key))) return;
+  e.preventDefault();
+  const i = ks.indexOf(at);
+  let to = ks[Math.max(0, Math.min(ks.length - 1, i + (by || 0)))];
+  if (e.key === 'Home') to = ks[0];
+  if (e.key === 'End') to = ks[ks.length - 1];
+  if (e.key === 'PageUp' || e.key === 'PageDown') to = ks[Math.max(0, Math.min(ks.length - 1, i + (e.key === 'PageUp' ? -1 : 1) * (state.mode === 'day' ? 30 : 12)))];
+  cal.at = to.slice(0, cal.at.length);
+  drawCalendar(to);
+}
+// ---- Buttons ----
+$('btn-day').addEventListener('click', () => go('day'));
+$('btn-month').addEventListener('click', () => go('month'));
+$('btn-prev').addEventListener('click', () => step(-1));
+$('btn-next').addEventListener('click', () => step(1));
+$('btn-pick').addEventListener('click', openCalendar);
+$('btn-light').addEventListener('click', () => chooseTheme('light'));
+$('btn-dark').addEventListener('click', () => chooseTheme('dark'));
+$('btn-print').addEventListener('click', () => window.print());
+$('btn-print-foot').addEventListener('click', () => window.print());
+document.querySelector('.skip-link').addEventListener('click', e => { e.preventDefault(); $('main').focus(); });
+$('periodline').addEventListener('click', e => { if (e.target.closest('#btn-latest')) { go(state.mode); $('btn-pick').focus({preventScroll: true}); } });
+const jump = e => {
+  const b = e.target.closest('[data-to]'), part = b && $(b.dataset.to);
+  if (!part) return;
+  part.scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth', block: 'start'});
+  if (!e.detail) { part.tabIndex = -1; part.focus({preventScroll: true}); }      // pressed with a key: the next Tab goes on from there
+};
+$('facts').addEventListener('click', jump);
+$('dock').addEventListener('click', jump);
+$('trend').addEventListener('pointermove', pointAt);
+$('trend').addEventListener('pointerdown', pointAt);
+$('trend').addEventListener('click', e => { const b = e.target.closest('#trend-go'); if (b) go(state.mode, b.dataset.key); });
+$('trend').addEventListener('keydown', e => {
+  if (e.target.id !== 'trend-plot' || !trendPlot) return;
+  const to = {ArrowLeft: trendPlot.at - 1, ArrowDown: trendPlot.at - 1, ArrowRight: trendPlot.at + 1, ArrowUp: trendPlot.at + 1, Home: 0, End: trendPlot.pts.length - 1}[e.key];
+  if (to !== undefined) { e.preventDefault(); showPoint(to); }
+  if (e.key === 'Enter' && trendPlot.pts[trendPlot.at].key !== state.key) go(state.mode, trendPlot.pts[trendPlot.at].key);
+});
+$('body').addEventListener('pointermove', hourAt);
+$('body').addEventListener('pointerdown', hourAt);
+$('cal-prev').addEventListener('click', () => { cal.at = shift(cal.at, -1); drawCalendar(); });
+$('cal-next').addEventListener('click', () => { cal.at = shift(cal.at, 1); drawCalendar(); });
+$('cal-grid').addEventListener('click', e => { const b = e.target.closest('[data-key]'); if (b) { closeCalendar(); go(state.mode, b.dataset.key); } });
+$('cal-grid').addEventListener('keydown', calendarKeys);
+$('cal-latest').addEventListener('click', () => { closeCalendar(); go(state.mode); });
+$('cal-close').addEventListener('click', closeCalendar);
+$('cal').addEventListener('click', e => { if (e.target === $('cal')) closeCalendar(); });
+// The floating index: out of the way at the top and at the foot of the page, and it marks the part being read.
+let docking = 0;
+function syncDock() {
+  docking = 0;
+  const dock = $('dock'), items = [...dock.children].map(b => [b, $(b.dataset.to)]).filter(([, part]) => part), line = innerHeight * .42;
+  const past = $('stage').getBoundingClientRect().bottom < line, foot = document.querySelector('.foot').getBoundingClientRect().top < innerHeight - 40;
+  let here = items[0];
+  items.forEach(item => { if (item[1].getBoundingClientRect().top < line) here = item; });
+  items.forEach(([b]) => { if (b === here[0]) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  dock.classList.toggle('up', past && !foot && items.length > 2);
+}
+['scroll', 'resize'].forEach(name => window.addEventListener(name, () => { if (!docking) docking = requestAnimationFrame(syncDock); }, {passive: true}));
+window.addEventListener('popstate', openAddress);
+const widthClass = () => [600, 760, 1000].filter(w => innerWidth >= w).length;      // the widths at which a drawing changes shape
+let widthNow = widthClass(), wasWide = innerWidth, settled = 0;
+window.addEventListener('resize', () => {
+  if (innerWidth === wasWide) return;      // a phone hiding its address bar is not a new width
+  wasWide = innerWidth;
+  clearTimeout(settled);
+  if (widthClass() !== widthNow) { widthNow = widthClass(); render(true); }
+  else settled = setTimeout(() => { if (trendPlot) drawTrend(pool()[state.key], trendPlot.at); fitHours(); }, 160);
+});
+// Paper is always the light page with every figure in its final state.
+let paperTheme = '';
+window.addEventListener('beforeprint', () => {
+  paperTheme = root.dataset.theme;
+  root.dataset.theme = 'light';
+  paper = true;
+  render(true);
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('in', 'seen'));
+});
+window.addEventListener('afterprint', () => { if (paper) { root.dataset.theme = paperTheme; paper = false; render(true); } });
+// Called when new figures arrive while the page is open. Someone reading an older day stays there.
+window.__opdRender = () => { if (follow) state.key = defaultKey(state.mode); render(true); };
+const asked = readHash(location.hash);
+if (asked) { state.mode = asked.mode; state.key = asked.key; follow = asked.key === defaultKey(asked.mode); }
 render();
+startSilk();
+if (document.fonts) document.fonts.ready.then(fitHours);      // the numbers are measured again in their own lettering
 }
 </script>
 </body>

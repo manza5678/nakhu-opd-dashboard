@@ -1,6 +1,8 @@
 /* Automatic daily deterministic demo updater for Nakhu Hospital OPD Public Demo.
  * Keeps window.DASHBOARD_DATA current through today (Asia/Bangkok, UTC+7) on every visit
- * and mirrors scripts/update_public_demo.py bit-for-bit using FNV-1a + Mulberry32.
+ * and mirrors scripts/update_public_demo.py bit-for-bit using FNV-1a + Mulberry32
+ * (tests/test_public_demo.py compares the two). If data.js did not arrive, it makes the
+ * latest months itself, so a visitor never meets an empty page.
  */
 (function (global) {
   'use strict';
@@ -175,8 +177,8 @@
   }
 
   function evalTargets(totalAvg, within2hPct) {
-    const totalSt = totalAvg <= TARGET_TOTAL_AVG ? 'pass' : 'fail';
-    const w2hSt = within2hPct >= TARGET_WITHIN_2H ? 'pass' : 'fail';
+    const totalSt = totalAvg === null ? 'none' : (totalAvg <= TARGET_TOTAL_AVG ? 'pass' : 'fail');
+    const w2hSt = within2hPct === null ? 'none' : (within2hPct >= TARGET_WITHIN_2H ? 'pass' : 'fail');
     const alerts = [];
     if (totalSt === 'fail') {
       alerts.push({
@@ -532,7 +534,11 @@
 
     const todayKey = targetDayKey || getThailandTodayKey();
     const existingKeys = Object.keys(data.days).sort();
-    const latestExisting = existingKeys.length ? existingKeys[existingKeys.length - 1] : addDaysKey(todayKey, -91);
+    const p = todayKey.split('-').map(Number);
+    const latestExisting = existingKeys.length
+      ? existingKeys[existingKeys.length - 1]
+      // nothing at all: whole months only, from the 1st two months back (59 to 92 days)
+      : addDaysKey(formatDateUTC(new Date(Date.UTC(p[0], p[1] - 3, 1))), -1);
 
     if (todayKey <= latestExisting) {
       return { changed: false, through: latestExisting };
@@ -594,24 +600,9 @@
     return { changed: true, through: effectiveEnd };
   }
 
-  function scheduleMidnightRefresh() {
-    if (typeof global.setTimeout !== 'function') return;
-    const nowMs = Date.now();
-    const thNow = new Date(nowMs + 7 * 3600 * 1000);
-    const nextMidnightThUtc = Date.UTC(
-      thNow.getUTCFullYear(),
-      thNow.getUTCMonth(),
-      thNow.getUTCDate() + 1,
-      0, 1, 0
-    );
-    const delayMs = Math.max(60 * 1000, (nextMidnightThUtc - 7 * 3600 * 1000) - nowMs);
-    global.setTimeout(function () {
-      const res = syncDashboardData(global.DASHBOARD_DATA);
-      if (res.changed && typeof global.__opdRender === 'function') {
-        global.__opdRender();
-      }
-      scheduleMidnightRefresh();
-    }, delayMs);
+  function moveToToday() {
+    const res = syncDashboardData(global.DASHBOARD_DATA);
+    if (res.changed && typeof global.__opdRender === 'function') global.__opdRender();
   }
 
   global.OPD_DAILY_SYNC = {
@@ -621,10 +612,12 @@
     syncDashboardData: syncDashboardData
   };
 
-  if (global.DASHBOARD_DATA) {
-    syncDashboardData(global.DASHBOARD_DATA);
-    if (typeof global.window !== 'undefined') {
-      scheduleMidnightRefresh();
-    }
-  }
+  if (typeof document === 'undefined') return;  // under test in Node: only the functions above
+  if (!global.DASHBOARD_DATA) global.DASHBOARD_DATA = { demo: true, days: {}, months: {} };
+  syncDashboardData(global.DASHBOARD_DATA);
+  // A look at the Thai date once a minute, and at once when the page is seen again. That covers a
+  // screen left on overnight, a laptop that slept through midnight and a tab reopened from memory.
+  global.setInterval(moveToToday, 60 * 1000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) moveToToday(); });
+  global.addEventListener('pageshow', moveToToday);
 })(typeof window !== 'undefined' ? window : globalThis);
