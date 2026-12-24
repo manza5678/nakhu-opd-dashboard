@@ -598,7 +598,7 @@ html[data-theme="dark"] .foot-band{background:linear-gradient(180deg,#090b20,#0e
 .bar{top:0}
 .back{display:inline-flex;align-items:center;gap:4px;text-decoration:none}
 .back .i{width:16px;height:16px;stroke-width:2.2}
-.back .full{margin-right:3px}
+.back .full{margin-right:-4px}
 .arrow{font-style:normal}
 small{font-size:13.5px;color:var(--muted)}
 code{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace;font-weight:600}
@@ -942,7 +942,11 @@ html:not(.opened) .foot{margin-top:0}
   .seven b{grid-area:1/3}
 }
 @media (max-width:899px){
-  html:not(.opened) .hero{padding-bottom:52px}
+  /* the place for the code has to be on a phone's first screen, so the dial gives way */
+  html:not(.opened) .hero{padding-block:30px 52px}
+  html:not(.opened) .hero .dial{max-width:clamp(130px,100svh - 508px,min(400px,88vw))}
+  html:not(.opened) .lede{margin-top:4px}
+  .lock{margin-top:10px}
   .opened .hero{padding-bottom:186px}
   .rules{margin-top:-150px}
   .lock label{text-align:center}
