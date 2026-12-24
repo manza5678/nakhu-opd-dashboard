@@ -249,7 +249,9 @@ html[data-theme="dark"] .gem,.gold .gem{color:#0b0d18}
 .key::before{content:'';align-self:center;width:12px;height:12px;border-radius:3px;transform:rotate(45deg) scale(.78);background:var(--k)}
 .key.new{--k:var(--warm-2)}.key.back{--k:var(--violet)}.key.off,.key.none{--k:var(--c6)}.key.appt{--k:var(--appt)}.key.walk{--k:var(--walk)}
 .key.cool{--k:linear-gradient(135deg,var(--violet),var(--teal))}.key.warm{--k:linear-gradient(135deg,var(--warm-2),var(--warm))}
-.kpi-note{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 28px;font-size:13.5px;color:var(--muted)}
+.kpi-note{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 28px;font-size:13.5px;color:var(--muted)}
+.source{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-block:-10px;color:var(--indigo);font-size:15px;font-weight:600;text-decoration:none}
+.source .i{width:18px;height:18px}
 .silk-note{display:flex;flex-wrap:wrap;gap:2px 16px}.silk-note .key{margin:0}
 .note{margin-top:8px;font-size:13.5px;line-height:1.6;color:var(--muted)}
 /* ---- Follow-up strip ---- */
@@ -430,7 +432,10 @@ th small{display:block;font-size:13px;color:var(--muted)}
 html[data-theme="dark"] .foot-band{background:linear-gradient(180deg,#090b20,#0e1130)}
 .foot-in{display:flex;align-items:center;justify-content:space-between;gap:20px 48px;padding-block:32px 44px}
 .foot p{font-size:14px;line-height:1.7}.foot p+p{margin-top:5px}.foot strong{color:#fff}
-.ghost{flex:none;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:15px;border:1px solid rgba(255,255,255,.38);background:none;color:#fff;font-weight:600}
+.ghost{flex:none;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:15px;border:1px solid rgba(255,255,255,.38);background:none;color:#fff;font-weight:600;text-decoration:none}
+.foot-buttons{flex:none;display:flex;flex-wrap:wrap;gap:12px;max-width:100%}
+@media screen and (min-width:760px) and (max-width:1119px){.foot-buttons{flex-direction:column}.foot-buttons .ghost{justify-content:center}}
+@media(hover:hover){.source:hover{text-decoration:underline;text-underline-offset:4px}.ghost:hover{background:rgba(255,255,255,.12)}}
 /* ---- Floating index ---- */
 .dock{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:25;display:flex;gap:2px;padding:6px;border-radius:25px;border:1px solid rgba(230,187,98,.6);background:linear-gradient(180deg,#232a7c,#0c1040);box-shadow:0 24px 46px -14px rgba(10,14,60,.75),inset 0 1px 0 rgba(255,255,255,.2);transform:translate(-50%,calc(100% + 50px));transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .dock.up{transform:translate(-50%,0)}
@@ -658,6 +663,7 @@ html[data-theme="dark"] .foot-band{background:linear-gradient(180deg,#090b20,#0e
 <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-6M10 20V9M15 20V4.500M20 20v-8"/></symbol>
 <symbol id="i-ward" viewBox="0 0 24 24"><path d="M4 20.500V7.500a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13M2.500 20.500h19M12 8.500v5M9.500 11h5M10 20.500v-3.500h4v3.500"/></symbol>
 <symbol id="i-open" viewBox="0 0 24 24"><path d="m5.500 9.500 6.500 6.500 6.500-6.500"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5v-3a4 4 0 0 1 8 0v3M12 14.5V17"/></symbol>
 <symbol id="i-path" viewBox="0 0 24 24"><circle cx="5" cy="18.500" r="2.200"/><circle cx="19" cy="5.500" r="2.200"/><path d="M7.200 18.500h7.300a3.250 3.250 0 0 0 0-6.500h-5a3.250 3.250 0 0 1 0-6.500h7.300"/></symbol>
 </defs>
 </svg>
@@ -739,7 +745,10 @@ html[data-theme="dark"] .foot-band{background:linear-gradient(180deg,#090b20,#0e
 <p>หน่วยนับ: ครั้งบริการ (VN) · วันอ้างอิงการรับบริการ · ไม่รวมผู้ป่วยฉุกเฉิน (ER) · ผู้ป่วยไม่ซ้ำนับภายในช่วงเวลาที่เลือก</p>
 <p>เวลารวม = เปิด Visit ถึงเวลาล่าสุดของบันทึกบริการ จ่ายยา หรือออกใบเสร็จ · รองรับมุมมองรายวัน รายเดือน และสลับธีมสว่าง/มืด</p>
 </div>
+<div class="foot-buttons">
+<a class="ghost" href="explain.html" title="ต้องใส่รหัส"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>ที่มาของตัวเลข</a>
 <button class="ghost" id="btn-print-foot" type="button"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-print"/></svg>พิมพ์ / บันทึก PDF</button>
+</div>
 </div>
 </div>
 </footer>
@@ -863,7 +872,7 @@ function readHash(hash) {
   const m = /^#(day|month)=(\d{4}-\d{2}(?:-\d{2})?)$/.exec(hash || '');
   return m && poolOf(m[1])[m[2]] ? {mode: m[1], key: m[2]} : null;
 }
-// Drawings. Every function returns HTML text for one part of the page; anything from the database goes through esc().
+// Small helpers that both pages use: icons, safe Thai text and the colours of the silk.
 const icon = name => `<svg class="i" aria-hidden="true" focusable="false"><use href="#i-${name}"/></svg>`;
 const isDark = () => document.documentElement.dataset.theme === 'dark';
 const has = v => v !== null && v !== undefined;
@@ -874,7 +883,7 @@ const SEP = '<i class="sep"> · </i>';                             // a dot, or 
 // Where a target comes from; a long name moves to its own line before it wraps.
 const sourceNote = source => source ? `${SEP}<span class="src">${esc(source)}</span>` : '';
 // Thai is written without spaces, so a browser may break a line inside a compound word. These stay whole.
-const WHOLE = /ซักประวัติ|จ่ายยา|ส่งตรวจ|เริ่มตรวจ|บันทึกบริการ|ออกใบเสร็จ|เปิด Visit|ผล LAB|แห่งชาติ|กรมบัญชีกลาง|บัญชีกลาง|ท้องถิ่น|ประกันสังคม|ผู้สูงอายุ|กายภาพบำบัด|ครอบครัว|สุขภาพจิต|เบาหวาน|ความดันโลหิต|ภาวะแทรกซ้อน/g;
+const WHOLE = /โรงพยาบาล|ซักประวัติ|จ่ายยา|ส่งตรวจ|เริ่มตรวจ|บันทึกบริการ|ออกใบเสร็จ|เปิด Visit|ผล LAB|แห่งชาติ|กรมบัญชีกลาง|บัญชีกลาง|ท้องถิ่น|ประกันสังคม|ผู้สูงอายุ|กายภาพบำบัด|ครอบครัว|สุขภาพจิต|คำนวณไม่ได้|คำนวณได้|คอขวด|แดชบอร์ด|เบาหวาน|ความดันโลหิต|ภาวะแทรกซ้อน/g;
 const thai = text => esc(text).replace(WHOLE, tie('$&'));
 // Cool colours always mean normal or on target, warm ones slower than the target.
 const RAMP = {
@@ -887,6 +896,7 @@ function mix(stops, t) {
   const n = stops.length - 1, i = Math.max(0, Math.min(n - 1, Math.floor(t * n))), f = t * n - i;
   return stops[i].map((v, c) => Math.round(v + (stops[i + 1][c] - v) * f));
 }
+// Drawings. Every function returns HTML text for one part of the page; anything from the database goes through esc().
 // The finished figure is always in the page first; counting up is only an effect on top of it.
 const num = (key, v) => `<b class="n" data-k="${key}"${has(v) ? ` data-n="${Number(v)}"` : ''}>${esc(fmt(v))}</b>`;
 function pill(status) {
@@ -1052,7 +1062,7 @@ function kpiCards(s, prev) {
       notes: [delta(s, prev, 'people', 'คน'), group('new', 'ใหม่', 'new_people'), group('back', 'เก่า', 'returning_people'), group('off', 'ไม่ระบุวันลงทะเบียน', 'unclassified_people')]}),
     card({cls: 'gold', icon: 'wait', name: 'รอพบแพทย์เฉลี่ย', key: 'wait', value: k.doctor_wait_avg_min, unit: 'นาที', art: sparkLine('doctor_wait_avg_min'),
       notes: [delta(s, prev, 'doctor_wait_avg_min', 'นาที', FASTER, 'down'), `ซักประวัติเสร็จถึงแพทย์เริ่มตรวจ${SEP}${tie(`คำนวณได้ ${esc(fmt(k.doctor_wait_usable))} ครั้ง`)}`]})
-  ].join('') + `<div class="kpi-note">${silkNote(k.visits)}<p>กราฟเล็กบนการ์ด Visit OPD และรอพบแพทย์ แสดง ${tie(`${recent('visits').length} ${trail}ล่าสุด`)}</p></div></section>`;
+  ].join('') + `<div class="kpi-note">${silkNote(k.visits)}<p>กราฟเล็กบนการ์ด Visit OPD และรอพบแพทย์ แสดง ${tie(`${recent('visits').length} ${trail}ล่าสุด`)}</p><a class="source" href="explain.html" title="ต้องใส่รหัส">${icon('lock')}ที่มาของตัวเลข</a></div></section>`;
 }
 // What the silk behind the headline is made of.
 function silkNote(visits) {
