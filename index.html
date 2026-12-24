@@ -883,7 +883,7 @@ const SEP = '<i class="sep"> · </i>';                             // a dot, or 
 // Where a target comes from; a long name moves to its own line before it wraps.
 const sourceNote = source => source ? `${SEP}<span class="src">${esc(source)}</span>` : '';
 // Thai is written without spaces, so a browser may break a line inside a compound word. These stay whole.
-const WHOLE = /โรงพยาบาล|ซักประวัติ|จ่ายยา|ส่งตรวจ|เริ่มตรวจ|บันทึกบริการ|ออกใบเสร็จ|เปิด Visit|ผล LAB|แห่งชาติ|กรมบัญชีกลาง|บัญชีกลาง|ท้องถิ่น|ประกันสังคม|ผู้สูงอายุ|กายภาพบำบัด|ครอบครัว|สุขภาพจิต|คำนวณไม่ได้|คำนวณได้|คอขวด|แดชบอร์ด|เบาหวาน|ความดันโลหิต|ภาวะแทรกซ้อน/g;
+const WHOLE = /โรงพยาบาล|ซักประวัติ|จ่ายยา|ส่งตรวจ|เริ่มตรวจ|บันทึกบริการ|ออกใบเสร็จ|เปิด Visit|ผล LAB|แห่งชาติ|กรมบัญชีกลาง|บัญชีกลาง|ท้องถิ่น|ประกันสังคม|ผู้สูงอายุ|กายภาพบำบัด|ครอบครัว|สุขภาพจิต|คำนวณไม่ได้|คำนวณได้|คอขวด|แดชบอร์ด|เบาหวาน|ความดันโลหิต|ภาวะแทรกซ้อน|ผู้ป่วย|เจ้าหน้าที่|ห้องฉุกเฉิน|ห้องตรวจ|ห้องยา|คำสั่ง|ใบเสร็จ|หน้าปัด|ค่ารักษา|ค่าเฉลี่ย|ค่ากลาง|ค่าอ้างอิง|จุดเริ่ม|ข้อควรระวัง|ตัวชี้วัด|ข้างหน้า|ช่องว่าง|ด้านบน/g;
 const thai = text => esc(text).replace(WHOLE, tie('$&'));
 // Cool colours always mean normal or on target, warm ones slower than the target.
 const RAMP = {
