@@ -167,7 +167,7 @@ b,strong{font-weight:600}
 .fact{display:flex;align-items:center;gap:13px;min-height:84px;padding:12px 18px;border:1px solid var(--glass-line);border-radius:24px;background:var(--glass-solid);box-shadow:var(--glass-shadow);text-align:left;transition:transform .25s,box-shadow .25s}
 .fact .i{width:28px;height:28px;color:var(--accent);stroke-width:1.6}
 .fact span{min-width:0;line-height:1.4}
-.fact small{display:block;font-size:13.5px;color:var(--muted)}
+.fact small{display:block;font-size:13.5px;color:var(--muted);text-wrap:balance}
 .fact strong{font:600 20px/1.35 Anuphan,sans-serif;white-space:nowrap}
 @media(min-width:900px){@supports((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.fact{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}}}
 @media(hover:hover){.fact:hover{transform:translateY(-3px)}}
@@ -2093,7 +2093,7 @@ const SEP = '<i class="sep"> · </i>';                             // a dot, or 
 // Where a target comes from; a long name moves to its own line before it wraps.
 const sourceNote = source => source ? `${SEP}<span class="src">${esc(source)}</span>` : '';
 // Thai is written without spaces, so a browser may break a line inside a compound word. These stay whole.
-const WHOLE = /โรงพยาบาล|ซักประวัติ|จ่ายยา|ส่งตรวจ|เริ่มตรวจ|บันทึกบริการ|ออกใบเสร็จ|เปิด Visit|ผล LAB|แห่งชาติ|กรมบัญชีกลาง|บัญชีกลาง|ท้องถิ่น|ประกันสังคม|ผู้สูงอายุ|กายภาพบำบัด|ครอบครัว|สุขภาพจิต|คำนวณไม่ได้|คำนวณได้|คอขวด|แดชบอร์ด|เบาหวาน|ความดันโลหิต|ภาวะแทรกซ้อน|ผู้ป่วยนัด|ไม่ได้นัด|ผู้ป่วย|เจ้าหน้าที่|ห้องฉุกเฉิน|ห้องตรวจ|ห้องยา|คำสั่ง|ใบเสร็จ|หน้าปัด|ค่ารักษา|ค่าเฉลี่ย|ค่ากลาง|ค่าอ้างอิง|จุดเริ่ม|ข้อควรระวัง|ตัวชี้วัด|ข้างหน้า|ช่องว่าง|ด้านบน/g;
+const WHOLE = /โรงพยาบาล|ซักประวัติ|จ่ายยา|ส่งตรวจ|เริ่มตรวจ|บันทึกบริการ|ออกใบเสร็จ|เปิด Visit|ผล LAB|(?:ใบ)?สั่ง LAB|ถึงได้ผลแรก|แห่งชาติ|กรมบัญชีกลาง|บัญชีกลาง|ท้องถิ่น|ประกันสังคม|ผู้สูงอายุ|กายภาพบำบัด|ครอบครัว|สุขภาพจิต|คำนวณไม่ได้|คำนวณได้|คอขวด|แดชบอร์ด|เบาหวาน|ความดันโลหิต|ภาวะแทรกซ้อน|ผู้ป่วยนัด|ไม่ได้นัด|ผู้ป่วย|เจ้าหน้าที่|ห้องฉุกเฉิน|ห้องตรวจ|ห้องยา|คำสั่ง|ใบเสร็จ|หน้าปัด|ค่ารักษา|ค่าเฉลี่ย|ค่ากลาง|ค่าอ้างอิง|จุดเริ่ม|ข้อควรระวัง|ตัวชี้วัด|ข้างหน้า|ช่องว่าง|ด้านบน/g;
 const thai = text => esc(text).replace(WHOLE, tie('$&'));
 // Cool colours always mean normal or on target, warm ones slower than the target.
 const RAMP = {
@@ -2791,7 +2791,7 @@ function watchParts() {
 let docking = 0;
 function syncDock() {
   docking = 0;
-  if (!book) return;
+  if (!root.classList.contains('opened')) return;  // the code is accepted a moment before the page is drawn
   const dock = $('dock'), items = [...dock.children].map(b => [b, $(b.dataset.to)]), line = innerHeight * .42;
   const past = $('stage').getBoundingClientRect().bottom < line, foot = document.querySelector('.foot').getBoundingClientRect().top < innerHeight - 40;
   let here = items[0];

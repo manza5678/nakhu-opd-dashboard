@@ -214,7 +214,7 @@ b,strong{font-weight:600}
 .fact{display:flex;align-items:center;gap:13px;min-height:84px;padding:12px 18px;border:1px solid var(--glass-line);border-radius:24px;background:var(--glass-solid);box-shadow:var(--glass-shadow);text-align:left;transition:transform .25s,box-shadow .25s}
 .fact .i{width:28px;height:28px;color:var(--accent);stroke-width:1.6}
 .fact span{min-width:0;line-height:1.4}
-.fact small{display:block;font-size:13.5px;color:var(--muted)}
+.fact small{display:block;font-size:13.5px;color:var(--muted);text-wrap:balance}
 .fact strong{font:600 20px/1.35 Anuphan,sans-serif;white-space:nowrap}
 @media(min-width:900px){@supports((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.fact{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}}}
 @media(hover:hover){.fact:hover{transform:translateY(-3px)}}
@@ -907,7 +907,7 @@ const SEP = '<i class="sep"> · </i>';                             // a dot, or 
 // Where a target comes from; a long name moves to its own line before it wraps.
 const sourceNote = source => source ? `${SEP}<span class="src">${esc(source)}</span>` : '';
 // Thai is written without spaces, so a browser may break a line inside a compound word. These stay whole.
-const WHOLE = /โรงพยาบาล|ซักประวัติ|จ่ายยา|ส่งตรวจ|เริ่มตรวจ|บันทึกบริการ|ออกใบเสร็จ|เปิด Visit|ผล LAB|แห่งชาติ|กรมบัญชีกลาง|บัญชีกลาง|ท้องถิ่น|ประกันสังคม|ผู้สูงอายุ|กายภาพบำบัด|ครอบครัว|สุขภาพจิต|คำนวณไม่ได้|คำนวณได้|คอขวด|แดชบอร์ด|เบาหวาน|ความดันโลหิต|ภาวะแทรกซ้อน|ผู้ป่วยนัด|ไม่ได้นัด|ผู้ป่วย|เจ้าหน้าที่|ห้องฉุกเฉิน|ห้องตรวจ|ห้องยา|คำสั่ง|ใบเสร็จ|หน้าปัด|ค่ารักษา|ค่าเฉลี่ย|ค่ากลาง|ค่าอ้างอิง|จุดเริ่ม|ข้อควรระวัง|ตัวชี้วัด|ข้างหน้า|ช่องว่าง|ด้านบน/g;
+const WHOLE = /โรงพยาบาล|ซักประวัติ|จ่ายยา|ส่งตรวจ|เริ่มตรวจ|บันทึกบริการ|ออกใบเสร็จ|เปิด Visit|ผล LAB|(?:ใบ)?สั่ง LAB|ถึงได้ผลแรก|แห่งชาติ|กรมบัญชีกลาง|บัญชีกลาง|ท้องถิ่น|ประกันสังคม|ผู้สูงอายุ|กายภาพบำบัด|ครอบครัว|สุขภาพจิต|คำนวณไม่ได้|คำนวณได้|คอขวด|แดชบอร์ด|เบาหวาน|ความดันโลหิต|ภาวะแทรกซ้อน|ผู้ป่วยนัด|ไม่ได้นัด|ผู้ป่วย|เจ้าหน้าที่|ห้องฉุกเฉิน|ห้องตรวจ|ห้องยา|คำสั่ง|ใบเสร็จ|หน้าปัด|ค่ารักษา|ค่าเฉลี่ย|ค่ากลาง|ค่าอ้างอิง|จุดเริ่ม|ข้อควรระวัง|ตัวชี้วัด|ข้างหน้า|ช่องว่าง|ด้านบน/g;
 const thai = text => esc(text).replace(WHOLE, tie('$&'));
 // Cool colours always mean normal or on target, warm ones slower than the target.
 const RAMP = {
@@ -1126,7 +1126,7 @@ function alertStrip(s) {
 // ---- Seven steps as silk bobbins: every wound thread is one minute ----
 function journey(s) {
   const worst = slowest(s.steps), max = Math.max(1, ...s.steps.map(x => x.avg_min || 0)), op = {'<=': '≤', '>=': '≥', '<': '<', '>': '>'};
-  const title = worst ? `คอขวด: ${esc(worst.label)} เฉลี่ย ${esc(fmt(worst.avg_min))} นาที` : 'เส้นทางคนไข้';
+  const title = worst ? `คอขวด: ${thai(worst.label)} ${tie(`เฉลี่ย ${esc(fmt(worst.avg_min))} นาที`)}` : 'เส้นทางคนไข้';
   const items = s.steps.map((x, i) => {
     const few = has(x.avg_min) && x.usable < ENOUGH, tag = x === worst ? 'คอขวด' : isHot(x) ? 'ต้องดู' : few ? 'ข้อมูลน้อย' : '';
     const cls = (isHot(x) ? ' hot' : '') + (x === worst ? ' worst' : '') + (few ? ' few' : '');
@@ -1136,7 +1136,7 @@ function journey(s) {
       (x.target ? `<p>เป้า ${esc(op[x.target.op] || x.target.op || '≤')} ${esc(fmt(x.target.value))} นาที${sourceNote(x.target.source)}</p>${pill(x.status)}` : '') + '</div></li>';
   }).join('');
   return `<section class="wrap card journey reveal" id="journey" aria-labelledby="journey-h">` +
-    heading(title, 'หลอดไหม 1 เส้น = 1 นาที · <span class="k gold">สีทอง</span> ขั้นที่ช้าที่สุด · <span class="k hot">สีส้ม</span> นานกว่า 40 นาที หรือไม่ผ่านเป้าที่ตั้งไว้' + ` · ไม่นับขั้นที่คำนวณได้ไม่ถึง ${ENOUGH} ครั้ง`, 'journey-h') +
+    heading(title, 'หลอดไหม 1 เส้น = 1 นาที · <span class="k gold">สีทอง</span> ขั้นที่ช้าที่สุด · <span class="k hot">สีส้ม</span> นานกว่า 40 นาที หรือไม่ผ่านเป้าที่ตั้งไว้' + ` · ไม่นับขั้นที่คำนวณได้${tie(`ไม่ถึง ${ENOUGH} ครั้ง`)}`, 'journey-h') +
     `<ol class="bobbins" style="--max:${max}">${items}</ol></section>`;
 }
 // ---- The river of threads: its width at each point is the number of visits seen there ----
