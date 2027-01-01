@@ -182,7 +182,7 @@
     return dow === 0 || dow === 6 || dateKey in holidays;
   }
 
-  // Only the average has a target here. A day off is not judged.
+  // Only the average has a target here. A day off is not judged, nor is a month without a working day yet.
   function evalTargets(totalAvg, dayOff) {
     const info = { target_text: '≤ ' + TARGET_TOTAL_AVG + ' นาที', source: TARGET_SOURCE };
     const verdict = dayOff || totalAvg === null ? 'none' : (totalAvg <= TARGET_TOTAL_AVG ? 'pass' : 'fail');
@@ -362,7 +362,7 @@
     };
   }
 
-  function aggregateMonth(monthKey, dayList) {
+  function aggregateMonth(monthKey, dayList, holidays) {
     const parts = monthKey.split('-').map(Number);
     const y = parts[0];
     const m = parts[1];
@@ -506,7 +506,7 @@
       period.data_through = lastDayKey;
     }
 
-    const evalRes = evalTargets(totalAvg, false);
+    const evalRes = evalTargets(totalAvg, sorted.every(d => isDayOff(d.period.key, holidays)));
     return {
       period: period,
       generated_at: sorted[sorted.length - 1].generated_at,
@@ -592,7 +592,7 @@
         }
       }
       if (monthDays.length > 0) {
-        data.months[mk] = aggregateMonth(mk, monthDays);
+        data.months[mk] = aggregateMonth(mk, monthDays, data.holidays);
       }
     }
 

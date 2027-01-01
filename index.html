@@ -802,6 +802,12 @@ const keyOf = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.g
 const isWeekend = key => { const w = dateOf(key).getDay(); return w === 0 || w === 6; };
 const holidayName = key => (DATA.holidays || {})[key] || '';              // the list of government holidays comes with the data
 const isDayOff = key => key.length === 10 && (isWeekend(key) || !!holidayName(key));      // quiet by nature: no verdict, and not in the trend
+// The same for a whole period: a day off, or a new month that has had nothing but days off so far.
+function isQuiet(p) {
+  if (p.key.length === 10) return isDayOff(p.key);
+  const days = p.partial && p.data_through ? parts(p.data_through)[2] : 0;
+  return days > 0 && Array.from({length: days}, (_, i) => p.key + '-' + pad(i + 1)).every(isDayOff);
+}
 const ENOUGH = 10;      // an average of fewer cases than this is never named as a problem; opd_dashboard/targets.py holds the same number
 const shortDay = key => { const [, m, d] = parts(key); return d + ' ' + TH_MONTH[m - 1]; };
 const shortMonth = key => { const [y, m] = parts(key); return TH_MONTH[m - 1] + ' ' + String(y + 543).slice(-2); };
@@ -845,12 +851,12 @@ function change(cur, prev, field) {
   return Math.round((a - b) * 10) / 10;
 }
 const targetValue = info => { const m = info && /[\d.]+/.exec(info.target_text || ''); return m ? Number(m[0]) : null; };
-const goalOf = (s, field) => isDayOff(s.period.key) ? null : targetValue((s.targets_info || {})[field]);      // a day off has no target
+const goalOf = (s, field) => isQuiet(s.period) ? null : targetValue((s.targets_info || {})[field]);      // a day off has no target
 const over = (value, goal) => Math.round((value - goal) * 10) / 10;
-// Points of the trend line, oldest first. Days off have a very different case mix, so the daily line leaves them out.
+// Points of the trend line, oldest first. Days off have a very different case mix, so the line leaves them out.
 function trendSeries(kind, key) {
   const all = poolOf(kind);
-  const ks = keysOf(kind).filter(k => k <= key && !isDayOff(k)).slice(kind === 'day' ? -22 : -12);
+  const ks = keysOf(kind).filter(k => k <= key && !isQuiet(all[k].period)).slice(kind === 'day' ? -22 : -12);
   return ks.map(k => {
     const s = all[k], p = s.period;
     const name = kind === 'day' ? shortDay(k) : shortMonth(k);
@@ -1039,7 +1045,7 @@ function trendPanel(s) {
   const top = pts.findIndex(p => p.value === Math.max(...pts.map(q => q.value))), least = pts.findIndex(p => p.value === Math.min(...pts.map(q => q.value)));
   const ends = top === least ? '' : [[top, -12], [least, 22]].map(([i, dy]) => `<text class="end-mark" x="${x(i).toFixed(1)}" y="${(y(pts[i].value) + dy).toFixed(1)}" text-anchor="${i === n ? 'end' : i ? 'middle' : 'start'}">${esc(fmt(pts[i].value))}</text>`).join('');
   trendPlot = {pts, x, y, W, goal, at: n, floor: H - B};
-  const off = isDayOff(state.key) ? ' · วันที่เลือกเป็นวันหยุด กราฟจึงจบที่วันทำการก่อนหน้า' : '';
+  const off = isQuiet(s.period) ? day ? ' · วันที่เลือกเป็นวันหยุด กราฟจึงจบที่วันทำการก่อนหน้า' : ' · เดือนที่เลือกยังไม่มีวันทำการ กราฟจึงจบที่เดือนก่อนหน้า' : '';
   return `<div class="trend-hd">${title}<p class="read" id="trend-read"></p></div>` +
     `<div class="plot" id="trend-plot" tabindex="0" role="slider" aria-label="แนวโน้มเวลารวมเฉลี่ย ${unit} ใช้ปุ่มลูกศรซ้ายขวาเพื่อดูทีละจุด" aria-valuemin="1" aria-valuemax="${pts.length}" aria-valuenow="${pts.length}">` +
     `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false"><defs>${hatch}${pace}</defs>${grid}<g class="sweep">${target}<path class="line" d="${line}"/>${dots}${ends}</g><path class="cross" id="trend-cross" d=""/><circle class="now-glow" id="trend-glow" r="12"/><circle class="now" id="trend-dot" r="6"/>${names}</svg></div>` +
@@ -1116,7 +1122,7 @@ function silkNote(visits) {
   return `<p class="silk-note">ผืนไหมด้านบน 1 เส้น = ${each > 1 ? 'ประมาณ ' + fmt(each) : 1} ครั้งบริการ <span class="key cool">เสร็จภายใน 2 ชม.</span><span class="key warm">เกิน 2 ชม.</span><span class="key none">คำนวณเวลาไม่ได้</span></p>`;
 }
 function alertStrip(s) {
-  if (isDayOff(s.period.key)) return '';
+  if (isQuiet(s.period)) return '';
   const list = s.alerts || [], judged = Object.values(s.status || {}).some(x => x === 'pass' || x === 'fail');
   const body = list.length ? `<ul>${list.map(a => `<li>${icon('flag')}<div><b>${esc(a.label)}</b><small>${tie('เป้าหมาย ' + esc(a.target_text))}${sourceNote(a.source)}</small></div><strong>${esc(fmt(a.value))} <span>${esc(a.unit || '')}</span></strong></li>`).join('')}</ul>`
     : judged ? `<p class="calm">${icon('check')}ไม่มีตัวชี้วัดที่ต่ำกว่าเป้าในช่วงนี้</p>`
@@ -1591,8 +1597,8 @@ function periodLine(s) {
   let note = 'ไม่รวม ER · ', extra = '', patience = 1;
   note += 'ชุดข้อมูลจำลองอัปเดตทุกวัน'; if (state.key === today()) extra = SEP + 'ตัวเลขของวันนี้จำลองไว้เต็มวัน';
   
-  const off = state.mode === 'day' && isDayOff(state.key), holiday = holidayName(state.key), work = off && workdayBefore(state.key);
-  const why = `${icon('cal')}<span>${holiday ? `วันหยุดราชการ: ${esc(holiday)}` : 'วันหยุดสุดสัปดาห์'} ${tie('จึงไม่เทียบกับเป้าหมาย')}</span>`;
+  const off = isQuiet(s.period), holiday = holidayName(state.key), work = off && state.mode === 'day' && workdayBefore(state.key);
+  const why = `${icon('cal')}<span>${state.mode === 'month' ? 'เดือนนี้ยังไม่มีวันทำการ' : holiday ? `วันหยุดราชการ: ${esc(holiday)}` : 'วันหยุดสุดสัปดาห์'} ${tie('จึงไม่เทียบกับเป้าหมาย')}</span>`;
   return `<p><strong>${esc(name)}</strong>${latest ? `<span class="now-chip">${newestName()}</span>` : `<button type="button" id="btn-latest">กลับไป${newestName()}</button>`}</p><p>${esc(note)}${extra}</p>` +
     (off ? `<p class="day-off">${why}${work ? `<button type="button" id="btn-work" data-key="${work}">ดูวันทำการก่อนหน้า</button>` : ''}</p>` : '') +
     (late !== null && late > patience ? `<p class="old">${icon('flag')}ข้อมูลมีถึง${esc(longDay(newest))} (${late} วันก่อน)</p>` : '');
