@@ -2,7 +2,8 @@
  * Keeps window.DASHBOARD_DATA current through today (Asia/Bangkok, UTC+7) on every visit
  * and mirrors scripts/update_public_demo.py bit-for-bit using FNV-1a + Mulberry32
  * (tests/test_public_demo.py compares the two). If data.js did not arrive, it makes the
- * latest months itself, so a visitor never meets an empty page.
+ * latest months itself, so a visitor never meets an empty page. The holiday list travels in data.js:
+ * without it only Saturdays and Sundays count as days off.
  */
 (function (global) {
   'use strict';
@@ -10,9 +11,8 @@
   const TH_MONTH_SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
   const TH_MONTH_FULL = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
 
-  const TARGET_TOTAL_AVG = 60.0;
-  const TARGET_WITHIN_2H = 80.0;
-  const TARGET_SOURCE = 'เป้าหมายอ้างอิงจากภาพตัวอย่าง';
+  const TARGET_TOTAL_AVG = 120;
+  const TARGET_SOURCE = 'เกณฑ์ 2 ชั่วโมงของกระทรวงสาธารณสุข';
 
   const DEPTS = [
     { code: '010', label: 'ห้องตรวจโรคทั่วไป (OPD)', share: 0.340, dwMult: 1.07 },
@@ -61,7 +61,7 @@
   const STEP_META = [
     { step: 1, label: 'เปิด Visit ถึงเริ่มซักประวัติ', source: 'ovst.vsttime → service4', baseMin: 6.8, usableRate: 0.89 },
     { step: 2, label: 'ส่งตรวจถึงซักประวัติเสร็จ', source: 'service3 → service11', baseMin: 8.0, usableRate: 0.90 },
-    { step: 3, label: 'ซักประวัติเสร็จถึงผล LAB แรก', source: 'service11 → lab_head.report_date + report_time (ผลวันเดียวกัน)', baseMin: 21.1, usableRate: 0.23 },
+    { step: 3, label: 'สั่ง LAB ถึงได้ผลแรก', source: 'lab_head.order_date + order_time → report_date + report_time (ผลวันเดียวกัน)', baseMin: 34.0, usableRate: 0.31 },
     { step: 4, label: 'ซักประวัติเสร็จถึงแพทย์เริ่มตรวจ', source: 'service11 → service5', baseMin: 14.6, usableRate: 0.89 },
     { step: 5, label: 'เริ่มตรวจถึงบันทึกบริการ', source: 'service5 → service12', baseMin: 7.5, usableRate: 0.90 },
     { step: 6, label: 'บันทึกบริการถึงจ่ายยา', source: 'service12 → service16', baseMin: 10.6, usableRate: 0.89 },
@@ -78,7 +78,7 @@
     { point: 7, label: 'ออกใบเสร็จ', rate: 0.418 }
   ];
 
-  // Weekday profiles indexed by JS getUTCDay(): 0=Sun .. 6=Sat
+  // Weekday profiles indexed by JS getUTCDay(): 0=Sun .. 6=Sat. A government holiday is as quiet as a Sunday
   const DOW_PROFILE = {
     1: { vLo: 210, vHi: 256, avgLo: 66.0, avgHi: 77.5, w2hLo: 67.5, w2hHi: 74.5, docLo: 15.0, docHi: 20.0 },
     2: { vLo: 205, vHi: 250, avgLo: 62.5, avgHi: 76.0, w2hLo: 69.0, w2hHi: 76.5, docLo: 13.0, docHi: 18.8 },
@@ -176,48 +176,56 @@
     return floors;
   }
 
-  function evalTargets(totalAvg, within2hPct) {
-    const totalSt = totalAvg === null ? 'none' : (totalAvg <= TARGET_TOTAL_AVG ? 'pass' : 'fail');
-    const w2hSt = within2hPct === null ? 'none' : (within2hPct >= TARGET_WITHIN_2H ? 'pass' : 'fail');
-    const alerts = [];
-    if (totalSt === 'fail') {
-      alerts.push({
-        kpi: 'total_avg_min',
-        label: 'เวลารวมเฉลี่ยต่อราย',
-        value: totalAvg,
-        unit: 'นาที',
-        target_text: '≤ 60 นาที',
-        source: TARGET_SOURCE
-      });
-    }
-    if (w2hSt === 'fail') {
-      alerts.push({
-        kpi: 'within_2h_pct',
-        label: 'จบบริการภายใน 2 ชม.',
-        value: within2hPct,
-        unit: '%',
-        target_text: '≥ 80 %',
-        source: TARGET_SOURCE
-      });
-    }
+  // A weekend or a government holiday: as quiet as it should be, so it is not judged
+  function isDayOff(dateKey, holidays) {
+    const dow = parseDateKey(dateKey).getUTCDay();
+    return dow === 0 || dow === 6 || dateKey in holidays;
+  }
+
+  // Only the average has a target here. A day off is not judged.
+  function evalTargets(totalAvg, dayOff) {
+    const info = { target_text: '≤ ' + TARGET_TOTAL_AVG + ' นาที', source: TARGET_SOURCE };
+    const verdict = dayOff || totalAvg === null ? 'none' : (totalAvg <= TARGET_TOTAL_AVG ? 'pass' : 'fail');
+    const alert = Object.assign({ kpi: 'total_avg_min', label: 'เวลารวมเฉลี่ยต่อราย', value: totalAvg, unit: 'นาที' }, info);
     return {
-      status: { total_avg_min: totalSt, within_2h_pct: w2hSt },
-      alerts: alerts,
-      targets_info: {
-        total_avg_min: { target_text: '≤ 60 นาที', source: TARGET_SOURCE },
-        within_2h_pct: { target_text: '≥ 80 %', source: TARGET_SOURCE }
-      }
+      status: { total_avg_min: verdict, within_2h_pct: 'none', appt_within_2h_pct: 'none' },
+      alerts: verdict === 'fail' ? [alert] : [],
+      targets_info: { total_avg_min: info }
     };
   }
 
-  function generateDaySnapshot(dateKey, generatedAt) {
+  function groupKpi(who, visits, usable, within2h, avg) {
+    return {
+      [who + '_visits']: visits,
+      [who + '_usable']: usable,
+      [who + '_within_2h']: within2h,
+      [who + '_within_2h_pct']: usable > 0 ? round1((within2h / usable) * 100) : null,
+      [who + '_avg_min']: avg
+    };
+  }
+
+  // In this demo patients with an appointment take a little longer. Everybody else is the rest, so the two add up.
+  function byAppointment(rng, kpi, apptVisits) {
+    const usable = kpi.total_usable;
+    const late = usable - kpi.within_2h;
+    const apptUsable = roundInt(apptVisits * usable / kpi.visits);
+    const apptLate = clamp(roundInt(late * apptUsable / usable * randRange(rng, 1.20, 1.45)), 0, Math.min(late, apptUsable));
+    const apptAvg = round1(kpi.total_avg_min * randRange(rng, 1.08, 1.20));
+    const rest = usable - apptUsable;
+    const restAvg = rest > 0 ? round1((kpi.total_avg_min * usable - apptAvg * apptUsable) / rest) : null;
+    return Object.assign(
+      groupKpi('appt', apptVisits, apptUsable, apptUsable - apptLate, apptAvg),
+      groupKpi('walkin', kpi.visits - apptVisits, rest, rest - (late - apptLate), restAvg)
+    );
+  }
+
+  function generateDaySnapshot(dateKey, holidays) {
     const rng = mulberry32(fnv1a32('nakhu-opd-demo-v1:' + dateKey));
     const dt = parseDateKey(dateKey);
     const y = dt.getUTCFullYear();
     const m = dt.getUTCMonth() + 1;
     const d = dt.getUTCDate();
-    const dow = dt.getUTCDay();
-    const prof = DOW_PROFILE[dow];
+    const prof = DOW_PROFILE[dateKey in holidays ? 0 : dt.getUTCDay()];
 
     const visits = roundInt(randRange(rng, prof.vLo, prof.vHi));
     const people = clamp(roundInt(visits * randRange(rng, 0.945, 0.992)), 1, visits);
@@ -309,7 +317,21 @@
 
     const booked = Math.max(totalAttended, roundInt(totalAttended / randRange(rng, 0.76, 0.86)));
     const attendedPct = booked > 0 ? round1((totalAttended / booked) * 100) : null;
-    const evalRes = evalTargets(totalAvg, within2hPct);
+    const evalRes = evalTargets(totalAvg, isDayOff(dateKey, holidays));
+    const kpi = {
+      visits: visits,
+      people: people,
+      new_people: newPeople,
+      returning_people: returningPeople,
+      unclassified_people: 0,
+      er_visits: erVisits,
+      total_avg_min: totalAvg,
+      total_usable: totalUsable,
+      within_2h: within2h,
+      within_2h_pct: within2hPct,
+      doctor_wait_avg_min: docWait,
+      doctor_wait_usable: docUsable
+    };
 
     return {
       period: {
@@ -319,21 +341,8 @@
         end: addDaysKey(dateKey, 1),
         label_th: d + ' ' + TH_MONTH_SHORT[m - 1] + ' ' + (y + 543)
       },
-      generated_at: generatedAt,
-      kpi: {
-        visits: visits,
-        people: people,
-        new_people: newPeople,
-        returning_people: returningPeople,
-        unclassified_people: 0,
-        er_visits: erVisits,
-        total_avg_min: totalAvg,
-        total_usable: totalUsable,
-        within_2h: within2h,
-        within_2h_pct: within2hPct,
-        doctor_wait_avg_min: docWait,
-        doctor_wait_usable: docUsable
-      },
+      generated_at: getThailandBuiltAt(dateKey),
+      kpi: Object.assign(kpi, byAppointment(rng, kpi, totalAttended)),
       steps: steps,
       flow: flow,
       departments: departments,
@@ -353,7 +362,7 @@
     };
   }
 
-  function aggregateMonth(monthKey, dayList, generatedAt) {
+  function aggregateMonth(monthKey, dayList) {
     const parts = monthKey.split('-').map(Number);
     const y = parts[0];
     const m = parts[1];
@@ -370,6 +379,7 @@
     let totalUsable = 0, totalWeighted = 0, within2h = 0;
     let docUsable = 0, docWeighted = 0;
     let booked = 0, attended = 0;
+    const groups = ['appt', 'walkin'].map(who => ({ who: who, visits: 0, usable: 0, within2h: 0, weighted: 0 }));
 
     const stepAcc = STEP_META.map(sm => ({ sm: sm, usable: 0, weighted: 0 }));
     const flowAcc = FLOW_META.map(fm => ({ fm: fm, visits: 0 }));
@@ -394,6 +404,12 @@
       docWeighted += k.doctor_wait_avg_min * k.doctor_wait_usable;
       booked += s.appointments.booked;
       attended += s.appointments.attended;
+      groups.forEach(g => {
+        g.visits += k[g.who + '_visits'];
+        g.usable += k[g.who + '_usable'];
+        g.within2h += k[g.who + '_within_2h'];
+        g.weighted += k[g.who + '_avg_min'] * k[g.who + '_usable'];
+      });
 
       for (let j = 0; j < s.steps.length; j++) {
         stepAcc[j].usable += s.steps[j].usable;
@@ -490,11 +506,11 @@
       period.data_through = lastDayKey;
     }
 
-    const evalRes = evalTargets(totalAvg, within2hPct);
+    const evalRes = evalTargets(totalAvg, false);
     return {
       period: period,
-      generated_at: generatedAt,
-      kpi: {
+      generated_at: sorted[sorted.length - 1].generated_at,
+      kpi: Object.assign({
         visits: visits,
         people: people,
         new_people: newPeople,
@@ -507,7 +523,7 @@
         within_2h_pct: within2hPct,
         doctor_wait_avg_min: docWait,
         doctor_wait_usable: docUsable
-      },
+      }, ...groups.map(g => groupKpi(g.who, g.visits, g.usable, g.within2h, g.usable > 0 ? round1(g.weighted / g.usable) : null))),
       steps: steps,
       flow: flow,
       departments: departments,
@@ -531,6 +547,7 @@
     if (!data || typeof data !== 'object') return { changed: false, through: null };
     if (!data.days) data.days = {};
     if (!data.months) data.months = {};
+    if (!data.holidays) data.holidays = {};
 
     const todayKey = targetDayKey || getThailandTodayKey();
     const existingKeys = Object.keys(data.days).sort();
@@ -546,12 +563,11 @@
 
     const maxAllowed = addDaysKey(latestExisting, 400);
     const effectiveEnd = todayKey > maxAllowed ? maxAllowed : todayKey;
-    const generatedAt = getThailandBuiltAt(effectiveEnd);
 
     const touchedMonths = {};
     let cur = addDaysKey(latestExisting, 1);
     while (cur <= effectiveEnd) {
-      data.days[cur] = generateDaySnapshot(cur, generatedAt);
+      data.days[cur] = generateDaySnapshot(cur, data.holidays);
       touchedMonths[cur.slice(0, 7)] = true;
       cur = addDaysKey(cur, 1);
     }
@@ -576,7 +592,7 @@
         }
       }
       if (monthDays.length > 0) {
-        data.months[mk] = aggregateMonth(mk, monthDays, generatedAt);
+        data.months[mk] = aggregateMonth(mk, monthDays);
       }
     }
 
@@ -595,7 +611,7 @@
       }
     }
 
-    data.built_at = generatedAt;
+    data.built_at = getThailandBuiltAt(effectiveEnd);
     data.auto_daily = true;
     return { changed: true, through: effectiveEnd };
   }

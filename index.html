@@ -193,10 +193,12 @@ b,strong{font-weight:600}
 .period p:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:20px}
 .period p{font-size:14.5px;color:var(--muted);text-wrap:balance}
 .period strong{color:var(--ink);font-family:Anuphan,sans-serif}
-.now-chip,#btn-latest{padding:2px 12px;border-radius:99px;font-size:13.5px;font-weight:600}
+.now-chip,#btn-latest,#btn-work{padding:2px 12px;border-radius:99px;font-size:13.5px;font-weight:600}
 .now-chip{background:var(--good-bg);color:var(--good)}
-#btn-latest{min-height:44px;border:1px solid var(--accent);background:var(--card);color:var(--indigo);padding:0 16px}
+#btn-latest,#btn-work{min-height:44px;border:1px solid var(--accent);background:var(--card);color:var(--indigo);padding:0 16px}
 .period .old{display:flex;align-items:center;gap:8px;margin-top:6px;color:var(--bad);font-weight:600}
+.period .day-off{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0 8px;font-size:15.5px;color:var(--ink)}
+.day-off .i{color:var(--gold)}
 #headline{margin:12px 0 16px;font-size:clamp(36px,5.2vw,76px);font-weight:600;line-height:1.28;letter-spacing:-.02em;text-wrap:balance}
 #headline span{display:inline-block;white-space:nowrap}
 #headline .cool,#headline .warm{padding-right:.04em;background:var(--say-ok);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -205,7 +207,7 @@ b,strong{font-weight:600}
 .goal-chip,.late-chip{padding:3px 14px;border-radius:99px;font-weight:600;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
 .late-chip{background:var(--bad-bg);color:var(--bad);box-shadow:none}
 .lede-sub{margin-top:8px;font-size:14.5px;color:var(--muted);text-wrap:balance}
-.delta{display:inline-flex;align-items:baseline;gap:6px;font-weight:600;white-space:nowrap}
+.delta{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;font-weight:600;white-space:nowrap}
 .delta.better{color:var(--good)}.delta.worse{color:var(--bad)}
 .tri{width:10px;height:8px;fill:currentColor}.tri.down{transform:rotate(180deg)}
 .facts{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:14px;margin-top:30px}
@@ -234,7 +236,7 @@ html[data-theme="dark"] .gem,.gold .gem{color:#0b0d18}
 .val b{font-size:clamp(46px,4.6vw,66px);font-weight:600;line-height:1.05;letter-spacing:-.035em;color:var(--ink)}
 .art{position:relative;height:48px;margin:14px 0 14px}.art:empty{display:none}
 .art svg{display:block;width:100%;height:100%;overflow:visible}
-.cloth path{fill:none;stroke-width:1.25}
+.cloth path{fill:none;stroke-width:var(--w)}
 .cloth .on{stroke:var(--tone)}.cloth .off{stroke:var(--off)}.cloth .new{stroke:var(--warm-2)}.cloth .back{stroke:var(--violet)}
 .cloth-goal{position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1.5px;border-radius:3px;background:var(--gold-line)}
 .cloth-goal i{position:absolute;right:7px;top:-15px;font-style:normal;font-size:13px;font-weight:600;line-height:1.4;white-space:nowrap;color:var(--gold)}
@@ -249,6 +251,16 @@ html[data-theme="dark"] .gem,.gold .gem{color:#0b0d18}
 .key::before{content:'';align-self:center;width:12px;height:12px;border-radius:3px;transform:rotate(45deg) scale(.78);background:var(--k)}
 .key.new{--k:var(--warm-2)}.key.back{--k:var(--violet)}.key.off,.key.none{--k:var(--c6)}.key.appt{--k:var(--appt)}.key.walk{--k:var(--walk)}
 .key.cool{--k:linear-gradient(135deg,var(--violet),var(--teal))}.key.warm{--k:linear-gradient(135deg,var(--warm-2),var(--warm))}
+.promise{--tone:var(--appt);grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:22px clamp(28px,4.4vw,68px);padding:26px 28px 20px}
+.promise ul{display:grid;gap:16px}
+.promise .walk{--tone:var(--walk)}
+.promise li p{display:flex;align-items:baseline;gap:2px 14px;font-size:14.5px;line-height:1.4;color:var(--muted)}
+.promise li b{flex:none;font:600 17px/1.4 Anuphan,sans-serif;color:var(--ink)}
+.promise li strong{margin-left:auto;font:600 26px/1.2 Anuphan,sans-serif;color:var(--tone)}
+.promise .art{height:34px;margin:8px 0 0}
+.promise .val{margin-bottom:8px}
+.promise .note{grid-column:1/-1;padding-top:14px;border-top:1px solid var(--line)}
+.gap{margin:6px 0 16px;font:600 20px/1.4 Anuphan,sans-serif}.gap b{color:var(--tone);white-space:nowrap}
 .kpi-note{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 28px;font-size:13.5px;color:var(--muted)}
 .source{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-block:-10px;color:var(--indigo);font-size:15px;font-weight:600;text-decoration:none}
 .source .i{width:18px;height:18px}
@@ -313,6 +325,7 @@ html[data-theme="dark"] .gem,.gold .gem{color:#0b0d18}
 .bob.worst .mins b{color:var(--gold)}.bob.hot .mins b{color:var(--bad)}
 .tag{padding:2px 13px;margin-bottom:4px;border-radius:99px;font-size:13.5px;font-weight:600;background:linear-gradient(120deg,#ffe3a3,#e6bb62);color:#4b3203}
 .bob.hot .tag{background:var(--bad-bg);color:var(--bad)}
+.bob.few .tag{background:var(--soft);color:var(--muted)}.bob.few .mins b{color:var(--muted)}.bob.few .wound{opacity:.4}
 .wound{position:relative;z-index:1;display:block;width:min(78px,62%);height:calc(var(--m)*var(--px));min-height:3px;margin:8px 0 9px;border-radius:3px;background:
   repeating-linear-gradient(0deg,transparent 0 calc(var(--px)*.66),var(--groove) calc(var(--px)*.66) var(--px)),
   linear-gradient(90deg,rgba(8,10,50,.42),rgba(255,255,255,.46) 28%,rgba(255,255,255,0) 54%,rgba(8,10,50,.46)),
@@ -459,6 +472,7 @@ html[data-theme="dark"] .foot-band{background:linear-gradient(180deg,#090b20,#0e
 #cal-grid .pass{background:var(--good-bg)}#cal-grid .pass small{color:var(--good)}
 #cal-grid .fail{background:var(--bad-bg)}#cal-grid .fail small{color:var(--bad)}
 #cal-grid .fail::after{content:'';position:absolute;right:5px;top:5px;border:4px solid transparent;border-top-color:var(--warm);border-right-color:var(--warm);border-radius:1px}
+#cal-grid .holiday{box-shadow:inset 0 0 0 2px var(--gold-line)}
 #cal-grid [aria-current]{background:var(--on-press);color:var(--on-text)}
 #cal-grid [aria-current] small{color:inherit}
 .months button{min-height:64px!important}
@@ -466,6 +480,8 @@ html[data-theme="dark"] .foot-band{background:linear-gradient(180deg,#090b20,#0e
 .cal-key span{position:relative;padding-left:22px}
 .cal-key span::before{content:'';position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:4px;background:var(--good-bg);box-shadow:inset 0 0 0 1px var(--good)}
 .cal-key .fail::before{background:var(--bad-bg);box-shadow:inset 0 0 0 1px var(--bad)}
+.cal-key .holiday::before{background:var(--soft);box-shadow:inset 0 0 0 2px var(--gold-line)}
+.months~.cal-key .holiday{display:none}
 .cal-key em{font-style:normal;flex-basis:100%}
 .cal-foot{margin-top:16px}
 .cal-foot button{flex:1;min-height:48px;border-radius:15px;border:1px solid var(--line);background:var(--card);font-weight:600}
@@ -518,6 +534,7 @@ html[data-theme="dark"] .foot-band{background:linear-gradient(180deg,#090b20,#0e
   .step{flex:1;max-width:420px}.step #btn-pick{flex:1}
   .themes .full{display:inline!important}.themes button{width:auto;padding:0 14px}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .promise{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr)}
   .hero{grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:34px}
   .facts{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:22px}
   .fact{min-height:60px;padding:8px 18px}
@@ -529,7 +546,7 @@ html[data-theme="dark"] .foot-band{background:linear-gradient(180deg,#090b20,#0e
   .hero{grid-template-columns:minmax(0,1fr);padding-block:40px 136px;gap:18px}
   .hero .dial{max-width:min(400px,88vw)}
   .story{display:contents}
-  .period{order:-3;text-align:center}.period p:first-child{justify-content:center}
+  .period{order:-3;text-align:center}.period p:first-child,.period .day-off{justify-content:center}
   #headline{order:-2;text-align:center;margin:0 0 8px;font-size:clamp(35px,9.4vw,66px)}
   .lede{text-align:center;margin-top:20px}.lede-main{justify-content:center}
   .period .sep,.lede-sub .sep{display:block;height:0;overflow:hidden}
@@ -576,6 +593,7 @@ html[data-theme="dark"] .foot-band{background:linear-gradient(180deg,#090b20,#0e
   .fact small{font-size:13px;line-height:1.35}.fact strong{font-size:clamp(13.5px,3.7vw,18px);white-space:normal}
   .kpis{grid-template-columns:minmax(0,1fr);gap:12px}
   .kpi{padding:18px;border-radius:24px}
+  .promise{grid-template-columns:minmax(0,1fr);gap:16px}.promise li p{flex-wrap:wrap}.promise li span{order:1;flex-basis:100%}.gap{margin-top:0;font-size:18px}
   .val b{font-size:54px}
   .alerts{flex-direction:column}.alerts ul{grid-template-columns:minmax(0,1fr)}
   .alerts li{padding:14px 16px}
@@ -729,8 +747,8 @@ html[data-theme="dark"] .foot-band{background:linear-gradient(180deg,#090b20,#0e
 <p class="motif">ลายเส้นไหมและแถบเชิงผ้าบนหน้านี้ได้แรงบันดาลใจจาก<span class="nb">ผ้าไหมแพรวา</span>ของกาฬสินธุ์</p>
 </div>
 <dl>
-<div><dt>ตัวชี้วัดหลัก</dt><dd>เวลารวมเฉลี่ยต่อราย (เป้าหมายไม่เกิน 60 นาที) <span class="nb">สัดส่วนผู้รับบริการ</span>ที่เสร็จภายใน 2 ชั่วโมง (เป้าหมายไม่น้อยกว่า 80%) จำนวนครั้งบริการ จำนวนผู้ป่วยไม่ซ้ำ และเวลารอ<span class="nb">พบแพทย์เฉลี่ย</span></dd></div>
-<div><dt>ช่วงเวลาและแนวโน้ม</dt><dd>จำนวนผู้ป่วยตามชั่วโมงที่เปิด Visit แยกผู้ที่ตรงวันนัดและ<span class="nb">ไม่พบวันนัด</span> พร้อมแนวโน้มเวลารวมย้อนหลัง 22 วันทำการและ 12 เดือน</dd></div>
+<div><dt>ตัวชี้วัดหลัก</dt><dd>เวลารวมเฉลี่ยต่อราย (เป้าหมายไม่เกิน 120 นาที) <span class="nb">สัดส่วนผู้รับบริการ</span>ที่เสร็จภายใน 2 ชั่วโมง แยกผู้ป่วยนัดกับผู้ที่ไม่ได้นัด จำนวนครั้งบริการ จำนวนผู้ป่วยไม่ซ้ำ และเวลารอ<span class="nb">พบแพทย์เฉลี่ย</span></dd></div>
+<div><dt>ช่วงเวลาและแนวโน้ม</dt><dd>จำนวนผู้ป่วยตามชั่วโมงที่เปิด Visit แยกผู้ป่วยนัดกับ<span class="nb">ผู้ที่ไม่ได้นัด</span> พร้อมแนวโน้มเวลารวมย้อนหลัง 22 วันทำการและ 12 เดือน</dd></div>
 <div><dt>เส้นทางผู้ป่วยนอก 7 ขั้นตอน</dt><dd>เปิด Visit ถึงซักประวัติ ส่งตรวจ รอผล LAB <span class="nb">รอแพทย์เริ่มตรวจ</span> บันทึกบริการ จ่ายยา และออกใบเสร็จ</dd></div>
 <div><dt>แผนก สิทธิ และโรค</dt><dd>สัดส่วนสิทธิการรักษา แผนกที่รับบริการสูงสุด 10 อันดับ เวลารอแพทย์แยกแผนก โรคหลักที่พบบ่อย 5 อันดับ <span class="nb">(ICD-10)</span> และอัตราการมาตามนัด</dd></div>
 </dl>
@@ -759,7 +777,7 @@ html[data-theme="dark"] .foot-band{background:linear-gradient(180deg,#090b20,#0e
 <button id="cal-next" type="button" aria-label="ถัดไป"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></button>
 </div>
 <div id="cal-grid"></div>
-<p class="cal-key"><span class="pass">ผ่านเป้า</span><span class="fail">ต้องปรับปรุง</span><em>ตัวเลขเล็กคือเวลารวมเฉลี่ย (นาที)</em></p>
+<p class="cal-key"><span class="pass">ผ่านเป้า</span><span class="fail">ต้องปรับปรุง</span><span class="holiday">วันหยุดราชการ</span><em>ตัวเลขเล็กคือเวลารวมเฉลี่ย (นาที)</em></p>
 <div class="cal-foot">
 <button id="cal-latest" type="button">ไปช่วงล่าสุด</button>
 <button id="cal-close" type="button">ปิด</button>
@@ -782,6 +800,9 @@ const parts = key => key.split('-').map(Number);
 const dateOf = key => { const [y, m, d] = parts(key); return new Date(y, m - 1, d || 1); };
 const keyOf = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 const isWeekend = key => { const w = dateOf(key).getDay(); return w === 0 || w === 6; };
+const holidayName = key => (DATA.holidays || {})[key] || '';              // the list of government holidays comes with the data
+const isDayOff = key => key.length === 10 && (isWeekend(key) || !!holidayName(key));      // quiet by nature: no verdict, and not in the trend
+const ENOUGH = 10;      // an average of fewer cases than this is never named as a problem; opd_dashboard/targets.py holds the same number
 const shortDay = key => { const [, m, d] = parts(key); return d + ' ' + TH_MONTH[m - 1]; };
 const shortMonth = key => { const [y, m] = parts(key); return TH_MONTH[m - 1] + ' ' + String(y + 543).slice(-2); };
 const longDay = key => { const [y, m, d] = parts(key); return 'วัน' + TH_DAY[dateOf(key).getDay()] + 'ที่ ' + d + ' ' + TH_MONTH_LONG[m - 1] + ' ' + (y + 543); };
@@ -789,7 +810,7 @@ const hourRange = h => pad(h) + ':00–' + pad(h + 1) + ':00 น.';
 const poolOf = mode => mode === 'day' ? DATA.days : DATA.months;
 const pool = () => poolOf(state.mode);
 const keysOf = mode => Object.keys(poolOf(mode) || {}).sort();          // oldest first
-const beforeWord = () => state.mode === 'day' ? 'วันก่อน' : 'เดือนก่อน';
+const beforeWord = () => state.mode === 'day' ? 'วัน' + TH_DAY[dateOf(state.key).getDay()] + 'ก่อน' : 'เดือนก่อน';
 function label(s) {
   const p = s.period;
   if (!p.partial || !p.data_through) return p.label_th;
@@ -803,9 +824,9 @@ function defaultKey(mode) {
   }
   return ks[ks.length - 1] || null;
 }
-// The calendar period just before this one. Changes are only ever measured against it, never across a gap.
+// What a period is compared with: the same weekday a week earlier (a Monday is always busier than a Sunday), or the month before.
 function previousKey(key) {
-  if (state.mode === 'day') { const d = dateOf(key); d.setDate(d.getDate() - 1); return keyOf(d); }
+  if (state.mode === 'day') { const d = dateOf(key); d.setDate(d.getDate() - 7); return keyOf(d); }
   const [y, m] = parts(key);
   return m === 1 ? (y - 1) + '-12' : y + '-' + pad(m - 1);
 }
@@ -814,19 +835,22 @@ function neighbour(key, step) {
   const ks = keysOf(state.mode), i = ks.indexOf(key);
   return i < 0 ? null : ks[i + step] || null;
 }
-// Signed change against the previous period, or null when the two cannot be compared fairly.
+const workdayBefore = key => keysOf('day').filter(k => k < key && !isDayOff(k)).pop() || null;
+// Signed change against the period before, or null when the two cannot be compared fairly: half a month, or a working day with a holiday.
 function change(cur, prev, field) {
-  if (cur.period.partial || (prev && prev.period.partial)) return null;
-  const a = cur.kpi[field], b = prev && prev.kpi ? prev.kpi[field] : null;
+  const odd = s => s.period.partial || (!!holidayName(s.period.key) && !isWeekend(s.period.key));
+  if (!prev || odd(cur) || odd(prev)) return null;
+  const a = cur.kpi[field], b = prev.kpi ? prev.kpi[field] : null;
   if (a === null || a === undefined || b === null || b === undefined) return null;
   return Math.round((a - b) * 10) / 10;
 }
 const targetValue = info => { const m = info && /[\d.]+/.exec(info.target_text || ''); return m ? Number(m[0]) : null; };
+const goalOf = (s, field) => isDayOff(s.period.key) ? null : targetValue((s.targets_info || {})[field]);      // a day off has no target
 const over = (value, goal) => Math.round((value - goal) * 10) / 10;
-// Points of the trend line, oldest first. Days leave out weekends, which have a very different case mix.
+// Points of the trend line, oldest first. Days off have a very different case mix, so the daily line leaves them out.
 function trendSeries(kind, key) {
   const all = poolOf(kind);
-  const ks = keysOf(kind).filter(k => k <= key && (kind !== 'day' || !isWeekend(k))).slice(kind === 'day' ? -22 : -12);
+  const ks = keysOf(kind).filter(k => k <= key && !isDayOff(k)).slice(kind === 'day' ? -22 : -12);
   return ks.map(k => {
     const s = all[k], p = s.period;
     const name = kind === 'day' ? shortDay(k) : shortMonth(k);
@@ -840,12 +864,12 @@ function headline(s) {
   if (!k.visits) return ['ไม่มีข้อมูลผู้ป่วยนอก', 'ในช่วงนี้'];
   if (k.total_avg_min === null || k.total_avg_min === undefined) return ['ยังคำนวณ', 'เวลารวมเฉลี่ยไม่ได้'];
   if (status === 'fail' && goal !== null) return ['บริการช้ากว่าเป้า', fmt(over(k.total_avg_min, goal)) + ' นาที'];
-  if (status === 'pass') return [(s.status || {}).within_2h_pct === 'fail' ? 'เวลาเฉลี่ย' : 'บริการเสร็จ', 'ทันเป้าหมาย'];      // the average alone may be on target
+  if (status === 'pass') return [(s.status || {}).within_2h_pct === 'pass' ? 'บริการเสร็จ' : 'เวลาเฉลี่ย', 'ทันเป้าหมาย'];      // the average alone may be on target
   return ['ผู้ป่วยใช้เวลาเฉลี่ย', fmt(k.total_avg_min) + ' นาที'];
 }
-// A step needs attention when it misses its own target, or, without one, when it runs past 40 minutes.
-const isHot = x => x.status === 'fail' || (x.status !== 'pass' && x.avg_min !== null && x.avg_min > 40);
-const slowest = steps => (steps || []).filter(x => x.avg_min !== null && x.avg_min !== undefined).sort((a, b) => b.avg_min - a.avg_min)[0] || null;
+// A step needs attention when it misses its own target, or, without one, when it runs past 40 minutes. A handful of cases proves neither.
+const isHot = x => x.usable >= ENOUGH && (x.status === 'fail' || (x.status !== 'pass' && x.avg_min > 40));
+const slowest = steps => (steps || []).filter(x => x.usable >= ENOUGH).sort((a, b) => b.avg_min - a.avg_min)[0] || null;
 // The hours worth drawing: 06:00–18:00, wider when somebody came earlier or later.
 function hourWindow(hours) {
   const used = (hours || []).filter(h => h.visits > 0).map(h => h.hour);
@@ -883,7 +907,7 @@ const SEP = '<i class="sep"> · </i>';                             // a dot, or 
 // Where a target comes from; a long name moves to its own line before it wraps.
 const sourceNote = source => source ? `${SEP}<span class="src">${esc(source)}</span>` : '';
 // Thai is written without spaces, so a browser may break a line inside a compound word. These stay whole.
-const WHOLE = /โรงพยาบาล|ซักประวัติ|จ่ายยา|ส่งตรวจ|เริ่มตรวจ|บันทึกบริการ|ออกใบเสร็จ|เปิด Visit|ผล LAB|แห่งชาติ|กรมบัญชีกลาง|บัญชีกลาง|ท้องถิ่น|ประกันสังคม|ผู้สูงอายุ|กายภาพบำบัด|ครอบครัว|สุขภาพจิต|คำนวณไม่ได้|คำนวณได้|คอขวด|แดชบอร์ด|เบาหวาน|ความดันโลหิต|ภาวะแทรกซ้อน|ผู้ป่วย|เจ้าหน้าที่|ห้องฉุกเฉิน|ห้องตรวจ|ห้องยา|คำสั่ง|ใบเสร็จ|หน้าปัด|ค่ารักษา|ค่าเฉลี่ย|ค่ากลาง|ค่าอ้างอิง|จุดเริ่ม|ข้อควรระวัง|ตัวชี้วัด|ข้างหน้า|ช่องว่าง|ด้านบน/g;
+const WHOLE = /โรงพยาบาล|ซักประวัติ|จ่ายยา|ส่งตรวจ|เริ่มตรวจ|บันทึกบริการ|ออกใบเสร็จ|เปิด Visit|ผล LAB|แห่งชาติ|กรมบัญชีกลาง|บัญชีกลาง|ท้องถิ่น|ประกันสังคม|ผู้สูงอายุ|กายภาพบำบัด|ครอบครัว|สุขภาพจิต|คำนวณไม่ได้|คำนวณได้|คอขวด|แดชบอร์ด|เบาหวาน|ความดันโลหิต|ภาวะแทรกซ้อน|ผู้ป่วยนัด|ไม่ได้นัด|ผู้ป่วย|เจ้าหน้าที่|ห้องฉุกเฉิน|ห้องตรวจ|ห้องยา|คำสั่ง|ใบเสร็จ|หน้าปัด|ค่ารักษา|ค่าเฉลี่ย|ค่ากลาง|ค่าอ้างอิง|จุดเริ่ม|ข้อควรระวัง|ตัวชี้วัด|ข้างหน้า|ช่องว่าง|ด้านบน/g;
 const thai = text => esc(text).replace(WHOLE, tie('$&'));
 // Cool colours always mean normal or on target, warm ones slower than the target.
 const RAMP = {
@@ -911,14 +935,14 @@ function delta(s, prev, field, unit, words = ['เพิ่มขึ้น', '�
   if (d === 0) return `<span class="delta">${since ? 'เท่ากับ' + beforeWord() : 'เท่าเดิม'}</span>`;
   const tone = !good ? '' : (d < 0) === (good === 'down') ? ' better' : ' worse';
   return `<span class="delta${tone}"><svg class="tri${d < 0 ? ' down' : ''}" viewBox="0 0 10 8" aria-hidden="true" focusable="false"><path d="M5 0 10 8H0Z"/></svg>` +
-    `${words[d > 0 ? 0 : 1]} ${esc(fmt(Math.abs(d)))} ${unit}${since ? ' จาก' + beforeWord() : ''}</span>`;
+    `${words[d > 0 ? 0 : 1]} ${esc(fmt(Math.abs(d)))} ${unit}${since ? ` <span>จาก${beforeWord()}</span>` : ''}</span>`;
 }
 const FASTER = ['ช้าลง', 'เร็วขึ้น'];
 const heading = (text, note = '', id = '') => `<header class="hd"><h2${id ? ` id="${id}"` : ''}>${text}</h2>${note ? `<p>${note}</p>` : ''}</header>`;
 // ---- Clock face: one tick is one minute, one lap is an hour, the gold mark is the target ----
 function dialFace(s) {
-  const k = s.kpi, v = k.total_avg_min, info = (s.targets_info || {}).total_avg_min, goal = targetValue(info);
-  const minutes = has(v) ? v : 0, laps = Math.min(4, Math.max(1, Math.ceil(minutes / 60)));
+  const k = s.kpi, v = k.total_avg_min, goal = goalOf(s, 'total_avg_min');
+  const minutes = has(v) ? v : 0, laps = Math.min(4, Math.max(1, Math.ceil(Math.max(minutes, goal || 0) / 60)));      // room for the target too
   const len = [30, 20, 15, 12][laps - 1], gap = 5, C = 240, edge = 216, colours = ramp();
   const ring = lap => edge + 6 - (laps - lap) * (len + gap) - len;            // inner radius of a lap, the last one touches the edge
   const tick = (cls, m, colour, part) => {
@@ -941,17 +965,20 @@ function dialFace(s) {
   const goalMark = goal === null || goal > 240 ? '' : `<g class="goal" transform="rotate(${goalDeg} ${C} ${C})"><path class="gl" d="M${C} ${C - inner + 6}V${C - edge - 7}"/><path class="gd" d="M${C} ${C - edge - 20}l7 8-7 8-7-8z"/></g>` +
     (goalDeg ? '' : `<text class="hr gt" x="${C}" y="${C - inner + 28}" text-anchor="middle">เป้า ${esc(fmt(goal))}</text>`);
   const text = fmt(v), size = Math.min(148, (inner - 32) * 2 - 148, (inner - 42) * 2 / (text.replace('.', '').length * .6 + (text.includes('.') ? .28 : 0)));      // as tall as the lines around it allow, and no wider than the clock
-  const say = has(v) ? `เวลารวมเฉลี่ยต่อราย ${text} นาที${info ? ' เป้าหมาย ' + info.target_text : ''}` : 'ยังคำนวณเวลารวมเฉลี่ยไม่ได้';
+  const say = has(v) ? `เวลารวมเฉลี่ยต่อราย ${text} นาที${goal === null ? '' : ` เป้าหมายไม่เกิน ${fmt(goal)} นาที`}` : 'ยังคำนวณเวลารวมเฉลี่ยไม่ได้';
   const late = goal !== null && minutes > goal;
   return `<i class="halo${late ? ' late' : ''}"></i><i class="plate"></i><i class="bezel"></i><i class="well" style="inset:${((C - inner + 7) / 4.8).toFixed(2)}%"></i>` +
     `<svg class="face" viewBox="0 0 480 480" role="img" aria-label="${esc(say)}">${faint}<g class="lit">${lit}</g>${hours}${goalMark}</svg><i class="hand"></i>` +
     `<div class="core" style="--size:${(size / 4.8).toFixed(2)}"><p class="cap">เวลารวมเฉลี่ยต่อราย</p><p class="big">${num('total', v)}</p><p class="unit">นาที</p>${pill((s.status || {}).total_avg_min)}</div>`;
 }
 function storyText(s, prev) {
-  const k = s.kpi, info = (s.targets_info || {}).total_avg_min, goal = targetValue(info);
-  const slow = goal !== null && has(k.total_avg_min) && k.total_avg_min > goal, share = (s.status || {}).within_2h_pct === 'fail' ? targetValue(s.targets_info.within_2h_pct) : null;
+  const k = s.kpi, goal = goalOf(s, 'total_avg_min'), info = goal === null ? null : s.targets_info.total_avg_min;
+  const slow = info && has(k.total_avg_min) && k.total_avg_min > goal, share = (s.status || {}).within_2h_pct === 'fail' ? targetValue(s.targets_info.within_2h_pct) : null;
   const late = slow ? `เกินเป้า ${fmt(over(k.total_avg_min, goal))} นาที` : share === null ? '' : `เสร็จใน 2 ชม. ${fmt(k.within_2h_pct)}% ยังไม่ถึงเป้า ${fmt(share)}%`;
-  return `<p class="lede-main">${info ? `<span class="goal-chip">เป้าหมาย ${esc(info.target_text)}</span>` : ''}${late ? `<span class="late-chip">${late}</span>` : ''}${delta(s, prev, 'total_avg_min', 'นาที', FASTER, 'down')}</p>` +
+  const closed = info && state.mode === 'day' && holidayName(previousKey(state.key));      // the reason why a working day has no arrows
+  const main = (info ? `<span class="goal-chip">เป้าหมาย ${esc(info.target_text)}</span>` : '') + (late ? `<span class="late-chip">${late}</span>` : '') +
+    (closed ? `<span class="delta">${beforeWord()}เป็นวันหยุด <span>จึงไม่เทียบ</span></span>` : delta(s, prev, 'total_avg_min', 'นาที', FASTER, 'down'));
+  return (main ? `<p class="lede-main">${main}</p>` : '') +
     `<p class="lede-sub">${tie(`คำนวณได้ ${esc(fmt(k.total_usable))} ครั้ง ·`)} ${tie(`คำนวณไม่ได้ ${esc(fmt(k.visits - k.total_usable))} ครั้ง`)}${info ? sourceNote(info.source) : ''}</p>`;
 }
 function factButtons(s) {
@@ -1012,23 +1039,24 @@ function trendPanel(s) {
   const top = pts.findIndex(p => p.value === Math.max(...pts.map(q => q.value))), least = pts.findIndex(p => p.value === Math.min(...pts.map(q => q.value)));
   const ends = top === least ? '' : [[top, -12], [least, 22]].map(([i, dy]) => `<text class="end-mark" x="${x(i).toFixed(1)}" y="${(y(pts[i].value) + dy).toFixed(1)}" text-anchor="${i === n ? 'end' : i ? 'middle' : 'start'}">${esc(fmt(pts[i].value))}</text>`).join('');
   trendPlot = {pts, x, y, W, goal, at: n, floor: H - B};
-  const weekend = day && isWeekend(state.key) ? ' · วันที่เลือกเป็นวันหยุดสุดสัปดาห์ กราฟจึงจบที่วันทำการก่อนหน้า' : '';
+  const off = isDayOff(state.key) ? ' · วันที่เลือกเป็นวันหยุด กราฟจึงจบที่วันทำการก่อนหน้า' : '';
   return `<div class="trend-hd">${title}<p class="read" id="trend-read"></p></div>` +
     `<div class="plot" id="trend-plot" tabindex="0" role="slider" aria-label="แนวโน้มเวลารวมเฉลี่ย ${unit} ใช้ปุ่มลูกศรซ้ายขวาเพื่อดูทีละจุด" aria-valuemin="1" aria-valuemax="${pts.length}" aria-valuenow="${pts.length}">` +
     `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false"><defs>${hatch}${pace}</defs>${grid}<g class="sweep">${target}<path class="line" d="${line}"/>${dots}${ends}</g><path class="cross" id="trend-cross" d=""/><circle class="now-glow" id="trend-glow" r="12"/><circle class="now" id="trend-dot" r="6"/>${names}</svg></div>` +
-    `<p class="note">แต่ละจุดคือค่าเฉลี่ยของ${day ? 'วัน (เฉพาะวันจันทร์–ศุกร์)' : 'เดือน'} ช่วงที่ไม่มีเวลาที่คำนวณได้จะไม่แสดง${goal === null ? '' : ` · เส้นประ = เป้า ${esc(fmt(goal))} นาที · เส้นไหม 1 เส้น = ${each} นาทีที่ห่างจากเป้า`}${weekend}</p>`;
+    `<p class="note">แต่ละจุดคือค่าเฉลี่ยของ${day ? 'วัน (ไม่รวมเสาร์ อาทิตย์ และวันหยุดราชการ)' : 'เดือน'} ช่วงที่ไม่มีเวลาที่คำนวณได้จะไม่แสดง${goal === null ? '' : ` · เส้นประ = เป้า ${esc(fmt(goal))} นาที · เส้นไหม 1 เส้น = ${each} นาทีที่ห่างจากเป้า`}${off}</p>`;
 }
 // ---- Headline figures ----
 // The latest periods up to the chosen one, for the small bars and lines on the cards.
 function recent(field) {
   const all = poolOf(state.mode);
-  return keysOf(state.mode).filter(k => k <= state.key && (state.mode === 'month' || k === state.key || !isWeekend(k))).slice(-14)
+  return keysOf(state.mode).filter(k => k <= state.key && (k === state.key || !isDayOff(k))).slice(-14)
     .map(k => ({key: k, v: all[k].kpi[field]})).filter(p => has(p.v));
 }
 function threads(counts, classes, goal) {
+  const each = 200 / Math.max(1, sum(counts));
   let at = 0;
-  const rows = counts.map((n, i) => { let d = ''; for (let j = 0; j < n; j++, at++) d += `M${at * 2 + 1} 0V40`; return d ? `<path class="${classes[i]}" d="${d}"/>` : ''; }).join('');
-  return `<svg class="cloth" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">${rows}</svg>` +
+  const rows = counts.map((n, i) => { let d = ''; for (let j = 0; j < n; j++, at++) d += `M${((at + .5) * each).toFixed(2)} 0V40`; return d ? `<path class="${classes[i]}" d="${d}"/>` : ''; }).join('');
+  return `<svg class="cloth" style="--w:${(each * .625).toFixed(3)}" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">${rows}</svg>` +
     (has(goal) ? `<span class="cloth-goal" style="left:${goal}%"><i>เป้า ${esc(fmt(goal))}%</i></span>` : '');
 }
 function sparkBars(field) {
@@ -1044,7 +1072,7 @@ function sparkLine(field) {
     `<i class="wave-dot" style="top:${(y(list[last].v) / 48 * 100).toFixed(1)}%"></i>`;
 }
 function kpiCards(s, prev) {
-  const k = s.kpi, st = s.status || {}, ti = s.targets_info || {}, goal = targetValue(ti.within_2h_pct);
+  const k = s.kpi, st = s.status || {}, goal = goalOf(s, 'within_2h_pct'), target = goal === null ? null : s.targets_info.within_2h_pct;
   const card = o => `<article class="kpi ${o.cls}"><div class="kpi-hd"><span class="gem">${icon(o.icon)}</span><h3>${o.name}</h3></div>${o.pill || ''}` +
     `<p class="val">${num(o.key, o.value)}<span>${o.unit}</span></p><div class="art">${o.art}</div>${o.notes.filter(Boolean).map(n => `<p class="d">${n}</p>`).join('')}</article>`;
   const on = Math.max(0, Math.min(100, Math.round(k.within_2h_pct || 0)));
@@ -1054,7 +1082,7 @@ function kpiCards(s, prev) {
   return `<section class="kpis wrap" id="kpis" aria-label="ตัวชี้วัดหลัก">` + [
     card({cls: st.within_2h_pct === 'fail' ? 'warm' : 'mint', icon: 'clock', name: 'จบบริการภายใน 2 ชม.', key: 'w2', value: k.within_2h_pct, unit: '%', pill: pill(st.within_2h_pct),
       art: has(k.within_2h_pct) ? threads([on, 100 - on], ['on', 'off'], goal) : '',
-      notes: [`${esc(fmt(k.within_2h))} จาก ${esc(fmt(k.total_usable))} ครั้งที่คำนวณได้`, delta(s, prev, 'within_2h_pct', 'จุด', undefined, 'up'), ti.within_2h_pct ? tie('เป้าหมาย ' + esc(ti.within_2h_pct.target_text)) + sourceNote(ti.within_2h_pct.source) : '']}),
+      notes: [`${esc(fmt(k.within_2h))} จาก ${esc(fmt(k.total_usable))} ครั้งที่คำนวณได้`, delta(s, prev, 'within_2h_pct', 'จุด', undefined, 'up'), target ? tie('เป้าหมาย ' + esc(target.target_text)) + sourceNote(target.source) : '']}),
     card({cls: 'indigo', icon: 'pulse', name: 'Visit OPD', key: 'visits', value: k.visits, unit: 'ครั้ง', art: sparkBars('visits'),
       notes: [delta(s, prev, 'visits', 'ครั้ง'), `Visit ER (อ้างอิง) ${esc(fmt(k.er_visits))} ครั้ง ไม่รวมในตัวชี้วัด`, er ? `<span class="er">ER</span>${er}` : '']}),
     card({cls: 'violet', icon: 'people', name: 'ผู้ป่วยไม่ซ้ำ', key: 'people', value: k.people, unit: 'คน',
@@ -1062,7 +1090,25 @@ function kpiCards(s, prev) {
       notes: [delta(s, prev, 'people', 'คน'), group('new', 'ใหม่', 'new_people'), group('back', 'เก่า', 'returning_people'), group('off', 'ไม่ระบุวันลงทะเบียน', 'unclassified_people')]}),
     card({cls: 'gold', icon: 'wait', name: 'รอพบแพทย์เฉลี่ย', key: 'wait', value: k.doctor_wait_avg_min, unit: 'นาที', art: sparkLine('doctor_wait_avg_min'),
       notes: [delta(s, prev, 'doctor_wait_avg_min', 'นาที', FASTER, 'down'), `ซักประวัติเสร็จถึงแพทย์เริ่มตรวจ${SEP}${tie(`คำนวณได้ ${esc(fmt(k.doctor_wait_usable))} ครั้ง`)}`]})
-  ].join('') + `<div class="kpi-note">${silkNote(k.visits)}<p>กราฟเล็กบนการ์ด Visit OPD และรอพบแพทย์ แสดง ${tie(`${recent('visits').length} ${trail}ล่าสุด`)}</p><a class="source" href="explain.html" title="ต้องใส่รหัส">${icon('lock')}ที่มาของตัวเลข</a></div></section>`;
+  ].join('') + appointmentGoal(s, prev) + `<div class="kpi-note">${silkNote(k.visits)}<p>กราฟเล็กบนการ์ด Visit OPD และรอพบแพทย์ แสดง ${tie(`${recent('visits').length} ${trail}ล่าสุด`)}</p><a class="source" href="explain.html" title="ต้องใส่รหัส">${icon('lock')}ที่มาของตัวเลข</a></div></section>`;
+}
+// The ministry's own measure: how many patients with an appointment are done within two hours, next to everybody else.
+function appointmentGoal(s, prev) {
+  const k = s.kpi, goal = goalOf(s, 'appt_within_2h_pct'), info = goal === null ? null : s.targets_info.appt_within_2h_pct, status = (s.status || {}).appt_within_2h_pct;
+  if (!(k.appt_usable > 0)) return '';
+  const N = innerWidth < 760 && !paper ? 100 : 240, few = k.appt_usable < ENOUGH, longer = over(k.appt_avg_min, k.walkin_avg_min);
+  const row = (who, cls, name, mark) => {
+    const pct = k[who + '_within_2h_pct'], on = Math.round((pct || 0) / 100 * N);
+    return `<li class="${cls}"><p><b>${name}</b><span>${tie(esc(fmt(k[who + '_visits'])) + ' ครั้ง')}${SEP}${tie(`เฉลี่ย ${esc(fmt(k[who + '_avg_min']))} นาที`)}</span><strong>${esc(fmt(pct))}${has(pct) ? '%' : ''}</strong></p><div class="art">${threads([on, N - on], ['on', 'off'], mark)}</div></li>`;
+  };
+  let note = 'ผู้ป่วยนัด = มีนัดในวันที่มา · กระทรวงสาธารณสุขให้ผู้ป่วยนัดใช้เวลาไม่เกิน 2 ชั่วโมง';
+  
+  return `<article class="kpi promise${status === 'fail' ? ' warm' : ''}" id="promise"><div><div class="kpi-hd"><span class="gem">${icon('cal')}</span><h3>ผู้ป่วยนัด ${tie('จบบริการภายใน 2 ชม.')}</h3></div>` +
+    `<p class="val">${num('appt2', k.appt_within_2h_pct)}<span>%</span></p><p class="d">${esc(fmt(k.appt_within_2h))} จาก ${esc(fmt(k.appt_usable))} ครั้งที่คำนวณได้</p>` +
+    (few ? `<p class="d">มีไม่ถึง ${ENOUGH} ครั้ง ยังใช้สรุปไม่ได้</p>` : `<p class="d">${delta(s, prev, 'appt_within_2h_pct', 'จุด', undefined, 'up')}</p>`) +
+    (info ? `<p class="d">${tie('เป้าหมาย ' + esc(info.target_text))}${sourceNote(info.source)}</p>` : '') + `</div>${pill(status)}<div>` +
+    (few || !(k.walkin_usable >= ENOUGH) || !longer ? '' : `<p class="gap">${thai(`ผู้ป่วยนัดใช้เวลาเฉลี่ย${longer > 0 ? 'นานกว่า' : 'น้อยกว่า'}ผู้ที่ไม่ได้นัด`)} <b>${esc(fmt(Math.abs(longer)))} นาที</b></p>`) +
+    `<ul>${row('appt', 'appt', 'ผู้ป่วยนัด', goal)}${row('walkin', 'walk', 'ไม่ได้นัด')}</ul></div><p class="note">${thai(note)}</p></article>`;
 }
 // What the silk behind the headline is made of.
 function silkNote(visits) {
@@ -1070,6 +1116,7 @@ function silkNote(visits) {
   return `<p class="silk-note">ผืนไหมด้านบน 1 เส้น = ${each > 1 ? 'ประมาณ ' + fmt(each) : 1} ครั้งบริการ <span class="key cool">เสร็จภายใน 2 ชม.</span><span class="key warm">เกิน 2 ชม.</span><span class="key none">คำนวณเวลาไม่ได้</span></p>`;
 }
 function alertStrip(s) {
+  if (isDayOff(s.period.key)) return '';
   const list = s.alerts || [], judged = Object.values(s.status || {}).some(x => x === 'pass' || x === 'fail');
   const body = list.length ? `<ul>${list.map(a => `<li>${icon('flag')}<div><b>${esc(a.label)}</b><small>${tie('เป้าหมาย ' + esc(a.target_text))}${sourceNote(a.source)}</small></div><strong>${esc(fmt(a.value))} <span>${esc(a.unit || '')}</span></strong></li>`).join('')}</ul>`
     : judged ? `<p class="calm">${icon('check')}ไม่มีตัวชี้วัดที่ต่ำกว่าเป้าในช่วงนี้</p>`
@@ -1081,14 +1128,15 @@ function journey(s) {
   const worst = slowest(s.steps), max = Math.max(1, ...s.steps.map(x => x.avg_min || 0)), op = {'<=': '≤', '>=': '≥', '<': '<', '>': '>'};
   const title = worst ? `คอขวด: ${esc(worst.label)} เฉลี่ย ${esc(fmt(worst.avg_min))} นาที` : 'เส้นทางคนไข้';
   const items = s.steps.map((x, i) => {
-    const cls = (isHot(x) ? ' hot' : '') + (x === worst ? ' worst' : '');
-    return `<li class="bob${cls}" style="--m:${x.avg_min || 0};--i:${i}"><div class="spool">${x === worst ? '<span class="tag">คอขวด</span>' : isHot(x) ? '<span class="tag">ต้องดู</span>' : ''}` +
+    const few = has(x.avg_min) && x.usable < ENOUGH, tag = x === worst ? 'คอขวด' : isHot(x) ? 'ต้องดู' : few ? 'ข้อมูลน้อย' : '';
+    const cls = (isHot(x) ? ' hot' : '') + (x === worst ? ' worst' : '') + (few ? ' few' : '');
+    return `<li class="bob${cls}" style="--m:${x.avg_min || 0};--i:${i}"><div class="spool">${tag && `<span class="tag">${tag}</span>`}` +
       `<p class="mins"><b>${esc(fmt(x.avg_min))}</b> นาที</p><i class="wound" aria-hidden="true"></i></div>` +
       `<div class="about-step"><h3><span class="no">${i + 1}</span>${thai(x.label)}</h3><p>${tie(`คำนวณได้ ${esc(fmt(x.usable))}`)}${SEP}${tie(`ไม่ได้ ${esc(fmt(x.missing + x.negative))}`)}</p>` +
       (x.target ? `<p>เป้า ${esc(op[x.target.op] || x.target.op || '≤')} ${esc(fmt(x.target.value))} นาที${sourceNote(x.target.source)}</p>${pill(x.status)}` : '') + '</div></li>';
   }).join('');
   return `<section class="wrap card journey reveal" id="journey" aria-labelledby="journey-h">` +
-    heading(title, 'หลอดไหม 1 เส้น = 1 นาที · <span class="k gold">สีทอง</span> ขั้นที่ช้าที่สุด · <span class="k hot">สีส้ม</span> นานกว่า 40 นาที หรือไม่ผ่านเป้าที่ตั้งไว้', 'journey-h') +
+    heading(title, 'หลอดไหม 1 เส้น = 1 นาที · <span class="k gold">สีทอง</span> ขั้นที่ช้าที่สุด · <span class="k hot">สีส้ม</span> นานกว่า 40 นาที หรือไม่ผ่านเป้าที่ตั้งไว้' + ` · ไม่นับขั้นที่คำนวณได้ไม่ถึง ${ENOUGH} ครั้ง`, 'journey-h') +
     `<ol class="bobbins" style="--max:${max}">${items}</ol></section>`;
 }
 // ---- The river of threads: its width at each point is the number of visits seen there ----
@@ -1129,7 +1177,7 @@ function river(s) {
     `<div class="stream${down ? ' down' : ''}"><svg ${box}><defs><linearGradient id="dye" ${way}><stop offset="0" stop-color="#b39cff"/><stop offset=".33" stop-color="#62c0ff"/><stop offset=".66" stop-color="#6cf7d8"/><stop offset="1" stop-color="#ffdf96"/></linearGradient>` +
     `<linearGradient id="tight" ${way}>${tight}</linearGradient><mask id="dense" maskUnits="userSpaceOnUse" ${area}><rect ${area} fill="url(#tight)"/></mask></defs>` +
     `<path class="cloth" mask="url(#dense)" d="${cloth}"/><g class="lines">${lines}</g><g class="glints">${glints}</g>${posts}</svg><svg class="lights" ${box}>${lights}</svg><ol>${labels}</ol></div>` +
-    `<p class="note">คำนวณไม่ได้ = ไม่มีเวลาบันทึก เป็น 00:00 หรือเวลาปลายก่อนเวลาต้น ไม่นับเป็นรอ 0 นาที · ขั้นผล LAB นับเฉพาะ Visit ที่มีใบสั่ง LAB</p></div></div>${hem(' flip')}</section>`;
+    `<p class="note">คำนวณไม่ได้ = ไม่มีเวลาบันทึก เป็น 00:00 หรือเวลาปลายก่อนเวลาต้น ไม่นับเป็นรอ 0 นาที · ขั้นผล LAB เริ่มนับเมื่อสั่งตรวจ และนับเฉพาะ Visit ที่มีใบสั่ง LAB</p></div></div>${hem(' flip')}</section>`;
 }
 // ---- Patients by hour ----
 function hoursCard(s) {
@@ -1139,19 +1187,19 @@ function hoursCard(s) {
   const beside = h => paper && peak && Math.abs(h.hour - peak.hour) === 1 && (peak.visits - h.visits) * unit < 26;
   const bars = list.map((h, i) => {
     const walk = h.visits - h.appointment_matched, top = peak && h.hour === peak.hour;
-    return `<div class="hcol${top ? ' peak' : ''}" style="--i:${i}" data-say="${esc(`${hourRange(h.hour)} รวม ${fmt(h.visits)} ครั้ง · ตรงวันนัด ${fmt(h.appointment_matched)} · ไม่พบวันนัด ${fmt(walk)}`)}">` +
+    return `<div class="hcol${top ? ' peak' : ''}" style="--i:${i}" data-say="${esc(`${hourRange(h.hour)} รวม ${fmt(h.visits)} ครั้ง · ผู้ป่วยนัด ${fmt(h.appointment_matched)} · ไม่ได้นัด ${fmt(walk)}`)}">` +
       `<span>${h.visits && !beside(h) ? esc(fmt(h.visits)) : ''}</span><i class="walk" style="height:${(walk * unit).toFixed(1)}px"></i><i class="appt" style="height:${(h.appointment_matched * unit).toFixed(1)}px"></i><em>${pad(h.hour)}</em></div>`;
   }).join('');
   const say = `จำนวนผู้ป่วยตามชั่วโมงที่เปิด Visit ${peak ? 'มากที่สุด ' + hourRange(peak.hour) + ' ' + fmt(peak.visits) + ' ครั้ง' : ''}`;
   return `<section class="card hours reveal" id="hours" aria-labelledby="hours-h">${heading(title, '', 'hours-h')}` +
-    `<div class="legend"><span class="key appt">ตรงวันนัด</span><span class="key walk">ไม่พบวันนัด</span><output id="hours-read">แตะหรือชี้แท่งเพื่อดูรายละเอียด</output></div>` +
+    `<div class="legend"><span class="key appt">ผู้ป่วยนัด</span><span class="key walk">ไม่ได้นัด</span><output id="hours-read">แตะหรือชี้แท่งเพื่อดูรายละเอียด</output></div>` +
     `<div class="columns${unit >= 3 ? ' fine' : ''}" id="hours-plot" style="--u:${unit.toFixed(3)}px" role="img" aria-label="${esc(say)}">${bars}</div>` +
-    `<p class="note">${unit >= 3 ? '1 เส้น = 1 ครั้ง · ' : ''}นับตามเวลาเปิด Visit · ตรงวันนัด = มีนัดของผู้ป่วยคนเดียวกันในวันเดียวกัน</p></section>`;
+    `<p class="note">${unit >= 3 ? '1 เส้น = 1 ครั้ง · ' : ''}นับตามเวลาเปิด Visit · ผู้ป่วยนัด = มีนัดในวันที่มา</p></section>`;
 }
 function waitCard(s) {
   const list = s.department_wait || [], max = Math.max(1, ...list.map(d => d.doctor_wait_avg_min || 0));
-  return `<section class="card waits reveal" aria-labelledby="waits-h">${heading('รอพบแพทย์รายแผนก', `5 แผนกที่มีผู้ป่วยมากที่สุด${SEP}${tie('ซักประวัติเสร็จ (service11)')} ${tie('ถึงแพทย์เริ่มตรวจ (service5)')}`, 'waits-h')}<ol>` +
-    list.map((d, i) => { const m = d.doctor_wait_avg_min, hot = (m || 0) > 60; return `<li${hot ? ' class="hot"' : ''} style="--i:${i}"><p><b>${esc(d.label)}</b> <span>${esc(fmt(d.visits))} ครั้ง</span></p><p class="mins"><b>${esc(fmt(m))}</b> นาที${hot ? ' <em>เกิน 60 นาที</em>' : ''}</p>` +
+  return `<section class="card waits reveal" aria-labelledby="waits-h">${heading('รอพบแพทย์รายแผนก', `5 แผนกที่มีผู้ป่วยมากที่สุด${SEP}${tie('นับจากซักประวัติเสร็จ')}${tie('ถึงแพทย์เริ่มตรวจ')}`, 'waits-h')}<ol>` +
+    list.map((d, i) => { const m = d.doctor_wait_avg_min, hot = m > 60 && d.visits >= ENOUGH; return `<li${hot ? ' class="hot"' : ''} style="--i:${i}"><p><b>${esc(d.label)}</b> <span>${esc(fmt(d.visits))} ครั้ง</span></p><p class="mins"><b>${esc(fmt(m))}</b> นาที${hot ? ' <em>เกิน 60 นาที</em>' : ''}</p>` +
       `<i class="wound" aria-hidden="true" style="--m:${m || 0};--w:${((m || 0) / max * 100).toFixed(1)}%"></i></li>`; }).join('') + '</ol></section>';
 }
 // ---- Rights, departments, diagnoses, appointments ----
@@ -1191,7 +1239,8 @@ function tables(s) {
   
   return `<details class="wrap tables"><summary>ดูตัวเลขทั้งหมดเป็นตาราง${icon('open')}</summary><div class="tbls">` +
     table('แนวโน้มเวลารวมเฉลี่ย', [state.mode === 'day' ? 'วันที่' : 'เดือน', 'นาที', 'Visit OPD'], trendSeries(state.mode, state.key).map(p => [p.label, fmt(p.value), fmt(p.kpi.visits)])) +
-    table('ผู้ป่วยตามชั่วโมง', ['ช่วงเวลา', 'รวม', 'ตรงวันนัด', 'ไม่พบวันนัด'], hourWindow(s.hours).map(h => [hourRange(h.hour), fmt(h.visits), fmt(h.appointment_matched), fmt(h.visits - h.appointment_matched)])) +
+    (s.kpi.appt_usable > 0 ? table('ผู้ป่วยนัดและไม่ได้นัด', ['กลุ่ม', 'Visit OPD', 'คำนวณได้', 'จบภายใน 2 ชม.', '%', 'นาทีเฉลี่ย'], [['ผู้ป่วยนัด', 'appt'], ['ไม่ได้นัด', 'walkin']].map(([name, who]) => [name, ...['visits', 'usable', 'within_2h', 'within_2h_pct', 'avg_min'].map(f => fmt(s.kpi[`${who}_${f}`]))])) : '') +
+    table('ผู้ป่วยตามชั่วโมง', ['ช่วงเวลา', 'รวม', 'ผู้ป่วยนัด', 'ไม่ได้นัด'], hourWindow(s.hours).map(h => [hourRange(h.hour), fmt(h.visits), fmt(h.appointment_matched), fmt(h.visits - h.appointment_matched)])) +
     table('เวลาแต่ละขั้น', [step, 'นาทีเฉลี่ย', 'คำนวณได้', 'ไม่มีเวลาบันทึก', 'เวลาย้อนลำดับ'], s.steps.map(x => [[x.label, ...origin(x)], fmt(x.avg_min), fmt(x.usable), fmt(x.missing), fmt(x.negative)])) +
     table('จำนวนครั้งในแต่ละจุดบริการ', ['จุดบริการ', 'ครั้ง', '% ของผู้เปิด Visit'], s.flow.map(f => [f.label, fmt(f.visits), fmt(f.pct_of_first)])) + '</div></details>';
 }
@@ -1542,7 +1591,10 @@ function periodLine(s) {
   let note = 'ไม่รวม ER · ', extra = '', patience = 1;
   note += 'ชุดข้อมูลจำลองอัปเดตทุกวัน'; if (state.key === today()) extra = SEP + 'ตัวเลขของวันนี้จำลองไว้เต็มวัน';
   
+  const off = state.mode === 'day' && isDayOff(state.key), holiday = holidayName(state.key), work = off && workdayBefore(state.key);
+  const why = `${icon('cal')}<span>${holiday ? `วันหยุดราชการ: ${esc(holiday)}` : 'วันหยุดสุดสัปดาห์'} ${tie('จึงไม่เทียบกับเป้าหมาย')}</span>`;
   return `<p><strong>${esc(name)}</strong>${latest ? `<span class="now-chip">${newestName()}</span>` : `<button type="button" id="btn-latest">กลับไป${newestName()}</button>`}</p><p>${esc(note)}${extra}</p>` +
+    (off ? `<p class="day-off">${why}${work ? `<button type="button" id="btn-work" data-key="${work}">ดูวันทำการก่อนหน้า</button>` : ''}</p>` : '') +
     (late !== null && late > patience ? `<p class="old">${icon('flag')}ข้อมูลมีถึง${esc(longDay(newest))} (${late} วันก่อน)</p>` : '');
 }
 function drawTrend(s, at) {
@@ -1679,10 +1731,10 @@ const shift = (at, by) => at.length === 4 ? String(Number(at) + by) : keyOf(new 
 function drawCalendar(focusKey) {
   const all = pool(), ks = keysOf(state.mode), day = state.mode === 'day', size = day ? 7 : 4;
   const [y, m] = parts(cal.at), cell = (key, text) => {
-    const s = all[key], v = s && s.kpi.total_avg_min, st = s ? (s.status || {}).total_avg_min || 'none' : '';
-    const name = day ? longDay(key) : TH_MONTH_LONG[Number(key.slice(5)) - 1] + ' ' + (y + 543);
+    const holiday = holidayName(key), s = all[key], v = s && s.kpi.total_avg_min, st = s ? (s.status || {}).total_avg_min || 'none' : '';
+    const name = day ? longDay(key) + (holiday ? ' ' + holiday : '') : TH_MONTH_LONG[Number(key.slice(5)) - 1] + ' ' + (y + 543);
     const say = !s ? 'ไม่มีข้อมูล' : has(v) ? `เวลารวมเฉลี่ย ${fmt(v)} นาที${st === 'pass' ? ' ผ่านเป้า' : st === 'fail' ? ' ต้องปรับปรุง' : ''}` : 'คำนวณเวลาไม่ได้';
-    return `<button type="button" class="${st}" data-key="${key}"${key === state.key ? ' aria-current="date"' : ''}${s ? '' : ' disabled'} tabindex="-1" aria-label="${esc(name + ' ' + say)}">${text}<small>${has(v) ? esc(fmt(Math.round(v))) : ''}</small></button>`;
+    return `<button type="button" class="${st}${holiday ? ' holiday' : ''}"${holiday ? ` title="${esc(holiday)}"` : ''} data-key="${key}"${key === state.key ? ' aria-current="date"' : ''}${s ? '' : ' disabled'} tabindex="-1" aria-label="${esc(name + ' ' + say)}">${text}<small>${has(v) ? esc(fmt(Math.round(v))) : ''}</small></button>`;
   };
   $('cal-latest').textContent = 'ไป' + newestName();
   $('cal-title').textContent = day ? TH_MONTH_LONG[m - 1] + ' ' + (y + 543) : 'พ.ศ. ' + (y + 543);
@@ -1733,7 +1785,10 @@ $('btn-dark').addEventListener('click', () => chooseTheme('dark'));
 $('btn-print').addEventListener('click', () => window.print());
 $('btn-print-foot').addEventListener('click', () => window.print());
 document.querySelector('.skip-link').addEventListener('click', e => { e.preventDefault(); $('main').focus(); });
-$('periodline').addEventListener('click', e => { if (e.target.closest('#btn-latest')) { go(state.mode); $('btn-pick').focus({preventScroll: true}); } });
+$('periodline').addEventListener('click', e => {
+  const b = e.target.closest('#btn-latest, #btn-work');
+  if (b) { go(state.mode, b.dataset.key); $('btn-pick').focus({preventScroll: true}); }
+});
 const jump = e => {
   const b = e.target.closest('[data-to]'), part = b && $(b.dataset.to);
   if (!part) return;
